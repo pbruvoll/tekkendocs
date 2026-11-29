@@ -98,7 +98,11 @@ def generateVideoLink(move) :
         return
     if move["id"].startswith("Anna-df+3,2,1,2,4") and move["id"] != "Anna-df+3,2,1,2,4,1,2,2,3+4,2":
         return
-    move["video"] = "t8-p2-" + move["id"].replace(" ", "-").replace("*", "x").replace(":", "j").replace("#", "j").replace("(", "").replace(")", "").lower() + ".mp4"
+    # generic has both uf+1 and the held UF+1 (and the same for 2), so the held ones get "ufx"
+    moveId = move["id"]
+    if moveId in ("Generic-UF+1", "Generic-UF+2") :
+        moveId = moveId.replace("UF+", "ufx+")
+    move["video"] = "t8-p2-" + moveId.replace(" ", "-").replace("*", "x").replace(":", "j").replace("#", "j").replace("(", "").replace(")", "").lower() + ".mp4"
 
 def correctMove(move, charName) : 
     input = move["input"]
@@ -131,6 +135,10 @@ def correctMove(move, charName) :
 
     # move heat notation to the front (Heihachi "uf+4, H.1" -> "H.uf+4, 1")
     input = moveInstallmentToFront(input, "H")
+
+    # the four versions get their own command and url, e.g. "(back to wall).b,b,UB (Sidekick)"
+    if charName == "generic" and move["id"].lower().startswith("generic-(back to wall).b,b,ub(") :
+        input = input + " (" + move.get("name", "").replace("Wall Jump ", "") + ")"
 
     move["input"] = input
 
@@ -165,7 +173,7 @@ def convert(filePath, outDir, overrideDir=defaultOverrideDir):
     moves = wavuParsing.parse_movelist(jsonData)
     csvContent = [list(map(lambda x: x["displayName"], columns)) + ["Character id"] + list(map(lambda x: x["displayName"], overrideColumns))];
     for move in moves :
-        if charName == "miary-zo" or charName == "fahkumram" or charName == "anna" or charName == "armor-king" or charName == "shaheen" or charName == "kunimitsu" or charName == "bob" or charName == "roger-jr":
+        if charName == "miary-zo" or charName == "fahkumram" or charName == "anna" or charName == "armor-king" or charName == "shaheen" or charName == "kunimitsu" or charName == "bob" or charName == "roger-jr" or charName == "generic":
             generateVideoLink(move)
     for move in moves :
         correctMove(move, charName)
