@@ -13,6 +13,7 @@
     "tot": "29"
   },
   {
+    "alt": "BT.1+2",
     "block": "+0",
     "damage": "10,10",
     "hit": "+6",
@@ -32,47 +33,58 @@
     "name": "Left Right Combo",
     "notes": "* Combo from 1st hit\n* Jail from 1st block",
     "parent": "Roger Jr.-1",
+    "startup": "i10",
     "target": ",h"
   },
   {
     "block": "-10",
+    "ch": "+39d (+31)",
     "damage": ",18",
     "hit": "+5",
     "id": "Roger Jr.-1,2,1",
     "input": ",1",
     "name": "Left Right Body Blow",
-    "notes": "* Combo from 1st CH",
+    "notes": "* Combo from 1st CH\n* Delayable",
     "parent": "Roger Jr.-1,2",
+    "startup": "i19",
     "target": ",m"
   },
   {
     "block": "-6",
     "damage": ",21",
+    "hit": "+17d",
     "id": "Roger Jr.-1,2,2",
     "input": ",2",
     "name": "Left Right Arrow",
-    "notes": "* Heat Engager\n\n* Combo from 1st CH",
+    "notes": "* Heat Engager\n\n* Heat Dash  +5, +43d (+35)\n\n* Combo from 1st CH",
     "parent": "Roger Jr.-1,2",
+    "startup": "i23",
     "target": ",h"
   },
   {
+    "alt": "BT.1+2,3",
     "block": "-13",
+    "crush": "js",
     "damage": ",24",
+    "hit": "+25cs",
     "id": "Roger Jr.-1+2,3",
     "input": ",3",
     "name": "Double Spin Castanet Kick",
     "notes": "* Tornado",
     "parent": "Roger Jr.-1+2",
+    "startup": "i37~38",
     "target": ",m"
   },
   {
     "block": "-5",
     "damage": ",22",
+    "hit": "+19a (+10)",
     "id": "Roger Jr.-1,2,3",
     "input": ",3",
     "name": "One Two Kangaroo Combo",
-    "notes": "* Combo from 1st CH",
+    "notes": "* Combo from 1st CH\n* Delayable",
     "parent": "Roger Jr.-1,2",
+    "startup": "i19",
     "target": ",h"
   },
   {
@@ -89,7 +101,7 @@
     "id": "Roger Jr.-1+3",
     "input": "1+3",
     "name": "Head Stomp",
-    "notes": "* Homing\n* Throw break 1 or 2\n* Floor Break",
+    "notes": "* Homing\n* Throw break 1 or 2\n* Opponent recovers FDFA\n* Floor Break",
     "startup": "i12~14",
     "target": "t"
   },
@@ -105,12 +117,13 @@
   {
     "block": "-1",
     "damage": ",14",
-    "hit": "+9 ROC",
+    "hit": "+9",
     "id": "Roger Jr.-2,1",
     "input": ",1",
     "name": "Half Beat Combo",
-    "notes": "* Combo from 1st hit\n* Cancel ROC transition with B, +6 on hit instead",
+    "notes": "* Combo from 1st hit\n* Cancel ROC transition to +6 Standing with B",
     "parent": "Roger Jr.-2",
+    "startup": "i22",
     "target": ",m"
   },
   {
@@ -135,7 +148,7 @@
     "id": "Roger Jr.-2+4",
     "input": "2+4",
     "name": "Tasmanian Doormat",
-    "notes": "* Homing\n* Throw break 1 or 2",
+    "notes": "* Homing\n* Throw break 1 or 2\n* Opponent recovers FUFT\n* Side-swap on hit",
     "startup": "i12~14",
     "target": "t"
   },
@@ -151,22 +164,27 @@
   {
     "alt": "ws3+4",
     "block": "-20",
+    "crush": "js",
     "damage": "21",
+    "hit": "+33a (+23)",
     "id": "Roger Jr.-3+4",
     "input": "3+4",
     "name": "Tail Launcher",
-    "notes": "* Tornado",
+    "notes": "* Tornado\n* Weapon",
     "startup": "i18~19",
     "target": "m"
   },
   {
     "block": "-13",
+    "crush": "js",
     "damage": ",20",
+    "hit": "+10a (+1)",
     "id": "Roger Jr.-3,4",
     "input": ",4",
     "name": "Animal Sobat Combo",
-    "notes": "* Combo from 1st CH\n* Balcony Break",
+    "notes": "* Balcony Break\n* Combo from 1st CH\n* Cancel into -4, -18 BT with B",
     "parent": "Roger Jr.-3",
+    "startup": "i21~22",
     "target": ",m"
   },
   {
@@ -176,36 +194,42 @@
     "hit": "+6",
     "id": "Roger Jr.-4",
     "input": "4",
+    "notes": "Balcony Break on counterhit",
     "startup": "i13",
     "target": "h"
   },
   {
     "alt": "AST.2",
     "block": "-5",
+    "crush": "js",
     "damage": "20",
+    "hit": "+14a",
     "id": "Roger Jr.-AST.1",
     "input": "AST.1",
     "name": "Milky Way",
-    "notes": "* Heat Engager\n\n* Balcony Break",
+    "notes": "* Heat Engager\n\n* Heat Dash +5, +67a (+50)\n\n* Balcony Break",
     "startup": "i18~19",
     "target": "m"
   },
   {
     "block": "+3",
+    "crush": "js",
     "damage": "24",
+    "hit": "+20a",
     "id": "Roger Jr.-AST.3",
     "input": "AST.3",
     "name": "Cosmo Fluff",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* Weapon\n* 4 chip damage on block",
     "startup": "i21",
     "target": "m"
   },
   {
     "damage": "45",
+    "hit": "-2d",
     "id": "Roger Jr.-AST.3+4",
     "input": "AST.3+4",
     "name": "Space Slam",
-    "notes": "* Unbreakable throw",
+    "notes": "* Unbreakable throw\n* Opponent recovers FUFA",
     "startup": "i22~23",
     "target": "t"
   },
@@ -216,13 +240,15 @@
     "id": "Roger Jr.-AST.4",
     "input": "AST.4",
     "name": "Planetary Ring",
-    "notes": "* Homing\n* Balcony Break\n* Tailspin",
+    "notes": "* Homing\n* Balcony Break\n* Strong Aerial Tailspin\n* 6 chip damage on block",
     "startup": "i20~21",
     "target": "h"
   },
   {
     "id": "Roger Jr.-AST.d",
-    "input": "AST.d"
+    "input": "AST.d",
+    "name": "Moon Landing",
+    "notes": "Cancel AST to Standing"
   },
   {
     "block": "+1c",
@@ -232,15 +258,18 @@
     "id": "Roger Jr.-b+1+2",
     "input": "b+1+2",
     "name": "Animal Headbutt",
+    "notes": "Head",
     "startup": "i15",
     "target": "m"
   },
   {
+    "block": "!",
     "damage": "60",
+    "hit": "+6a (-3)",
     "id": "Roger Jr.-b+1+4",
     "input": "b+1+4",
     "name": "Wind Up Punch",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* Unblockable",
     "startup": "i69",
     "target": "m!"
   },
@@ -261,25 +290,32 @@
     "input": ",1",
     "notes": "* Combo from 1st hit",
     "parent": "Roger Jr.-b+2",
+    "startup": "i15",
     "target": ",m"
   },
   {
     "block": "-17",
+    "crush": "js",
     "damage": ",32",
+    "hit": "+19a (+9)",
     "id": "Roger Jr.-b+2,1,1+2",
     "input": ",1+2",
     "name": "Generation Combo",
     "parent": "Roger Jr.-b+2,1",
+    "startup": "i28~30",
     "target": ",m"
   },
   {
     "block": "-13",
+    "crush": "cs",
     "damage": ",23",
+    "hit": "+14a (+5)",
     "id": "Roger Jr.-b+2,4",
     "input": ",4",
     "name": "Space Walk",
-    "notes": "* Heat Engager\n\n* Combo from 1st hit\n* Balcony Break",
+    "notes": "* Heat Engager\n\n* Heat Dash +5, +43d (+35) \n\n* Balcony Break\n* Combo from 1st hit",
     "parent": "Roger Jr.-b+2",
+    "startup": "i20~21",
     "target": ",m"
   },
   {
@@ -296,6 +332,7 @@
     "id": "Roger Jr.-b+3+4",
     "input": "b+3+4",
     "name": "Armadillo Crash",
+    "notes": "6 chip damage on block",
     "startup": "i25~35",
     "target": "m"
   },
@@ -312,22 +349,34 @@
   },
   {
     "damage": "50",
-    "hit": "+0",
+    "hit": "+0d",
     "id": "Roger Jr.-Back throw",
     "input": "Back throw",
     "name": "Wild Piggyback",
-    "notes": "* Unbreakable",
+    "notes": "* Unbreakable\n* Opponent recovers FDFT",
+    "startup": "i12~14",
     "target": "t"
   },
   {
+    "alias": "walljump",
+    "block": "+2",
+    "crush": "js",
+    "damage": "21",
+    "hit": "+34d",
     "id": "Roger Jr.-(back to wall).b,b,UB",
-    "input": "(back to wall).b,b,UB"
+    "input": "(back to wall).b,b,UB",
+    "recv": "BT",
+    "startup": "i35~38",
+    "target": "m"
   },
   {
+    "block": "!",
     "damage": "14",
+    "hit": "+42d (+34)",
     "id": "Roger Jr.-BOB.1",
     "input": "BOB.1",
     "name": "Windmill Punch",
+    "notes": "Unblockable",
     "startup": "i13",
     "target": "h!"
   },
@@ -343,6 +392,12 @@
     "target": "m"
   },
   {
+    "alt": "BOB.b",
+    "id": "Roger Jr.-BOB.db",
+    "input": "BOB.db",
+    "notes": "Cancel BOB to Standing"
+  },
+  {
     "block": "-3",
     "damage": "15",
     "hit": "+8",
@@ -352,20 +407,27 @@
     "target": "h"
   },
   {
+    "alt": "1+2",
     "block": "+0",
     "damage": "10,10",
     "hit": "+6",
     "id": "Roger Jr.-BT.1+2",
     "input": "BT.1+2",
+    "name": "Double Spin",
     "startup": "i13",
     "target": "h,h"
   },
   {
+    "alt": "1+2,3",
     "block": "-13",
+    "crush": "js",
     "damage": ",24",
+    "hit": "+25cs",
     "id": "Roger Jr.-BT.1+2,3",
     "input": ",3",
+    "name": "Double Spin Castanet kick",
     "parent": "Roger Jr.-BT.1+2",
+    "startup": "i37~38",
     "target": ",m"
   },
   {
@@ -379,15 +441,19 @@
   },
   {
     "block": "+5c BT",
+    "crush": "js",
     "damage": "20",
+    "hit": "+17d",
     "id": "Roger Jr.-BT.3",
     "input": "BT.3",
     "name": "Twirl Tail",
+    "notes": "Weapon",
     "startup": "i22~23",
     "target": "m"
   },
   {
     "block": "-13",
+    "crush": "js",
     "damage": "21",
     "hit": "+32a (+22)",
     "id": "Roger Jr.-BT.3+4",
@@ -447,16 +513,19 @@
     "input": ",1+2",
     "notes": "* Combo from 1st hit\n* Transition to BT with B (-3/+1)\n* Jail from 1st block",
     "parent": "Roger Jr.-d+1+2",
+    "startup": "i14~15",
     "target": ",h,h"
   },
   {
     "block": "-13",
     "damage": ",36",
+    "hit": "+10a (-1)",
     "id": "Roger Jr.-d+1+2,1+2,2",
     "input": ",2",
     "name": "Animal Roundhouse",
-    "notes": "* Combo from 4th CH",
+    "notes": "* Balcony Break\n* Combo from 4th CH",
     "parent": "Roger Jr.-d+1+2,1+2",
+    "startup": "i15~17",
     "target": ",m"
   },
   {
@@ -480,6 +549,7 @@
     "id": "Roger Jr.-d+3",
     "input": "d+3",
     "name": "Tail Mopping",
+    "notes": "Weapon",
     "recv": "FC",
     "startup": "i16",
     "target": "l"
@@ -512,6 +582,7 @@
     "hit": "+3",
     "id": "Roger Jr.-db+3",
     "input": "db+3",
+    "notes": "Weapon",
     "startup": "i20~22",
     "target": "l"
   },
@@ -524,15 +595,18 @@
     "name": "Twin Roo Cutter",
     "notes": "* Combo from 1st hit\n* Cancel ROC transition with B, -2 on hit instead",
     "parent": "Roger Jr.-db+3",
+    "startup": "i22~23",
     "target": ",m"
   },
   {
     "block": "-17",
+    "crush": "js",
     "damage": "22",
+    "hit": "+14a (+4)",
     "id": "Roger Jr.-db+3+4",
     "input": "db+3+4",
     "name": "Animal Drop Kick",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* Can route into Animal Kick Rush",
     "startup": "i25",
     "target": "m"
   },
@@ -552,8 +626,9 @@
     "hit": "-8",
     "id": "Roger Jr.-db+4,3",
     "input": ",3",
-    "notes": "* Combo from 1st hit",
+    "notes": "* Combo from 1st hit\n* Jails from 1st hit",
     "parent": "Roger Jr.-db+4",
+    "startup": "i19",
     "target": ",m"
   },
   {
@@ -562,7 +637,9 @@
     "hit": "-8",
     "id": "Roger Jr.-db+4,3,4",
     "input": ",4",
+    "notes": "Combos from 2nd hit CH",
     "parent": "Roger Jr.-db+4,3",
+    "startup": "i20",
     "target": ",m"
   },
   {
@@ -571,17 +648,21 @@
     "hit": "-8",
     "id": "Roger Jr.-db+4,3,4,3",
     "input": ",3",
+    "notes": "Combos from 3rd hit",
     "parent": "Roger Jr.-db+4,3,4",
+    "startup": "i19",
     "target": ",m"
   },
   {
     "block": "-17",
     "damage": ",10",
+    "hit": "+9a (+0)",
     "id": "Roger Jr.-db+4,3,4,3,4",
     "input": ",4",
     "name": "Animal Kick Rush",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* Combos from 4th hit",
     "parent": "Roger Jr.-db+4,3,4,3",
+    "startup": "i20",
     "target": ",m"
   },
   {
@@ -600,27 +681,34 @@
     "id": "Roger Jr.-df+1,2",
     "input": ",2",
     "name": "Lovely Slap Combo",
-    "notes": "* Combo from 1st hit",
+    "notes": "* Combo from 1st hit\n* Delayable",
     "parent": "Roger Jr.-df+1",
+    "startup": "i17~18",
     "target": ",m"
   },
   {
+    "alt": "f,n,d,df+1",
     "block": "-16",
+    "crush": "js",
     "damage": "30",
+    "hit": "+24a (+14)",
     "id": "Roger Jr.-df+1+4",
     "input": "df+1+4",
     "name": "Animal Uppercut",
-    "notes": "* Tornado",
+    "notes": "* Tornado\n* 40 damage when using f,n,d,df+1 input",
     "startup": "i21~24",
     "target": "m"
   },
   {
     "block": "-7",
+    "ch": "+18",
     "damage": "17",
-    "hit": "+9 ROC",
+    "hit": "+9",
     "id": "Roger Jr.-df+2",
     "input": "df+2",
     "name": "Bandicoot Bomb",
+    "notes": "* Good sidestep left tracking\n* Transition to +9, +18 ROC on hit",
+    "recv": "ROC",
     "startup": "i15",
     "target": "m"
   },
@@ -630,28 +718,33 @@
     "hit": "+2",
     "id": "Roger Jr.-df+3",
     "input": "df+3",
-    "notes": "* Homing",
+    "notes": "* Homing\n* Weapon",
     "startup": "i19~20",
     "target": "m"
   },
   {
     "block": "-6",
     "damage": ",20",
+    "hit": "+23a (+14)",
     "id": "Roger Jr.-df+3,3",
     "input": ",3",
     "name": "Double Tail Flail",
-    "notes": "* Combo from 1st hit\n* Balcony Break",
+    "notes": "* Balcony Break\n* Combo from 1st hit",
     "parent": "Roger Jr.-df+3",
+    "startup": "i28~32",
     "target": ",h"
   },
   {
+    "block": "-17d",
     "crush": "js",
+    "damage": "45",
+    "hit": "+0d",
     "id": "Roger Jr.-df+3+4",
     "input": "df+3+4",
     "name": "Animal Rampage",
-    "notes": "* Unbreakable throw",
+    "notes": "* Transition to attack throw on up-close front standing hit\n* Unbreakable throw\n* -7c~+0c on far/BT/Side hit",
     "startup": "i28~35",
-    "target": "sm"
+    "target": "sm,t"
   },
   {
     "block": "-9",
@@ -659,17 +752,21 @@
     "hit": "+2",
     "id": "Roger Jr.-df+4",
     "input": "df+4",
+    "notes": "Knee",
     "startup": "i15~16",
     "target": "m"
   },
   {
     "block": "-8",
+    "crush": "js",
     "damage": ",20",
+    "hit": "+22a (+13)",
     "id": "Roger Jr.-df+4,3",
     "input": ",3",
     "name": "Tail Pillar Combo",
-    "notes": "* Combo from 1st hit\n* Balcony Break",
+    "notes": "* Balcony Break\n* Combo from 1st hit",
     "parent": "Roger Jr.-df+4",
+    "startup": "i20~21",
     "target": ",h"
   },
   {
@@ -684,11 +781,13 @@
   {
     "block": "-15",
     "damage": ",22",
+    "hit": "+8a (-1)",
     "id": "Roger Jr.-f+1+2,2",
     "input": ",2",
     "name": "Animal Gigaton Punch",
-    "notes": "* Combo from 1st hit\n* Balcony Break",
+    "notes": "* Balcony Break\n* Combo from 1st hit",
     "parent": "Roger Jr.-f+1+2",
+    "startup": "i24",
     "target": ",m"
   },
   {
@@ -698,42 +797,42 @@
     "id": "Roger Jr.-f+1+3",
     "input": "f+1+3",
     "name": "Astra Climb",
-    "notes": "* Unbreakable throw",
+    "notes": "* Unbreakable throw\n* Transition to +13 AST",
     "startup": "i15~16",
     "target": "t"
   },
   {
-    "alt": "ROC.1+3",
+    "alt": "* ROC.1+3\n* f,hcf+1",
     "block": "+0",
-    "damage": "45",
+    "damage": "45(50)/65(70)",
     "hit": "-10",
     "id": "Roger Jr.-f+1+4",
     "input": "f+1+4",
     "name": "Whirling Punishment",
-    "notes": "* Throw break 1",
+    "notes": "* Throw break 1\n* Perform tech ukemi to reduce 5 damage\n* 65 damage on wall splat \n* Input f,hcf+1 for bluespark\n* 50 damage on bluespark, 70 damage on wall splat\n* Opponent recovers FUFT",
     "startup": "i14",
     "target": "t"
   },
   {
     "block": "+3",
     "damage": "20",
-    "hit": "+19g",
+    "hit": "+19cg",
     "id": "Roger Jr.-f+2",
     "input": "f+2",
     "name": "Goo Goo Slugger",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* 6 chip damage on block",
     "startup": "i13",
     "target": "h"
   },
   {
-    "alt": "ROC.2+4",
+    "alt": "* ROC.2+4\n* f,hcf+2",
     "block": "-3",
-    "damage": "47",
+    "damage": "47(53)",
     "hit": "+0",
     "id": "Roger Jr.-f+2+3",
     "input": "f+2+3",
     "name": "Uluru Hurricane Bomb",
-    "notes": "* Throw break 2\n* Floor Break",
+    "notes": "* Floor Break\n* Throw break 2\n* Input f,hcf+2 for bluespark\n* 53 damage on bluespark\n* Opponent recovers FDFA\n* Swap position on break",
     "startup": "i14",
     "target": "t"
   },
@@ -746,45 +845,53 @@
     "id": "Roger Jr.-f+3",
     "input": "f+3",
     "name": "Tail Snap",
+    "notes": "Weapon",
     "startup": "i12",
     "target": "h"
   },
   {
-    "block": "-2 BT",
+    "block": "-2",
+    "crush": "js",
     "damage": "8",
-    "hit": "-1 BT",
+    "hit": "-1",
     "id": "Roger Jr.-f+4",
     "input": "f+4",
+    "recv": "BT",
     "startup": "i16~17",
     "target": "m"
   },
   {
     "block": "-13",
+    "crush": "js",
     "damage": ",15",
     "hit": "+26a (+16)",
     "id": "Roger Jr.-f+4,3",
     "input": ",3",
-    "notes": "* Combo from 1st hit",
+    "notes": "* Combo from 1st hit\n* Jails from 1st hit",
     "parent": "Roger Jr.-f+4",
+    "startup": "i11~12",
     "target": ",m"
   },
   {
     "block": "-16",
     "damage": ",14",
+    "hit": "+19a (+2)",
     "id": "Roger Jr.-f+4,3,3",
     "input": ",3",
     "name": "Ayer's Rock 'n' Roll",
-    "notes": "* Tornado",
+    "notes": "* Tornado\n* Weapon\n* Combos from 1st hit",
     "parent": "Roger Jr.-f+4,3",
+    "startup": "i24~25",
     "target": ",m"
   },
   {
     "block": "-9",
     "damage": "21",
+    "hit": "+18a (+9)",
     "id": "Roger Jr.-f,F+2",
     "input": "f,F+2",
     "name": "Sliding Hook",
-    "notes": "* Heat Engager\n\n* Balcony Break",
+    "notes": "* Heat Engager\n\n* Heat Dash +5, +62a (+42)\n\n* Balcony Break\n* 6 chip damage on block",
     "startup": "i15",
     "target": "m"
   },
@@ -792,53 +899,36 @@
     "block": "-2",
     "crush": "js",
     "damage": "35",
+    "hit": "+2d",
     "id": "Roger Jr.-f,F+3+4",
     "input": "f,F+3+4",
     "name": "Animal Missile Kick",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* 10 chip damage on block",
     "startup": "i28~30"
   },
   {
     "block": "+6",
     "crush": "js",
     "damage": "30",
+    "hit": "+14a (+4)",
     "id": "Roger Jr.-f,f,F+3",
     "input": "f,f,F+3",
     "name": "Baiame's Spear",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* 9 chip damage on block",
     "startup": "i23~24",
     "target": "m"
   },
   {
-    "alias": "Giant Swing",
-    "block": "+0",
-    "damage": "50",
-    "hit": "-10",
-    "id": "Roger Jr.-f,hcf+1",
-    "input": "f,hcf+1",
-    "name": "Whirling Punishment",
-    "notes": "* Throw break 1",
-    "startup": "i10",
-    "target": "t"
-  },
-  {
-    "block": "-3",
-    "damage": "53",
-    "hit": "+0",
-    "id": "Roger Jr.-f,hcf+2",
-    "input": "f,hcf+2",
-    "name": "Uluru Hurricane Bomb",
-    "notes": "* Throw break 2\n* Floor Break",
-    "startup": "i11",
-    "target": "t"
-  },
-  {
     "id": "Roger Jr.-f,n,d,df",
-    "input": "f,n,d,df"
+    "input": "f,n,d,df",
+    "name": "Nature Step"
   },
   {
+    "alt": "df+1+4",
     "block": "-16",
+    "crush": "js",
     "damage": "40",
+    "hit": "+24a (+14)",
     "id": "Roger Jr.-f,n,d,df+1",
     "input": "f,n,d,df+1",
     "name": "Animal Uppercut",
@@ -848,30 +938,39 @@
   },
   {
     "block": "-25~-13",
+    "crush": "cs",
     "damage": "25",
+    "hit": "+10a (+0)",
     "id": "Roger Jr.-FUFT.b+3+4",
     "input": "FUFT.b+3+4",
     "name": "Whirling Spring Kick",
     "notes": "* Balcony Break",
+    "recv": "BT",
     "startup": "i16~28",
     "target": "m"
   },
   {
-    "block": "+13 AST",
+    "block": "+13g",
+    "crush": "js",
     "damage": "50",
+    "hit": "0d",
     "id": "Roger Jr.-H.2+3",
     "input": "H.2+3",
     "name": "Mum's Instinct",
-    "notes": "* Heat Smash\n* Floor Break",
+    "notes": "* Heat Smash\n* Floor Break\n* Shift to attack throw on 1st hit\n* Transition to +13g AST on block",
+    "recv": "AST",
     "startup": "i18~33",
     "target": "m"
   },
   {
     "block": "-14",
     "damage": "21",
-    "hit": "+10 BOB",
+    "hit": "+10g",
     "id": "Roger Jr.-H.d+3+4",
     "input": "H.d+3+4",
+    "name": "Heartwarming Sweeper",
+    "notes": "* Weapon\n* Transition to +10g BOB on hit\n* Partially consumes remaining Heat time",
+    "recv": "BOB",
     "startup": "i20~21",
     "target": "l"
   },
@@ -882,40 +981,47 @@
     "hit": "+27g",
     "id": "Roger Jr.-H.f+2,1",
     "input": "H.f+2,1",
-    "notes": "* Combo from 1st hit\n* Jail from 1st block\n* Balcony Break",
-    "startup": "i13",
+    "notes": "* Balcony Break\n* Combo from 1st hit\n* Jail from 1st block\n* Partially consumes remaining Heat time",
+    "startup": "i22",
     "target": "h,h"
   },
   {
     "alt": "H.ROC.2,1,2",
-    "block": "+10 BOB",
+    "block": "+10g",
     "damage": ",20",
+    "hit": "+36a (10)",
     "id": "Roger Jr.-H.f+2,1,2",
     "input": ",2",
     "name": "Goo Goo Rush Straight",
-    "notes": "* Combo from 1st hit\n* Balcony Break",
+    "notes": "* Balcony Break\n* Combo from 1st hit\n* Transition to +10g BOB on block\n* Partially consumes remaining Heat time",
     "parent": "Roger Jr.-H.f+2,1",
+    "recv": "BOB",
+    "startup": "i28",
     "target": ",h"
   },
   {
     "alt": "H.ROC.2,1,df+2",
     "block": "-9",
     "damage": ",20",
+    "hit": "+66a (+50)",
     "id": "Roger Jr.-H.f+2,1,df+2",
     "input": ",df+2",
     "name": "Goo Goo Rush Upper",
-    "notes": "* Tornado",
+    "notes": "* Tornado\n* Partially consumes remaining Heat time",
     "parent": "Roger Jr.-H.f+2,1",
+    "startup": "i28~29",
     "target": ",m"
   },
   {
     "block": "+0",
     "crush": "pc6~",
     "damage": "20",
-    "hit": "+10 BOB",
+    "hit": "+10g",
     "id": "Roger Jr.-H.f+3+4",
     "input": "H.f+3+4",
-    "notes": "* Tornado",
+    "name": "Tasmanian Express",
+    "notes": "* Tornado\n* Chest attack, unparryable by Asuka, Nina, etc\n* Transition to +10g BOB on hit\n* Partially consumes remaining Heat time",
+    "recv": "BOB",
     "startup": "i15~40",
     "target": "m"
   },
@@ -936,10 +1042,11 @@
   {
     "block": "+7 ROC",
     "damage": "25",
+    "hit": "+28d (+20)",
     "id": "Roger Jr.-hFC.1+2",
     "input": "hFC.1+2",
     "name": "Kangaroo Attack",
-    "notes": "* Balcony Break\n* Cancel ROC transition with B, +3 on block instead",
+    "notes": "* Balcony Break\n* Cancel ROC transition with B, +3 on block instead\n* 5 chip damage on block",
     "startup": "i20~24",
     "target": "m"
   },
@@ -959,12 +1066,13 @@
   },
   {
     "block": "-14",
-    "ch": "+13 AST",
+    "ch": "+13g AST",
     "damage": "20",
     "hit": "+6",
     "id": "Roger Jr.-hFC.3",
     "input": "hFC.3",
     "name": "Tail Brush",
+    "notes": "Weapon",
     "startup": "i21~22",
     "target": "l"
   },
@@ -985,7 +1093,8 @@
     "id": "Roger Jr.-Left throw",
     "input": "Left throw",
     "name": "Animal Face Crusher",
-    "notes": "* Throw break 1\n* Floor Break",
+    "notes": "* Floor Break\n* Throw break 1\n* Opponent recovers FDFA",
+    "startup": "i12~14",
     "target": "t"
   },
   {
@@ -995,6 +1104,7 @@
     "hit": "+0d",
     "id": "Roger Jr.-R.df+1+2",
     "input": "R.df+1+2",
+    "name": "Family Moon Rocket",
     "notes": "* Rage Art\n* Removes Recoverable Health\n* Reversal Break\n* Damage increases with lower health, maximum 82\n* Freezes match timer on activation equal to (total frame idle recovery - 5F) or 57F when canceled by any action\n* Freezes match timer on hit by 15F\n* 114F timestop on activation\n* 20F timestop on block\n* r24 opponent blockstun (r44 effective blockstun w/ timestop)\n* Restores 13 recoverable health on hit\n* Transition to attack throw on hit\n* Consumes Rage",
     "recv": "r42",
     "startup": "i20",
@@ -1008,7 +1118,8 @@
     "id": "Roger Jr.-Right throw",
     "input": "Right throw",
     "name": "Animal Rolling Arm Lock",
-    "notes": "* Throw break 2",
+    "notes": "* Throw break 2\n* Opponent recovers FUFA",
+    "startup": "i12~14",
     "target": "t"
   },
   {
@@ -1018,35 +1129,43 @@
     "id": "Roger Jr.-ROC.1",
     "input": "ROC.1",
     "name": "Wind-up Hook",
+    "notes": "7 chip damage on block",
     "startup": "i28~29",
     "target": "m"
   },
   {
     "block": "-14c",
+    "crush": "js",
     "damage": "11,8,10",
+    "hit": "+0d",
     "id": "Roger Jr.-ROC.1+2",
     "input": "ROC.1+2",
     "name": "Road Roller",
-    "notes": "* Combo from 1st hit\n* Floor Break",
+    "notes": "* Floor Break\n* Combo from 1st hit",
     "startup": "i18~19",
     "target": "m,m,m"
   },
   {
     "block": "-19",
+    "crush": "js",
+    "damage": ",10",
+    "hit": "+59a (+43)",
     "id": "Roger Jr.-ROC.1+2,1+2",
     "input": ",1+2",
     "name": "Rolling Joey",
-    "notes": "* Tornado",
-    "parent": "Roger Jr.-ROC.1+2"
+    "notes": "* Tornado\n* Combos from 1st hit\n* Jails from 1st hit",
+    "parent": "Roger Jr.-ROC.1+2",
+    "startup": "i16",
+    "target": ",m"
   },
   {
     "block": "+3",
     "damage": "22",
-    "hit": "+23g",
+    "hit": "+23cg",
     "id": "Roger Jr.-ROC.2",
     "input": "ROC.2",
     "name": "Wind-up Straight",
-    "notes": "* Balcony Break",
+    "notes": "* Balcony Break\n* 5 chip damage on block",
     "startup": "i15",
     "target": "h"
   },
@@ -1063,6 +1182,7 @@
   {
     "block": "-9",
     "damage": "25",
+    "hit": "+25a (+14)",
     "id": "Roger Jr.-ROC.3+4",
     "input": "ROC.3+4",
     "name": "Wind-up Hip Press",
@@ -1086,23 +1206,26 @@
     "id": "Roger Jr.-ROC.4,3",
     "input": ",3",
     "name": "Horse Kick Combo",
-    "notes": "* Heat Engager\n\n* Combo from 1st hit\n* Balcony Break",
+    "notes": "* Heat Engager\n\n* Heat Dash +5, +42a (+27)\n\n* Balcony Break\n* Combo from 1st hit",
     "parent": "Roger Jr.-ROC.4",
     "target": ",m"
   },
   {
+    "alt": "f,n,d,df",
     "id": "Roger Jr.-ROC.df",
     "input": "ROC.df",
     "name": "Nature Step"
   },
   {
     "block": "-37",
+    "ch": "+73a (+57)",
     "crush": "cs",
     "damage": "18",
     "hit": "+5",
     "id": "Roger Jr.-SS.4",
     "input": "SS.4",
     "name": "Animal Sweep",
+    "notes": "Has a clean hit effect (+72a (+56) on hit)",
     "startup": "i21~22",
     "target": "l"
   },
@@ -1111,6 +1234,7 @@
     "block": "+2c",
     "crush": "js",
     "damage": "25",
+    "hit": "+22a",
     "id": "Roger Jr.-u+1+2",
     "input": "u+1+2",
     "name": "Capital Punishment",
@@ -1122,9 +1246,11 @@
     "block": "+0",
     "crush": "js",
     "damage": "8,12",
+    "hit": "+59a",
     "id": "Roger Jr.-u+3+4",
     "input": "u+3+4",
     "name": "Spinning Tail Whip",
+    "notes": "Weapon",
     "startup": "i28~29",
     "target": "m,m"
   },
@@ -1143,6 +1269,7 @@
     "block": "-5",
     "crush": "js",
     "damage": "30",
+    "hit": "+15a",
     "id": "Roger Jr.-ub+4",
     "input": "ub+4",
     "name": "Rolling Toe Drop",
@@ -1169,7 +1296,7 @@
     "id": "Roger Jr.-uf+1+2",
     "input": "uf+1+2",
     "name": "Naughty Tacker",
-    "notes": "* Throw break 1+2",
+    "notes": "* Throw break 1+2\n* Opponent recovers FUFT",
     "startup": "i12",
     "target": "t"
   },
@@ -1177,11 +1304,13 @@
     "alt": "* u+1,2\n* ub+1,2",
     "block": "-13",
     "damage": ",20",
+    "hit": "+13a (-4)",
     "id": "Roger Jr.-uf+1,2",
     "input": ",2",
     "name": "Zip 'n' Upper",
-    "notes": "* Combo from 1st hit\n* Tornado\n* Balcony Break",
+    "notes": "* Tornado\n* Balcony Break\n* Combo from 1st hit",
     "parent": "Roger Jr.-uf+1",
+    "startup": "i15~16",
     "target": ",m"
   },
   {
@@ -1194,17 +1323,20 @@
     "name": "Zip 'n' Tail",
     "notes": "* Combo from 1st hit\n* Cancel ROC transition with B, +5 on hit instead",
     "parent": "Roger Jr.-uf+1",
+    "startup": "i22~23",
     "target": ",m"
   },
   {
     "alt": "* u+2\n* ub+2",
     "block": "+5",
+    "ch": "+51a",
     "crush": "js",
     "damage": "20",
     "hit": "+7c",
     "id": "Roger Jr.-uf+2",
     "input": "uf+2",
     "name": "Whac-A-Mole",
+    "notes": "4 chip damage on block",
     "startup": "i21~22",
     "target": "m"
   },
@@ -1213,10 +1345,11 @@
     "block": "-9",
     "crush": "js",
     "damage": "16,20",
+    "hit": "+20a (+11)",
     "id": "Roger Jr.-uf+3",
     "input": "uf+3",
     "name": "Helicopter Kick",
-    "notes": "* Homing\n* Combo from 1st hit\n* Jail from 1st block\n* Balcony Break",
+    "notes": "* Homing\n* Balcony Break\n* Strong Aerial Tailspin\n* Combo from 1st hit\n* Jail from 1st block",
     "startup": "i24~25",
     "target": "m,h"
   },
@@ -1237,6 +1370,7 @@
     "block": "-13",
     "crush": "js",
     "damage": "13",
+    "hit": "+32a (+22)",
     "id": "Roger Jr.-uf+4",
     "input": "uf+4",
     "name": "Rising Roo Kick",
@@ -1247,6 +1381,7 @@
     "block": "-19",
     "crush": "js",
     "damage": "24",
+    "hit": "+12a (+2)",
     "id": "Roger Jr.-uf,n,3",
     "input": "uf,n,3",
     "notes": "* Balcony Break",
@@ -1257,6 +1392,7 @@
     "block": "-13",
     "crush": "js",
     "damage": "20",
+    "hit": "+32a (+22)",
     "id": "Roger Jr.-uf,n,4",
     "input": "uf,n,4",
     "name": "Delayed Rising Roo Kick",
@@ -1265,11 +1401,13 @@
   },
   {
     "block": "-16",
+    "crush": "js",
     "damage": "22",
+    "hit": "+44a (+34) AST",
     "id": "Roger Jr.-ws1",
     "input": "ws1",
     "name": "Liftoff Knuckle",
-    "notes": "* Tornado",
+    "notes": "* Tornado\n* Transitions to AST on hit only\n* Does not transition to AST when hitting a downed opponent",
     "startup": "i15~16",
     "target": "m"
   },
@@ -1285,11 +1423,13 @@
   {
     "block": "-7",
     "damage": ",23",
+    "hit": "+15a (+6)",
     "id": "Roger Jr.-ws2,1",
     "input": ",1",
     "name": "Boomerang Bash",
-    "notes": "* Combo from 1st hit\n* Balcony Break",
+    "notes": "* Balcony Break\n* Combo from 1st hit\n* Delayable",
     "parent": "Roger Jr.-ws2",
+    "startup": "i20",
     "target": ",h"
   },
   {
@@ -1301,6 +1441,7 @@
     "name": "Boomerang Punch",
     "notes": "* Combo from 1st hit",
     "parent": "Roger Jr.-ws2",
+    "startup": "i19",
     "target": ",m"
   },
   {
@@ -1322,16 +1463,19 @@
     "name": "Spring Stomp Kick",
     "notes": "* Combo from 1st hit",
     "parent": "Roger Jr.-ws3",
+    "startup": "i5~6",
     "target": ",h"
   },
   {
     "block": "+7c",
     "damage": ",25",
+    "hit": "+33d",
     "id": "Roger Jr.-ws3,3*",
     "input": ",3*",
     "name": "Charge Stomp Kick",
-    "notes": "* Combo from 1st CH\n* Floor Break",
+    "notes": "* Floor Break\n* Combo from 1st CH",
     "parent": "Roger Jr.-ws3",
+    "startup": "i23~25",
     "target": ",m"
   },
   {

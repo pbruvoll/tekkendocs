@@ -1,6 +1,9 @@
 Command;Hit level;Damage;Start up frame;Block frame;Hit frame;Counter hit frame;Notes;Tags;Transitions;Name;Recovery;Recovery state;Image;Video;Wavu id;Character id;YT Video;YT Start;YT End
 2+3;m;"[12;12]";i16;+1;+2c;;"* Heat Burst
-* Cancel to r45 with b,b on frame 42
+* 46f timestop at frame 14 of activation (t92)
+* Cancel to r87 with b,b on frame 42 (frame 28 of timestop)
+** t41 r27 effective recovery
+* 20f timestop on block or hit
 * 2 chip damage on block
 * 12 chip damage on hit
 * Only deals recoverable damage
@@ -31,11 +34,15 @@ R.df+1+2;m,t;55+;i20;-18;+0d;;"* Rage Art
 * Removes Recoverable Health
 * Reversal Break
 * Damage increases with lower health, maximum 82
-* Freezes match timer on activation and on hit
-* Restores recoverable health on hit
+* Freezes match timer on activation equal to (total frame idle recovery - 5F) or 57F when canceled by any action
+* Freezes match timer on hit by 15F
+* 114F timestop on activation
+* 20F timestop on block
+* r24 opponent blockstun (r44 effective blockstun w/ timestop)
+* Restores 13 recoverable health on hit
 * Transition to attack throw on hit
 * Consumes Rage
-* Power crush 8~";ra rbr pc8~;;Sacred Dismantle Spark;39;;;File:Reina-R.df+1+2.mp4;Reina-R.df+1+2;reina;;;
+* Power crush 8~20";ra rbr pc8~20;;Sacred Dismantle Spark;42;;;File:Reina-R.df+1+2.mp4;Reina-R.df+1+2;reina;;;
 1;h;5;i10;+1;+8;;Recovers 2f faster on hit or block (t27 r17);;;Jab;19;;File:Reina-1.jpg;File:Reina-1.mp4;Reina-1;reina;tQ7W93pdoos;3;10
 1,1;h, h;5, 6;i10, i15;-1;+8;;Jail from 1st attack with 2f delay;;;;19;;File:Reina-1,1.jpg;File:Reina-1,1.mp4;Reina-1,1;reina;tQ7W93pdoos;3;10
 1,1,2;h, h, m;5, 6, 12;i10, ,i13;-17;+11;;"* Wall Crush +23g on hit, +14g without transition
@@ -146,7 +153,7 @@ H.f+3+4*,4;m, m;30, 28;i67, i27;-8;+23a (+3);;"* Balcony Break
 H.f+3+4,4;m, m;25, 28;i43, i27;-8;+23a (+3);;"* Balcony Break
 * Combo from 1st hit";bbr;;Ouhen Manji Lethal Fury;42;;File:Reina-f+3+4,H.4.jpg;File:Reina-f+3+4,H.4.mp4;Reina-f+3+4,H.4;reina;;;
 df+1;m;8;i13~14;-3;+4;;"* Transition to SEN r18 with F (-3/+4)
-* Cannot block up to i15 on empty transition on block";;SEN;;20;;;File:Reina-df+1.mp4;Reina-df+1;reina;;;
+* Cannot block up to i15 on empty transition on block";;SEN;Sentotsu;20;;;File:Reina-df+1.mp4;Reina-df+1;reina;;;
 df+1,1;m, h;8, 10;i13~14, i20;-4;+7;;"* Combo from 1st hit with 4F delay
 * Move can be delayed by 5F
 * Input can be delayed by 7F";;;Muso Tensho;23;;;File:Reina-df+1,1.mp4;Reina-df+1,1;reina;;;
@@ -172,7 +179,7 @@ df+4,2,3;m, m, h;14, 10, 20;i15, ,i27;-8;+35a;+71a (+55);"* Tornado
 df+3+4;m,h;5,10;i16,i5~9;-15;+2;;"Transition to attack throw on CH
 * High crush 9~14";cs9~14;;;29;;;File:Reina-df+3+4.mp4;Reina-df+3+4;reina;;;
 df+3+4,4;m,h, m;5,10, 20;i16,i5~9, i20;-14;+50 (+19);+54a;Combo from 1st hit;;;Kasho Maki-manji;36;;;File:Reina-df+3+4,4.mp4;Reina-df+3+4,4;reina;;;
-d+1;sl;5;i10;-5;+6;;"* Transition to standing r24 with f
+d+1;sl;5;i10;-5;+6;;"* Transition to standing r24 cs1~25 with f at frame 25
 * +6c on crouching hit
 * High crush 4~";cs4~;FC;Crouch Jab;24;FC;;File:Reina-d+1.mp4;Reina-d+1;reina;;;
 d+2;m;17;i15;+0c;+3c;+33d;"* Spike
