@@ -46,8 +46,13 @@ export const hasVideo = (move: Pick<Move, 'ytVideo' | 'video'>) =>
   Boolean(move.ytVideo || move.video);
 
 export const videoFileNameFromMove = (move: Move): string => {
-  return `${splitMoveId(move.id)
-    .command.toLowerCase()
+  const { command } = splitMoveId(move.id);
+  // generic has both uf+1 and the held UF+1 (and the same for 2), so the held ones get "ufx"
+  const name = ['Generic-UF+1', 'Generic-UF+2'].includes(move.id)
+    ? command.replace('UF+', 'ufx+')
+    : command;
+  return `${name
+    .toLowerCase()
     .replace(/ /g, '-')
     .replace(/\(/g, '')
     .replace(/\)/g, '')

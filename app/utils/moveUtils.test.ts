@@ -31,6 +31,8 @@ test.each([
   ['Steve-after-2steps+1', 'after-2steps+1.mp4'],
   ['Bob-(back to wall).b,b,UB', 'back-to-wall.b,b,ub.mp4'],
   ['Heihachi-ub+1+2*', 'ub+1+2x.mp4'],
+  ['Generic-UF+1', 'ufx+1.mp4'],
+  ['Generic-uf+1', 'uf+1.mp4'],
 ])('videoFileNameFromMove(%s) is %s', (id, fileName) => {
   expect(videoFileNameFromMove(moveWithId(id))).toBe(fileName);
 });

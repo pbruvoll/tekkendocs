@@ -266,6 +266,9 @@ export const charVideoInfoT8: Record<
   'roger-jr': {
     videoPostFix: '-640',
   },
+  generic: {
+    videoPostFix: '-640',
+  },
 };
 
 export const newMovesT8s3: Set<string> = new Set([
