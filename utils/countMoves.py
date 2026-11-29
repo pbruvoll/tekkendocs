@@ -51,7 +51,8 @@ chars = []
 for folder in os.listdir(inputDir) :
 
     folderPath = os.path.join(inputDir, folder) # folderPath will be folder of one char, e.g. "c:\Anna"
-    if(os.path.isdir(folderPath) and not "test" in folder):
+    # generic holds the moves shared by every character, so it is no character of its own
+    if(os.path.isdir(folderPath) and not "test" in folder and folder.lower() != "generic"):
       chars.append(countMoves(folderPath))
 
 print(chars)

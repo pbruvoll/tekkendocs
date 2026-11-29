@@ -2,6 +2,7 @@ import { cx } from 'class-variance-authority';
 import { Link } from 'react-router';
 import { Badge } from '~/components/ui/badge';
 import { Card } from '~/components/ui/card';
+import { getCharacterDisplayName } from '~/features/characterPage/characterDisplayName';
 
 export type CharacterCard2Props = {
   size?: 'medium' | 'large';
@@ -53,8 +54,8 @@ export const CharacterCard2 = ({
             </div>
           </>
         ) : (
-          <div className="overflow-hidden text-ellipsis whitespace-nowrap text-center capitalize text-primary max-xs:text-xs">
-            {name === 'mokujin' ? 'All Characters' : name}
+          <div className="line-clamp-2 text-balance px-1 text-center leading-tight capitalize text-primary max-xs:text-xs">
+            {getCharacterDisplayName(name)}
           </div>
         )}
       </Card>

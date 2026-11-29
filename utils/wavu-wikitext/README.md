@@ -12,7 +12,9 @@ The only requirement is `requests`, which is already installed if the wavu impor
 
 ## How to run it
 
-Without arguments, the movelist of every character is downloaded. There is also
+Without arguments, the movelist of every character is downloaded, together with the
+[Generic movelist](https://wavu.wiki/t/Generic_movelist), which holds the moves every character
+has. There is also
 `utils\download-wavu-wikitext.bat`, which can be double clicked to do the same.
 
 ```
@@ -28,7 +30,7 @@ tekkendocs\utils\wavu-wikitext>python download_wikitext.py "Anna" "Armor King" "
 
 The characters are the ones in the character list of the wavu importer
 (`utils\wavu-importer\src\resources\character_list.json`). `-` can be used instead of space, so
-`armor king` and `armor-king` both work.
+`armor king` and `armor-king` both work. `Generic` downloads only the generic movelist.
 
-The files are written to `utils\wavu-wikitext\data`, one file per character (`Armor King`
-becomes `armor-king.txt`).
+The files are written to `data\t8\wavu`, one file per character (`Armor King`
+becomes `armor-king-wavu.txt`).

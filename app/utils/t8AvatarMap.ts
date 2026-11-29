@@ -26,6 +26,8 @@ import fahkumram from '~/images/t8/avatars/fahkumram-128.webp';
 import fahkumramBrand from '~/images/t8/avatars/fahkumram-brand-128.webp';
 import feng from '~/images/t8/avatars/feng-128.webp';
 import fengBrand from '~/images/t8/avatars/feng-brand-128.webp';
+import generic from '~/images/t8/avatars/generic-128.webp';
+import genericBrand from '~/images/t8/avatars/generic-brand-128.webp';
 import heihachi from '~/images/t8/avatars/heihachi-128.webp';
 import heihachiBrand from '~/images/t8/avatars/heihachi-brand-128.webp';
 import hwoarang from '~/images/t8/avatars/hwoarang-128.webp';
@@ -119,6 +121,7 @@ export const t8AvatarMap: Record<string, string> = {
   lidia,
   lili,
   mokujin,
+  generic,
   raven,
   'miary-zo': miaryZo,
   nina,
@@ -166,6 +169,7 @@ export const t8AvatarBrandMap: Record<string, string> = {
   lidia: lidiaBrand,
   lili: liliBrand,
   mokujin: mokujinBrand,
+  generic: genericBrand,
   raven: ravenBrand,
   'miary-zo': miaryZoBrand,
   nina: ninaBrand,

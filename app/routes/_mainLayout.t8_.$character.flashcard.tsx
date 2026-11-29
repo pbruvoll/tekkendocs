@@ -381,8 +381,14 @@ const StartPage = ({
             <h2>Flash Cards</h2>
           </CardTitle>
           <CardDescription>
-            Test your knowledge of{' '}
-            <span className="capitalize">{characterName}</span>'s frame data
+            {characterName === 'generic' ? (
+              'Test your knowledge of the frame data of the generic moves'
+            ) : (
+              <>
+                Test your knowledge of{' '}
+                <span className="capitalize">{characterName}</span>'s frame data
+              </>
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent>

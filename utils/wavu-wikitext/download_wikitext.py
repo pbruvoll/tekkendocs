@@ -18,7 +18,7 @@ TITLES_PER_REQUEST = 50
 USER_AGENT = "tekkendocs-wikitext-downloader/1.0 (https://tekkendocs.com)"
 
 base_path = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.join(base_path, "data")
+OUTPUT_DIR = os.path.abspath(os.path.join(base_path, "..", "..", "data", "t8", "wavu"))
 CHARACTER_LIST_PATH = os.path.abspath(
     os.path.join(base_path, "..", "wavu-importer", "src", "resources", "character_list.json")
 )
@@ -46,9 +46,9 @@ def to_character_name(name: str) -> str:
     return by_key[key]
 
 
-# "Armor King" -> "armor-king.txt"
+# "Armor King" -> "armor-king-wavu.txt"
 def to_file_name(character: str) -> str:
-    return _match_key(character).replace(" ", "-") + ".txt"
+    return _match_key(character).replace(" ", "-") + "-wavu.txt"
 
 
 # returns a dict of character -> wikitext

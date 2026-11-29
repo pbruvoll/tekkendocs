@@ -99,6 +99,7 @@ const charsT8: string[] = [
   'yoshimitsu',
   'zafina',
   'mokujin',
+  'generic',
 ];
 
 export const charsTag2 = [

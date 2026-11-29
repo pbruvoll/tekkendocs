@@ -12,6 +12,7 @@ import dragunov from '~/images/t8/avatars/dragunov-brand-256.webp';
 import eddy from '~/images/t8/avatars/eddy-brand-256.webp';
 import fahkumram from '~/images/t8/avatars/fahkumram-brand-256.webp';
 import feng from '~/images/t8/avatars/feng-brand-256.webp';
+import generic from '~/images/t8/avatars/generic-brand-256.webp';
 import heihachi from '~/images/t8/avatars/heihachi-brand-256.webp';
 import hwoarang from '~/images/t8/avatars/hwoarang-brand-256.webp';
 import jack8 from '~/images/t8/avatars/jack-8-brand-256.webp';
@@ -75,6 +76,7 @@ export const t8AvatarBrandMap256: Record<string, string> = {
   lidia,
   lili,
   mokujin,
+  generic,
   raven,
   'miary-zo': miaryZo,
   nina,
