@@ -16,15 +16,16 @@
 |id=Roger Jr.-H.2+3
 |parent=
 |input=H.2+3
+|al=H.ROC.2+3
 |name=Mum's Instinct
 |target=m
 |damage=50
 |startup=i18~33
-|block=+13 AST
-|hit=
+|block=+13g
+|hit=±0d
 |ch=
-|crush=
-|recv=
+|crush=js
+|recv=AST
 |tot=
 |range=
 |tracksLeft=
@@ -32,6 +33,8 @@
 |notes={{Plainlist|
 * {{HeatSmash}}
 * {{FB}}
+* Shift to attack throw on 1st hit
+* Transition to +13g AST on block
 }}
 }}
 {{Move
@@ -42,7 +45,7 @@
 |name=
 |target=h,h
 |damage=15,20
-|startup=i13
+|startup=i22
 |block=-1
 |hit=+27g
 |ch=
@@ -53,9 +56,10 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
+* {{BB}}
 * Combo from 1st hit
 * Jail from 1st block
-* {{BB}}
+* Partially consumes remaining Heat time
 }}
 }}
 {{Move
@@ -66,19 +70,21 @@
 |name=Goo Goo Rush Straight
 |target=,h
 |damage=,20
-|startup=
-|block=+10 BOB
-|hit=
+|startup=i28
+|block=+10g
+|hit=+36a (10)
 |ch=
 |crush=
-|recv=
+|recv=BOB
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st hit
 * {{BB}}
+* Combo from 1st hit
+* Transition to +10g BOB on block
+* Partially consumes remaining Heat time
 }}
 }}
 {{Move
@@ -89,9 +95,9 @@
 |name=Goo Goo Rush Upper
 |target=,m
 |damage=,20
-|startup=
+|startup=i28~29
 |block=-9
-|hit=
+|hit=+66a (+50)
 |ch=
 |crush=
 |recv=
@@ -101,47 +107,55 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{Tornado}}
+* Partially consumes remaining Heat time
 }}
 }}
 {{Move
 |id=Roger Jr.-H.f+3+4
 |parent=
 |input=H.f+3+4
-|name=
+|name=Tasmanian Express
 |target=m
 |damage=20
 |startup=i15~40
 |block=+0
-|hit=+10 BOB
+|hit=+10g
 |ch=
 |crush=pc6~
-|recv=
+|recv=BOB
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
 * {{Tornado}}
+* Chest attack, unparryable by Asuka, Nina, etc
+* Transition to +10g BOB on hit
+* Partially consumes remaining Heat time
 }}
 }}
 {{Move
 |id=Roger Jr.-H.d+3+4
 |parent=
 |input=H.d+3+4
-|name=
+|name=Heartwarming Sweeper
 |target=l
 |damage=21
 |startup=i20~21
 |block=-14
-|hit=+10 BOB
+|hit=+10g
 |ch=
 |crush=
-|recv=
+|recv=BOB
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Plainlist|
+* {{Weapon}}
+* Transition to +10g BOB on hit
+* Partially consumes remaining Heat time
+}}
 }}
 
 {{MoveQuery|Roger Jr.-1,2,2}}
@@ -163,7 +177,7 @@
 |name=Left Right Combo
 |target=,h
 |damage=,10
-|startup=
+|startup=i10
 |block=-3
 |hit=+8
 |ch=
@@ -175,6 +189,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Combo from 1st hit
+* Jail from 1st block
 }}
 }}
 {{Move
@@ -184,10 +199,10 @@
 |name=Left Right Body Blow
 |target=,m
 |damage=,18
-|startup=
+|startup=i19
 |block=-10
 |hit=+5
-|ch=
+|ch=+39d (+31)
 |crush=
 |recv=
 |tot=
@@ -196,6 +211,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Combo from 1st CH
+* Delayable
 }}
 }}
 {{Move
@@ -205,9 +221,9 @@
 |name=Left Right Arrow
 |target=,h
 |damage=,21
-|startup=
+|startup=i23
 |block=-6
-|hit=
+|hit=+17d
 |ch=
 |crush=
 |recv=
@@ -217,6 +233,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{HeatEngager}}
+* {{HeatDash| +5, +43d (+35)}}
 * Combo from 1st CH
 }}
 }}
@@ -227,9 +244,9 @@
 |name=One Two Kangaroo Combo
 |target=,h
 |damage=,22
-|startup=
+|startup=i19
 |block=-5
-|hit=
+|hit=+19a (+10)
 |ch=
 |crush=
 |recv=
@@ -239,6 +256,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Combo from 1st CH
+* Delayable
 }}
 }}
 {{Move
@@ -267,9 +285,9 @@
 |name=Half Beat Combo
 |target=,m
 |damage=,14
-|startup=
+|startup=i22
 |block=-1
-|hit=+9 ROC
+|hit=+9
 |ch=
 |crush=
 |recv=
@@ -279,7 +297,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Combo from 1st hit
-* Cancel ROC transition with B, +6 on hit instead
+* Cancel ROC transition to +6 Standing with B 
 }}
 }}
 {{Move
@@ -308,19 +326,20 @@
 |name=Animal Sobat Combo
 |target=,m
 |damage=,20
-|startup=
+|startup=i21~22
 |block=-13
-|hit=
+|hit=+10a (+1)
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st CH
 * {{BB}}
+* Combo from 1st CH
+* Cancel into -4, -18 BT with B
 }}
 }}
 {{Move
@@ -340,12 +359,13 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{BB}} on counterhit
 }}
 {{Move
 |id=Roger Jr.-1+2
 |parent=
 |input=1+2
+|alt=BT.1+2
 |name=Double Spin
 |target=h,h
 |damage=10,10
@@ -368,14 +388,15 @@
 |id=Roger Jr.-1+2,3
 |parent=Roger Jr.-1+2
 |input=,3
+|alt=BT.1+2,3
 |name=Double Spin Castanet Kick
 |target=,m
 |damage=,24
-|startup=
+|startup=i37~38
 |block=-13
-|hit=
+|hit=+25cs
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -395,9 +416,9 @@
 |damage=21
 |startup=i18~19
 |block=-20
-|hit=
+|hit=+33a (+23)
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -405,6 +426,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{Tornado}}
+* {{Weapon}}
 }}
 }}
 
@@ -420,7 +442,7 @@
 |damage=20
 |startup=i13
 |block=+3
-|hit=+19g
+|hit=+19cg
 |ch=
 |crush=
 |recv=
@@ -430,6 +452,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* 6 chip damage on block
 }}
 }}
 {{Move
@@ -449,7 +472,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Weapon}}
 }}
 {{Move
 |id=Roger Jr.-f+4
@@ -459,11 +482,11 @@
 |target=m
 |damage=8
 |startup=i16~17
-|block=-2 BT
-|hit=-1 BT
+|block=-2
+|hit=-1
 |ch=
-|crush=
-|recv=
+|crush=js
+|recv=BT
 |tot=
 |range=
 |tracksLeft=
@@ -477,11 +500,11 @@
 |name=
 |target=,m
 |damage=,15
-|startup=
+|startup=i11~12
 |block=-13
 |hit=+26a (+16)
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -489,6 +512,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Combo from 1st hit
+* Jails from 1st hit
 }}
 }}
 {{Move
@@ -498,9 +522,9 @@
 |name=Ayer's Rock 'n' Roll
 |target=,m
 |damage=,14
-|startup=
+|startup=i24~25
 |block=-16
-|hit=
+|hit=+19a (+2)
 |ch=
 |crush=
 |recv=
@@ -510,6 +534,8 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{Tornado}}
+* {{Weapon}}
+* Combos from 1st hit
 }}
 }}
 {{Move
@@ -538,9 +564,9 @@
 |name=Animal Gigaton Punch
 |target=,m
 |damage=,22
-|startup=
+|startup=i24
 |block=-15
-|hit=
+|hit=+8a (-1)
 |ch=
 |crush=
 |recv=
@@ -549,8 +575,8 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st hit
 * {{BB}}
+* Combo from 1st hit
 }}
 }}
 
@@ -582,7 +608,7 @@
 |name=Lovely Slap Combo
 |target=,m
 |damage=,15
-|startup=
+|startup=i17~18
 |block=-10
 |hit=+5
 |ch=
@@ -594,6 +620,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Combo from 1st hit
+* Delayable
 }}
 }}
 {{Move
@@ -605,15 +632,18 @@
 |damage=17
 |startup=i15
 |block=-7
-|hit=+9 ROC
-|ch=
+|hit=+9
+|ch=+18
 |crush=
-|recv=
+|recv=ROC
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Plainlist|
+* Good sidestep left tracking
+* Transition to +9, +18 ROC on hit
+}}
 }}
 {{Move
 |id=Roger Jr.-df+3
@@ -634,6 +664,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{Homing}}
+* {{Weapon}}
 }}
 }}
 {{Move
@@ -643,9 +674,9 @@
 |name=Double Tail Flail
 |target=,h
 |damage=,20
-|startup=
+|startup=i28~32
 |block=-6
-|hit=
+|hit=+23a (+14)
 |ch=
 |crush=
 |recv=
@@ -654,8 +685,8 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st hit
 * {{BB}}
+* Combo from 1st hit
 }}
 }}
 {{Move
@@ -675,7 +706,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Knee}}
 }}
 {{Move
 |id=Roger Jr.-df+4,3
@@ -684,52 +715,9 @@
 |name=Tail Pillar Combo
 |target=,h
 |damage=,20
-|startup=
+|startup=i20~21
 |block=-8
-|hit=
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes={{Plainlist|
-* Combo from 1st hit
-* {{BB}}
-}}
-}}
-{{Move
-|id=Roger Jr.-df+1+4
-|parent=
-|input=df+1+4
-|name=Animal Uppercut
-|target=m
-|damage=30
-|startup=i21~24
-|block=-16
-|hit=
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes={{Plainlist|
-* {{Tornado}}
-}}
-}}
-{{Move
-|id=Roger Jr.-df+3+4
-|parent=
-|input=df+3+4
-|name=Animal Rampage
-|target=sm
-|damage=
-|startup=i28~35
-|block=
-|hit=
+|hit=+22a (+13)
 |ch=
 |crush=js
 |recv=
@@ -738,7 +726,54 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
+* {{BB}}
+* Combo from 1st hit
+}}
+}}
+{{Move
+|id=Roger Jr.-df+1+4
+|parent=
+|input=df+1+4
+|alt=f,n,d,df+1
+|name=Animal Uppercut
+|target=m
+|damage=30
+|startup=i21~24
+|block=-16
+|hit=+24a (+14)
+|ch=
+|crush=js
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes={{Plainlist|
+* {{Tornado}}
+* 40 damage when using f,n,d,df+1 input
+}}
+}}
+{{Move
+|id=Roger Jr.-df+3+4
+|parent=
+|input=df+3+4
+|name=Animal Rampage
+|target=sm,t
+|damage=45
+|startup=i28~35
+|block=-17d
+|hit=+0d
+|ch=
+|crush=js
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes={{Plainlist|
+* Transition to attack throw on up-close front standing hit
 * Unbreakable throw
+* -7c~+0c on far/BT/Side hit
 }}
 }}
 
@@ -821,7 +856,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Weapon}}
 }}
 {{Move
 |id=Roger Jr.-d+4
@@ -872,7 +907,7 @@
 |name=
 |target=,h,h
 |damage=,8,8
-|startup=
+|startup=i14~15
 |block=-11
 |hit=-7
 |ch=
@@ -885,6 +920,7 @@
 |notes={{Plainlist|
 * Combo from 1st hit
 * Transition to BT with B (-3/+1)
+* Jail from 1st block
 }}
 }}
 {{Move
@@ -894,9 +930,9 @@
 |name=Animal Roundhouse
 |target=,m
 |damage=,36
-|startup=
+|startup=i15~17
 |block=-13
-|hit=
+|hit=+10a (-1)
 |ch=
 |crush=
 |recv=
@@ -905,6 +941,7 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
+* {{BB}}
 * Combo from 4th CH
 }}
 }}
@@ -928,7 +965,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Weapon}}
 }}
 {{Move
 |id=Roger Jr.-db+3,3
@@ -937,7 +974,7 @@
 |name=Twin Roo Cutter
 |target=,m
 |damage=,15
-|startup=
+|startup=i22~23
 |block=-16
 |hit=+9 ROC
 |ch=
@@ -978,7 +1015,7 @@
 |name=
 |target=,m
 |damage=,7
-|startup=
+|startup=i19
 |block=-19
 |hit=-8
 |ch=
@@ -990,6 +1027,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Combo from 1st hit
+* Jails from 1st hit
 }}
 }}
 {{Move
@@ -999,7 +1037,7 @@
 |name=
 |target=,m
 |damage=,8
-|startup=
+|startup=i20
 |block=-19
 |hit=-8
 |ch=
@@ -1009,7 +1047,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes=Combos from 2nd hit CH
 }}
 {{Move
 |id=Roger Jr.-db+4,3,4,3
@@ -1018,7 +1056,7 @@
 |name=
 |target=,m
 |damage=,9
-|startup=
+|startup=i19
 |block=-19
 |hit=-8
 |ch=
@@ -1028,7 +1066,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes=Combos from 3rd hit
 }}
 {{Move
 |id=Roger Jr.-db+4,3,4,3,4
@@ -1037,9 +1075,9 @@
 |name=Animal Kick Rush
 |target=,m
 |damage=,10
-|startup=
+|startup=i20
 |block=-17
-|hit=
+|hit=+9a (+0)
 |ch=
 |crush=
 |recv=
@@ -1049,6 +1087,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* Combos from 4th hit
 }}
 }}
 {{Move
@@ -1082,9 +1121,9 @@
 |damage=22
 |startup=i25
 |block=-17
-|hit=
+|hit=+14a (+4)
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -1092,6 +1131,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* Can route into Animal Kick Rush
 }}
 }}
 
@@ -1124,7 +1164,7 @@
 |name=
 |target=,m
 |damage=,9
-|startup=
+|startup=i15
 |block=-8
 |hit=-2
 |ch=
@@ -1145,11 +1185,11 @@
 |name=Generation Combo
 |target=,m
 |damage=,32
-|startup=
+|startup=i28~30
 |block=-17
-|hit=
+|hit=+19a (+9)
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -1164,11 +1204,11 @@
 |name=Space Walk
 |target=,m
 |damage=,23
-|startup=
+|startup=i20~21
 |block=-13
-|hit=
+|hit=+14a (+5)
 |ch=
-|crush=
+|crush=cs
 |recv=
 |tot=
 |range=
@@ -1176,10 +1216,12 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{HeatEngager}}
-* Combo from 1st hit
+* {{HeatDash|+5, +43d (+35) }}
 * {{BB}}
+* Combo from 1st hit
 }}
 }}
+{{MoveQuery|Roger Jr.-b+3}}
 {{Move
 |id=Roger Jr.-b+4
 |parent=
@@ -1216,7 +1258,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Head}}
 }}
 {{Move
 |id=Roger Jr.-b+1+4
@@ -1226,8 +1268,8 @@
 |target=m!
 |damage=60
 |startup=i69
-|block=
-|hit=
+|block=!
+|hit=+6a (-3)
 |ch=
 |crush=
 |recv=
@@ -1237,6 +1279,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* Unblockable
 }}
 }}
 {{Move
@@ -1256,7 +1299,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes=6 chip damage on block
 }}
 
 == u ==
@@ -1289,7 +1332,7 @@
 |damage=30
 |startup=i37~38
 |block=-5
-|hit=
+|hit=+15a
 |ch=
 |crush=js
 |recv=
@@ -1311,7 +1354,7 @@
 |damage=25
 |startup=i35~36
 |block=+2c
-|hit=
+|hit=+22a
 |ch=
 |crush=js
 |recv=
@@ -1331,7 +1374,7 @@
 |damage=8,12
 |startup=i28~29
 |block=+0
-|hit=
+|hit=+59a
 |ch=
 |crush=js
 |recv=
@@ -1339,7 +1382,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Weapon}}
 }}
 {{Move
 |id=Roger Jr.-uf+1
@@ -1375,9 +1418,9 @@
 |name=Zip 'n' Upper
 |target=,m
 |damage=,20
-|startup=
+|startup=i15~16
 |block=-13
-|hit=
+|hit=+13a (-4)
 |ch=
 |crush=
 |recv=
@@ -1386,9 +1429,9 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st hit
 * {{Tornado}}
 * {{BB}}
+* Combo from 1st hit
 }}
 }}
 {{Move
@@ -1401,7 +1444,7 @@
 |name=Zip 'n' Tail
 |target=,m
 |damage=,15
-|startup=
+|startup=i22~23
 |block=-8
 |hit=+9 ROC
 |ch=
@@ -1429,14 +1472,14 @@
 |startup=i21~22
 |block=+5
 |hit=+7c
-|ch=
+|ch=+51a
 |crush=js
 |recv=
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes=4 chip damage on block
 }}
 {{Move
 |id=Roger Jr.-uf+3
@@ -1448,7 +1491,7 @@
 |damage=16,20
 |startup=i24~25
 |block=-9
-|hit=
+|hit=+20a (+11)
 |ch=
 |crush=js
 |recv=
@@ -1458,9 +1501,10 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{Homing}}
+* {{BB}}
+* {{SAT}}
 * Combo from 1st hit
 * Jail from 1st block
-* {{BB}}
 }}
 }}
 {{Move
@@ -1473,7 +1517,7 @@
 |damage=13
 |startup=i15~16
 |block=-13
-|hit=
+|hit=+32a (+22)
 |ch=
 |crush=js
 |recv=
@@ -1511,7 +1555,7 @@
 |damage=24
 |startup=i31~43
 |block=-19
-|hit=
+|hit=+12a (+2)
 |ch=
 |crush=js
 |recv=
@@ -1532,7 +1576,7 @@
 |damage=20
 |startup=i23~37
 |block=-13
-|hit=
+|hit=+32a (+22)
 |ch=
 |crush=js
 |recv=
@@ -1555,7 +1599,7 @@
 |damage=21
 |startup=i15
 |block=-9
-|hit=
+|hit=+18a (+9)
 |ch=
 |crush=
 |recv=
@@ -1565,7 +1609,9 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{HeatEngager}}
+* {{HeatDash|+5, +62a (+42)}}
 * {{BB}}
+* 6 chip damage on block
 }}
 }}
 {{Move
@@ -1577,7 +1623,7 @@
 |damage=35
 |startup=i28~30
 |block=-2
-|hit=
+|hit=+2d
 |ch=
 |crush=js
 |recv=
@@ -1587,6 +1633,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* 10 chip damage on block
 }}
 }}
 {{Move
@@ -1598,7 +1645,7 @@
 |damage=30
 |startup=i23~24
 |block=+6
-|hit=
+|hit=+14a (+4)
 |ch=
 |crush=js
 |recv=
@@ -1608,13 +1655,14 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* 9 chip damage on block
 }}
 }}
 {{Move
 |id=Roger Jr.-f,n,d,df
 |parent=
 |input=f,n,d,df
-|name=
+|name=Nature Step
 |target=
 |damage=
 |startup=
@@ -1633,14 +1681,15 @@
 |id=Roger Jr.-f,n,d,df+1
 |parent=
 |input=f,n,d,df+1
+|alt=df+1+4
 |name=Animal Uppercut
 |target=m
 |damage=40
 |startup=i21~24
 |block=-16
-|hit=
+|hit=+24a (+14)
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -1659,38 +1708,39 @@
 {{MoveInherit|Generic-hFC.2
 |id=Roger Jr.-hFC.2
 }}
-{{MoveInherit|Generic-hFC.4
-|id=Roger Jr.-hFC.4
-}}
 {{Move
-|id=Roger Jr.-FC.3
+|id=Roger Jr.-hFC.3
 |parent=
-|input=FC.3
+|input=hFC.3
 |name=Tail Brush
 |target=l
 |damage=20
 |startup=i21~22
 |block=-14
 |hit=+6
-|ch=+13 AST
+|ch=+13g AST
 |crush=
 |recv=
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes={{Weapon}}
+}}
+{{MoveInherit|Roger Jr.-d+4
+|id=Roger Jr.-hFC.4
+|input=hFC.4
 }}
 {{Move
-|id=Roger Jr.-FC.1+2
+|id=Roger Jr.-hFC.1+2
 |parent=
-|input=FC.1+2
+|input=hFC.1+2
 |name=Kangaroo Attack
 |target=m
 |damage=25
 |startup=i20~24
 |block=+7 ROC
-|hit=
+|hit=+28d (+20)
 |ch=
 |crush=
 |recv=
@@ -1701,6 +1751,7 @@
 |notes={{Plainlist|
 * {{BB}}
 * Cancel ROC transition with B, +3 on block instead
+* 5 chip damage on block
 }}
 }}
 
@@ -1715,9 +1766,9 @@
 |damage=22
 |startup=i15~16
 |block=-16
-|hit=
+|hit=+44a (+34) AST
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -1725,6 +1776,8 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{Tornado}}
+* Transitions to AST on hit only
+* Does not transition to AST when hitting a downed opponent
 }}
 }}
 {{Move
@@ -1753,9 +1806,9 @@
 |name=Boomerang Bash
 |target=,h
 |damage=,23
-|startup=
+|startup=i20
 |block=-7
-|hit=
+|hit=+15a (+6)
 |ch=
 |crush=
 |recv=
@@ -1764,8 +1817,9 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st hit
 * {{BB}}
+* Combo from 1st hit
+* Delayable
 }}
 }}
 {{Move
@@ -1775,7 +1829,7 @@
 |name=Boomerang Punch
 |target=,m
 |damage=,23
-|startup=
+|startup=i19
 |block=-12c
 |hit=+6c
 |ch=
@@ -1815,7 +1869,7 @@
 |name=Spring Stomp Kick
 |target=,h
 |damage=,12
-|startup=
+|startup=i5~6
 |block=-3
 |hit=+3
 |ch=
@@ -1836,9 +1890,9 @@
 |name=Charge Stomp Kick
 |target=,m
 |damage=,25
-|startup=
+|startup=i23~25
 |block=+7c
-|hit=
+|hit=+33d
 |ch=
 |crush=
 |recv=
@@ -1847,8 +1901,8 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st CH
 * {{FB}}
+* Combo from 1st CH
 }}
 }}
 {{Move
@@ -1869,6 +1923,146 @@
 |tracksLeft=
 |tracksRight=
 |notes=
+}}
+
+== BT ==
+{{MoveDataHeader}}
+{{Move
+|id=Roger Jr.-BT.1
+|parent=
+|input=BT.1
+|name=
+|target=h
+|damage=15
+|startup=i8
+|block=-3
+|hit=+8
+|ch=
+|crush=
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=
+}}
+{{Move
+|id=Roger Jr.-BT.2
+|parent=
+|input=BT.2
+|name=
+|target=h
+|damage=15
+|startup=i8
+|block=-3
+|hit=+8
+|ch=
+|crush=
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=
+}}
+{{Move
+|id=Roger Jr.-BT.3
+|parent=
+|input=BT.3
+|name=Twirl Tail
+|target=m
+|damage=20
+|startup=i22~23
+|block=+5c BT
+|hit=+17d
+|ch=
+|crush=js
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes={{Weapon}}
+}}
+{{Move
+|id=Roger Jr.-BT.4
+|parent=
+|input=BT.4
+|name=Dingo Kick
+|target=l
+|damage=16
+|startup=i17~18
+|block=-8 BT
+|hit=+7c BT
+|ch=
+|crush=
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=
+}}
+{{Move
+|id=Roger Jr.-BT.1+2
+|parent=
+|input=BT.1+2
+|alt=1+2
+|name=Double Spin
+|target=h,h
+|damage=10,10
+|startup=i13
+|block=+0
+|hit=+6
+|ch=
+|crush=
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=
+}}
+{{Move
+|id=Roger Jr.-BT.1+2,3
+|parent=Roger Jr.-BT.1+2
+|input=,3
+|alt=1+2,3
+|name=Double Spin Castanet kick
+|target=,m
+|damage=,24
+|startup=i37~38
+|block=-13
+|hit=+25cs
+|ch=
+|crush=js
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=
+}}
+{{Move
+|id=Roger Jr.-BT.3+4
+|parent=
+|input=BT.3+4
+|name=Shrimp Kick
+|target=m
+|damage=21
+|startup=i14~15
+|block=-13
+|hit=+32a (+22)
+|ch=
+|crush=js
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes={{Plainlist|
+* {{Tornado}}
+}}
 }}
 
 == ROC (''Rocket Stance'') ==
@@ -1893,25 +2087,6 @@
 |notes=
 }}
 {{Move
-|id=Roger Jr.-ROC.df
-|parent=
-|input=ROC.df
-|name=Nature Step
-|target=
-|damage=
-|startup=
-|block=
-|hit=
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
 |id=Roger Jr.-ROC.1
 |parent=
 |input=ROC.1
@@ -1928,7 +2103,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes=7 chip damage on block
 }}
 {{Move
 |id=Roger Jr.-ROC.2
@@ -1939,7 +2114,7 @@
 |damage=22
 |startup=i15
 |block=+3
-|hit=+23g
+|hit=+23cg
 |ch=
 |crush=
 |recv=
@@ -1949,6 +2124,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* 5 chip damage on block
 }}
 }}
 {{Move
@@ -2008,8 +2184,9 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{HeatEngager}}
-* Combo from 1st hit
+* {{HeatDash|+5, +42a (+27)}}
 * {{BB}}
+* Combo from 1st hit
 }}
 }}
 {{Move
@@ -2021,17 +2198,17 @@
 |damage=11,8,10
 |startup=i18~19
 |block=-14c
-|hit=
+|hit=+0d
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Combo from 1st hit
 * {{FB}}
+* Combo from 1st hit
 }}
 }}
 {{Move
@@ -2039,13 +2216,13 @@
 |parent=Roger Jr.-ROC.1+2
 |input=,1+2
 |name=Rolling Joey
-|target=
-|damage=
-|startup=
+|target=,m
+|damage=,10
+|startup=i16
 |block=-19
-|hit=
+|hit=+59a (+43)
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -2053,6 +2230,8 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{Tornado}}
+* Combos from 1st hit
+* Jails from 1st hit
 }}
 }}
 {{Move
@@ -2064,7 +2243,7 @@
 |damage=25
 |startup=i14~15
 |block=-9
-|hit=
+|hit=+25a (+14)
 |ch=
 |crush=
 |recv=
@@ -2076,14 +2255,12 @@
 * {{BB}}
 }}
 }}
-
-== AST (''Astronauts'') ==
-{{MoveDataHeader}}
 {{Move
-|id=Roger Jr.-AST.d
+|id=Roger Jr.-ROC.df
 |parent=
-|input=AST.d
-|name=
+|input=ROC.df
+|name=Nature Step
+|alt=f,n,d,df
 |target=
 |damage=
 |startup=
@@ -2098,6 +2275,9 @@
 |tracksRight=
 |notes=
 }}
+
+== AST (''Astronauts'') ==
+{{MoveDataHeader}}
 {{Move
 |id=Roger Jr.-AST.1
 |parent=
@@ -2108,9 +2288,9 @@
 |damage=20
 |startup=i18~19
 |block=-5
-|hit=
+|hit=+14a
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -2118,6 +2298,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{HeatEngager}}
+* {{HeatDash|+5, +67a (+50)}}
 * {{BB}}
 }}
 }}
@@ -2130,9 +2311,9 @@
 |damage=24
 |startup=i21
 |block=+3
-|hit=
+|hit=+20a
 |ch=
-|crush=
+|crush=js
 |recv=
 |tot=
 |range=
@@ -2140,6 +2321,8 @@
 |tracksRight=
 |notes={{Plainlist|
 * {{BB}}
+* {{Weapon}}
+* 4 chip damage on block
 }}
 }}
 {{Move
@@ -2162,7 +2345,8 @@
 |notes={{Plainlist|
 * {{Homing}}
 * {{BB}}
-* {{Tailspin}}
+* {{SAT}}
+* 6 chip damage on block
 }}
 }}
 {{Move
@@ -2174,7 +2358,7 @@
 |damage=45
 |startup=i22~23
 |block=
-|hit=
+|hit=-2d
 |ch=
 |crush=
 |recv=
@@ -2184,7 +2368,27 @@
 |tracksRight=
 |notes={{Plainlist|
 * Unbreakable throw
+* Opponent recovers FUFA
 }}
+}}
+{{Move
+|id=Roger Jr.-AST.d
+|parent=
+|input=AST.d
+|name=Moon Landing
+|target=
+|damage=
+|startup=
+|block=
+|hit=
+|ch=
+|crush=
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=Cancel AST to Standing
 }}
 
 == BOB (''Bobbin Dance'') ==
@@ -2197,8 +2401,8 @@
 |target=h!
 |damage=14
 |startup=i13
-|block=
-|hit=
+|block=!
+|hit=+42d (+34)
 |ch=
 |crush=
 |recv=
@@ -2206,7 +2410,7 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes=Unblockable
 }}
 {{Move
 |id=Roger Jr.-BOB.2
@@ -2229,188 +2433,11 @@
 * {{Tornado}}
 }}
 }}
-
-== Others ==
-{{MoveDataHeader}}
 {{Move
-|id=Roger Jr.-BT.1
+|id=Roger Jr.-BOB.db
 |parent=
-|input=BT.1
-|name=
-|target=h
-|damage=15
-|startup=i8
-|block=-3
-|hit=+8
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
-|id=Roger Jr.-BT.2
-|parent=
-|input=BT.2
-|name=
-|target=h
-|damage=15
-|startup=i8
-|block=-3
-|hit=+8
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
-|id=Roger Jr.-BT.3
-|parent=
-|input=BT.3
-|name=Twirl Tail
-|target=m
-|damage=20
-|startup=i22~23
-|block=+5c BT
-|hit=
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
-|id=Roger Jr.-BT.4
-|parent=
-|input=BT.4
-|name=Dingo Kick
-|target=l
-|damage=16
-|startup=i17~18
-|block=-8 BT
-|hit=+7c BT
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
-|id=Roger Jr.-BT.1+2
-|parent=
-|input=BT.1+2
-|name=
-|target=h,h
-|damage=10,10
-|startup=i13
-|block=+0
-|hit=+6
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
-|id=Roger Jr.-BT.1+2,3
-|parent=Roger Jr.-BT.1+2
-|input=,3
-|name=
-|target=,m
-|damage=,24
-|startup=
-|block=-13
-|hit=
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
-|id=Roger Jr.-BT.3+4
-|parent=
-|input=BT.3+4
-|name=Shrimp Kick
-|target=m
-|damage=21
-|startup=i14~15
-|block=-13
-|hit=+32a (+22)
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes={{Plainlist|
-* {{Tornado}}
-}}
-}}
-{{Move
-|id=Roger Jr.-FUFT.b+3+4
-|parent=
-|input=FUFT.b+3+4
-|name=Whirling Spring Kick
-|target=m
-|damage=25
-|startup=i16~28
-|block=-25~-13
-|hit=
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes={{Plainlist|
-* {{BB}}
-}}
-}}
-{{Move
-|id=Roger Jr.-SS.4
-|parent=
-|input=SS.4
-|name=Animal Sweep
-|target=l
-|damage=18
-|startup=i21~22
-|block=-37
-|hit=+5
-|ch=
-|crush=cs
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
-}}
-{{Move
-|id=Roger Jr.-(back to wall).b,b,UB
-|parent=
-|input=(back to wall).b,b,UB
+|input=BOB.db
+|alt=BOB.b
 |name=
 |target=
 |damage=
@@ -2424,13 +2451,80 @@
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=
+|notes=Cancel BOB to Standing
+}}
+
+== Others ==
+{{MoveDataHeader}}
+{{MoveInherit|Generic-R.df+1+2
+|id=Roger Jr.-R.df+1+2
+|name=Family Moon Rocket
+}}
+{{Move
+|id=Roger Jr.-FUFT.b+3+4
+|parent=
+|input=FUFT.b+3+4
+|name=Whirling Spring Kick
+|target=m
+|damage=25
+|startup=i16~28
+|block=-25~-13
+|hit=+10a (+0)
+|ch=
+|crush=cs
+|recv=BT
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes={{Plainlist|
+* {{BB}}
+}}
 }}
 {{MoveInherit|Generic-1+2+3+4
 |id=Roger Jr.-1+2+3+4
 }}
-{{MoveInherit|Generic-R.df+1+2
-|id=Roger Jr.-R.df+1+2
+{{MoveInherit|Generic-1+2+3+4
+|id=Roger Jr.-1+2+3+4
+}}
+{{Move
+|id=Roger Jr.-SS.4
+|parent=
+|input=SS.4
+|name=Animal Sweep
+|target=l
+|damage=18
+|startup=i21~22
+|block=-37
+|hit=+5
+|ch=+73a (+57)
+|crush=cs
+|recv=
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=Has a clean hit effect (+72a (+56) on hit)
+}}
+{{Move
+|id=Roger Jr.-(back to wall).b,b,UB
+|parent=
+|input=(back to wall).b,b,UB
+|name=
+|alias=walljump
+|target=m
+|damage=21
+|startup=i35~38
+|block=+2
+|hit=+34d
+|ch=
+|crush=js
+|recv=BT
+|tot=
+|range=
+|tracksLeft=
+|tracksRight=
+|notes=
 }}
 
 == Throws ==
@@ -2455,6 +2549,7 @@
 |notes={{Plainlist|
 * {{Homing}}
 * Throw break 1 or 2
+* Opponent recovers FDFA
 * {{FB}}
 }}
 }}
@@ -2478,6 +2573,8 @@
 |notes={{Plainlist|
 * {{Homing}}
 * Throw break 1 or 2
+* Opponent recovers FUFT
+* Side-swap on hit
 }}
 }}
 {{Move
@@ -2500,16 +2597,19 @@
 |tracksRight=
 |notes={{Plainlist|
 * Unbreakable throw
+* Transition to +13 AST
 }}
 }}
 {{Move
 |id=Roger Jr.-f+1+4
 |parent=
 |input=f+1+4
-|alt=ROC.1+3
+|alt={{dotlist|
+* ROC.1+3
+* f,hcf+1}}
 |name=Whirling Punishment
 |target=t
-|damage=45
+|damage=45(50)/65(70)
 |startup=i14
 |block=+0
 |hit=-10
@@ -2522,16 +2622,23 @@
 |tracksRight=
 |notes={{Plainlist|
 * Throw break 1
+* Perform tech ukemi to reduce 5 damage
+* 65 damage on wall splat 
+* Input f,hcf+1 for bluespark
+* 50 damage on bluespark, 70 damage on wall splat
+* Opponent recovers FUFT
 }}
 }}
 {{Move
 |id=Roger Jr.-f+2+3
 |parent=
 |input=f+2+3
-|alt=ROC.2+4
+|alt={{Dotlist|
+* ROC.2+4
+* f,hcf+2}}
 |name=Uluru Hurricane Bomb
 |target=t
-|damage=47
+|damage=47(53)
 |startup=i14
 |block=-3
 |hit=+0
@@ -2543,8 +2650,12 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Throw break 2
 * {{FB}}
+* Throw break 2
+* Input f,hcf+2 for bluespark
+* 53 damage on bluespark
+* Opponent recovers FDFA
+* Swap position on break
 }}
 }}
 {{Move
@@ -2566,50 +2677,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Throw break 1+2
-}}
-}}
-{{Move
-|id=Roger Jr.-f,hcf+1
-|parent=
-|input=f,hcf+1
-|name=Whirling Punishment
-|target=t
-|damage=50
-|alias=Giant Swing
-|startup=i10
-|block=+0
-|hit=-10
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes={{Plainlist|
-* Throw break 1
-}}
-}}
-{{Move
-|id=Roger Jr.-f,hcf+2
-|parent=
-|input=f,hcf+2
-|name=Uluru Hurricane Bomb
-|target=t
-|damage=53
-|startup=i11
-|block=-3
-|hit=+0
-|ch=
-|crush=
-|recv=
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes={{Plainlist|
-* Throw break 2
-* {{FB}}
+* Opponent recovers FUFT
 }}
 }}
 {{Move
@@ -2619,7 +2687,7 @@
 |name=Animal Face Crusher
 |target=t
 |damage=40
-|startup=
+|startup=i12~14
 |block=-3
 |hit=+0
 |ch=
@@ -2630,8 +2698,9 @@
 |tracksLeft=
 |tracksRight=
 |notes={{Plainlist|
-* Throw break 1
 * {{FB}}
+* Throw break 1
+* Opponent recovers FDFA
 }}
 }}
 {{Move
@@ -2641,7 +2710,7 @@
 |name=Animal Rolling Arm Lock
 |target=t
 |damage=40
-|startup=
+|startup=i12~14
 |block=-3
 |hit=+0
 |ch=
@@ -2653,6 +2722,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Throw break 2
+* Opponent recovers FUFA
 }}
 }}
 {{Move
@@ -2662,9 +2732,9 @@
 |name=Wild Piggyback
 |target=t
 |damage=50
-|startup=
+|startup=i12~14
 |block=
-|hit=+0
+|hit=+0d
 |ch=
 |crush=
 |recv=
@@ -2674,6 +2744,7 @@
 |tracksRight=
 |notes={{Plainlist|
 * Unbreakable
+* Opponent recovers FDFT
 }}
 }}
 
