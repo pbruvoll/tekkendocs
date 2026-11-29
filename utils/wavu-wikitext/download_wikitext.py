@@ -27,13 +27,9 @@ session = requests.Session()
 session.headers.update({"User-Agent": USER_AGENT})
 
 
-# "Generic movelist" holds the moves every character has, like throws and 2+3
-GENERIC = "Generic"
-
-
 def character_names() -> list:
     with open(CHARACTER_LIST_PATH, encoding="utf-8") as file:
-        return [character["name"] for character in json.load(file)] + [GENERIC]
+        return [character["name"] for character in json.load(file)]
 
 
 # "armor king" and "armor-king" both match "Armor King", and "roger-jr" matches "Roger Jr."

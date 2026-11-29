@@ -34,6 +34,9 @@ def convert(path, gSheet):
             csvRows.append(row);
         moveType = filePath.split(".")[-2].split("-")[-1]
         moveTypeToContent[moveType] = csvRows
+        # generic holds the moves shared by every character, so it is no character of its own
+        if os.path.basename(path).lower() == "generic" :
+            continue
         # mokujin gets the moves of all characters, but only the first header row,
         # otherwise the header row of every other character shows up as a move
         if(moveType not in allCharsMoveTypeToContent) :

@@ -21,7 +21,7 @@ def get_wavu_character_movelist(character_name: str) -> List[dict]:
     params = {
         "action": "cargoquery",
         "tables": "Move",
-        "fields": "id, name, input, alias, alt, num, parent, image, video, target, damage, reach, tracksLeft, tracksRight, startup, recv, tot, crush, block, hit, ch, notes, _pageNamespace=ns",
+        "fields": "id, name, input, alias, alt, num, parent, image, video, target, damage, reach, tracksLeft, tracksRight, startup, recv, tot, crush, block, hit, ch, notes, _pageNamespace=ns, _pageName=page",
         "join_on": "",
         "group_by": "",
         "where": "id LIKE '" + _upper_first_letter(character_name) + "%'",
@@ -104,7 +104,9 @@ def _without_empty_values(move: dict) -> dict:
 def _convert_json_movelist(move_list_json: list) -> List[dict]:
     move_list = []
     for move in move_list_json:
-        if move["title"]["ns"] == "0":
+        # a move written on another page as well, like Generic-2+3 on the Heat page,
+        # gets a row for each page, so only the rows of the movelist pages are kept
+        if move["title"]["ns"] == "0" and move["title"]["page"].endswith(" movelist"):
             title = move["title"]
             move_list.append(_without_empty_values({
                 "id": _normalize_id(title["id"]),
