@@ -16,6 +16,8 @@ Start the Remix development asset server and the Express server by running:
 npm run dev
 ```
 
+Before making changes, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ### Running with mock data
 
 To run the application with a live connection, you need to set appropriate keys in the environment.
