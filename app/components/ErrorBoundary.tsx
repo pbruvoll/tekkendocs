@@ -1,4 +1,5 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router';
+import { ReloadPageHint } from '~/features/reloadPage/ReloadPageHint';
 import { type ServerErrorData } from '~/types/ServerError';
 
 export const AppErrorBoundary = () => {
@@ -18,6 +19,7 @@ export const AppErrorBoundary = () => {
       <div className="prose prose-invert p-4">
         <h1>Error</h1>
         <p>{error.message}</p>
+        <ReloadPageHint />
         <p>The stack trace is:</p>
         <pre>{error.stack}</pre>
       </div>
