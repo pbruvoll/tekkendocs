@@ -196,7 +196,7 @@ export const characterGuideAuthors: Record<
     fahkumram: [{ author: 'Leemishima', version: 'S3', translated: true }],
     feng: [{ author: 'Weak Akuma', version: 'S3', translated: true }],
     hwoarang: [{ author: 'Kicking Macine', version: 'S3', translated: true }],
-    heihachi: [{ author: 'Trunkiez', version: 'S2', translated: true }],
+    heihachi: [{ author: 'Trunkiez', version: 'S3', translated: true }],
     'jack-8': [{ author: 'Fisherboat', version: 'S3', translated: true }],
     jin: [{ author: 'Bok Dibi', version: 'S2', translated: true }],
     jun: [{ author: 'Pagani', version: 'S2', translated: true }],
