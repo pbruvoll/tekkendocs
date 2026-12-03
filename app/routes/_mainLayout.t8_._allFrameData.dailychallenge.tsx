@@ -8,6 +8,11 @@ import { ContentContainer } from '~/components/ContentContainer';
 import { MoveVideo } from '~/components/MoveVideo';
 import { Button } from '~/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card';
+import {
+  formatLocalDateKey,
+  formatLocalDisplayDate,
+  getPreviousDateKey,
+} from '~/features/dailyChallenge/dateKeys';
 import { AnswerSummaryTile } from '~/features/dailyChallengeResult/components/AnswerSummaryTile';
 import { ShareResultActions } from '~/features/dailyChallengeResult/components/ShareResultActions';
 import { getRankForScore } from '~/features/dailyChallengeResult/scoreRank';
@@ -51,30 +56,6 @@ export const meta: MetaFunction = ({ matches }) => {
   });
 };
 
-const formatLocalDateKey = (date: Date): string => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
-const formatLocalDisplayDate = (date: Date): string => {
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'long',
-  }).format(date);
-};
-
-const getPreviousDateKey = (dateKey: string): string => {
-  const [year, month, day] = dateKey.split('-').map(Number);
-  if (!year || !month || !day) {
-    return '';
-  }
-  const date = new Date(year, month - 1, day);
-  date.setDate(date.getDate() - 1);
-  return formatLocalDateKey(date);
-};
-
 const calculateStreakEndingAt = (
   dailyResultsByDate: Record<string, { score: number; totalQuestions: number }>,
   endDateKey: string,
@@ -114,6 +95,9 @@ export default function DailyChallenge() {
   const [todayDisplayDate] = useState<string>(() =>
     formatLocalDisplayDate(now),
   );
+  // The day whose questions are played.
+  const quizDateKey = todayKey;
+  const quizDisplayDate = todayDisplayDate;
 
   const [hasStarted, setHasStarted] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -162,22 +146,22 @@ export default function DailyChallenge() {
   );
 
   const dailyMoves = useMemo(() => {
-    if (!todayKey) {
+    if (!quizDateKey) {
       return [];
     }
     return deterministicSample(
       eligibleMoves,
       questionsPerDay,
-      `all-${todayKey}`,
+      `all-${quizDateKey}`,
     );
-  }, [eligibleMoves, todayKey]);
+  }, [eligibleMoves, quizDateKey]);
 
   const moveById = useMemo(() => {
     return new Map(eligibleMoves.map(({ id, move }) => [id, move]));
   }, [eligibleMoves]);
 
   const dailyChallengeState = appState.dailyChallenge;
-  const todayResult = dailyChallengeState.dailyResultsByDate[todayKey];
+  const quizResult = dailyChallengeState.dailyResultsByDate[quizDateKey];
 
   const currentStreakToShow = useMemo(() => {
     const lastCompletedDate = dailyChallengeState?.lastCompletedDate;
@@ -237,7 +221,7 @@ export default function DailyChallenge() {
     finalScore: number,
     completedAnswers: SessionAnswer[],
   ) => {
-    if (todayResult) {
+    if (quizResult) {
       return;
     }
 
@@ -255,7 +239,7 @@ export default function DailyChallenge() {
     const nextResultsByDate = keepMostRecentDays(
       {
         ...dailyChallengeState.dailyResultsByDate,
-        [todayKey]: {
+        [quizDateKey]: {
           score: finalScore,
           totalQuestions: questionsPerDay,
         },
@@ -266,7 +250,7 @@ export default function DailyChallenge() {
     updateDailyChallengeState({
       dailyResultsByDate: nextResultsByDate,
       currentCompletedAnswers: {
-        dateKey: todayKey,
+        dateKey: quizDateKey,
         answers: completedAnswers,
       },
       currentStreak: nextStreak,
@@ -289,7 +273,12 @@ export default function DailyChallenge() {
       return;
     }
 
-    saveInProgress(todayKey, currentQuestionIndex + 1, nextScore, nextAnswers);
+    saveInProgress(
+      quizDateKey,
+      currentQuestionIndex + 1,
+      nextScore,
+      nextAnswers,
+    );
 
     setCurrentQuestionIndex((current) => current + 1);
   };
@@ -333,7 +322,7 @@ export default function DailyChallenge() {
   };
 
   const handleStart = () => {
-    saveInProgress(todayKey, 0, 0, []);
+    saveInProgress(quizDateKey, 0, 0, []);
     setCurrentQuestionIndex(0);
     setScore(0);
     setSessionAnswers([]);
@@ -346,9 +335,9 @@ export default function DailyChallenge() {
 
   const handleRetry = () => {
     const nextResultsByDate = { ...dailyChallengeState.dailyResultsByDate };
-    delete nextResultsByDate[todayKey];
+    delete nextResultsByDate[quizDateKey];
     const nextCurrentCompletedAnswers =
-      dailyChallengeState.currentCompletedAnswers?.dateKey === todayKey
+      dailyChallengeState.currentCompletedAnswers?.dateKey === quizDateKey
         ? null
         : dailyChallengeState.currentCompletedAnswers;
 
@@ -382,7 +371,7 @@ export default function DailyChallenge() {
         currentStreak: nextCurrentStreak,
         lastCompletedDate: nextLastCompletedDate,
         inProgress: {
-          dateKey: todayKey,
+          dateKey: quizDateKey,
           currentQuestionIndex: 0,
           score: 0,
           sessionAnswers: [],
@@ -405,13 +394,13 @@ export default function DailyChallenge() {
       !isAppStateHydrated ||
       hasStarted ||
       hasCompletedSession ||
-      todayResult
+      quizResult
     ) {
       return;
     }
 
     const inProgress = appState.dailyChallenge.inProgress;
-    if (inProgress?.dateKey === todayKey) {
+    if (inProgress?.dateKey === quizDateKey) {
       setCurrentQuestionIndex(
         Math.max(
           0,
@@ -424,8 +413,8 @@ export default function DailyChallenge() {
       setHasStarted(true);
     }
   }, [
-    todayKey,
-    todayResult,
+    quizDateKey,
+    quizResult,
     isAppStateHydrated,
     hasStarted,
     hasCompletedSession,
@@ -433,23 +422,16 @@ export default function DailyChallenge() {
   ]);
 
   useEffect(() => {
-    if (!todayKey) {
+    if (!quizDateKey) {
       return;
     }
 
+    // Drops progress for another day, or for a quiz that is already finished.
     const inProgress = appState.dailyChallenge.inProgress;
-    if (inProgress?.dateKey && inProgress.dateKey !== todayKey) {
-      setAppState({
-        ...appState,
-        dailyChallenge: {
-          ...appState.dailyChallenge,
-          inProgress: null,
-        },
-      });
-      return;
-    }
-
-    if (todayResult && inProgress?.dateKey === todayKey) {
+    if (
+      inProgress?.dateKey &&
+      (inProgress.dateKey !== quizDateKey || quizResult)
+    ) {
       setAppState({
         ...appState,
         dailyChallenge: {
@@ -458,13 +440,13 @@ export default function DailyChallenge() {
         },
       });
     }
-  }, [todayKey, todayResult, appState, setAppState]);
+  }, [quizDateKey, quizResult, appState, setAppState]);
 
   if (!isAppStateHydrated) {
     return (
       <ContentContainer enableBottomPadding enableTopPadding>
         <h1 className="mb-5 mt-2 text-center text-2xl font-semibold tracking-tight">
-          Daily Challenge - {todayDisplayDate || todayKey}
+          Daily Challenge - {quizDisplayDate}
         </h1>
         <Card className="mx-auto w-full max-w-2xl bg-linear-to-br from-background to-accent/20 shadow-sm">
           <CardHeader>
@@ -490,17 +472,15 @@ export default function DailyChallenge() {
     );
   }
 
-  const hasCompletedToday = Boolean(todayResult);
+  const hasCompletedQuiz = Boolean(quizResult);
   const showCompletedView =
-    hasCompletedSession || (hasCompletedToday && !hasStarted);
+    hasCompletedSession || (hasCompletedQuiz && !hasStarted);
   const completedAnswers = hasCompletedSession
     ? sessionAnswers
-    : dailyChallengeState.currentCompletedAnswers?.dateKey === todayKey
+    : dailyChallengeState.currentCompletedAnswers?.dateKey === quizDateKey
       ? dailyChallengeState.currentCompletedAnswers.answers
       : [];
-  const completedScore = hasCompletedSession
-    ? score
-    : (todayResult?.score ?? 0);
+  const completedScore = hasCompletedSession ? score : (quizResult?.score ?? 0);
   const completedRankImage =
     getRankForScore(completedScore, questionsPerDay)?.image ?? '';
 
@@ -516,7 +496,7 @@ export default function DailyChallenge() {
   return (
     <ContentContainer enableBottomPadding enableTopPadding>
       <h1 className="mb-5 mt-2 text-center text-2xl font-semibold tracking-tight">
-        Daily Challenge - {todayDisplayDate || todayKey}
+        Daily Challenge - {quizDisplayDate}
       </h1>
 
       {!hasStarted && !showCompletedView && (
@@ -530,7 +510,7 @@ export default function DailyChallenge() {
         </Card>
       )}
 
-      {!hasCompletedToday && !hasStarted && !hasCompletedSession && (
+      {!hasCompletedQuiz && !hasStarted && !hasCompletedSession && (
         <Card className="mx-auto w-full max-w-2xl shadow-sm">
           <CardHeader>
             <CardTitle>Today&apos;s challenge</CardTitle>
@@ -617,7 +597,7 @@ export default function DailyChallenge() {
                   alt="TekkenDocs"
                 />
                 <CardTitle>
-                  TekkenDocs Daily Challenge {todayDisplayDate || todayKey}{' '}
+                  TekkenDocs Daily Challenge {quizDisplayDate}{' '}
                   {new Date().getDate() === 29 && new Date().getMonth() === 2
                     ? ' (v2)'
                     : ''}
@@ -656,7 +636,7 @@ export default function DailyChallenge() {
               {completedAnswers.length > 0 && (
                 <ShareResultActions
                   className="mt-4"
-                  displayDate={todayDisplayDate || todayKey}
+                  displayDate={quizDisplayDate}
                   score={completedScore}
                   totalQuestions={questionsPerDay}
                   streak={currentStreakToShow}
