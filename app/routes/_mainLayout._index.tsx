@@ -65,7 +65,12 @@ export default function Index() {
 
       <CharacterGrid
         characterCards={characterInfoListT8.map(({ id, displayName }) => {
-          const imgSrc = t8AvatarBrandMap256[id];
+          // Christmas avatars. Revert this PR after 6 January. Generic has no
+          // Christmas version.
+          const imgSrc =
+            id === 'generic'
+              ? t8AvatarBrandMap256[id]
+              : `https://tekkendocs.b-cdn.net/t8/images/avatars/xmas/${id}-256.webp`;
           // const imgSrc =
           //   'https://tekkendocs.b-cdn.net' +
           //   '/t8/images/avatars/easter/' +
