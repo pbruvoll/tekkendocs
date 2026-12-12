@@ -4,6 +4,10 @@ import { Link, Outlet, type ShouldRevalidateFunction } from 'react-router';
 import { ContentContainer } from '~/components/ContentContainer';
 import { AppErrorBoundary } from '~/components/ErrorBoundary';
 import { ScrollToTopButton } from '~/components/ScrollToTopButton';
+import { ChristmasThemeToggle } from '~/features/christmasTheme/components/ChristmasThemeToggle';
+import { HeaderSnow } from '~/features/christmasTheme/components/HeaderSnow';
+import { SantaHat } from '~/features/christmasTheme/components/SantaHat';
+import { Snowfall } from '~/features/christmasTheme/components/Snowfall';
 import tekkenDocsLogoIcon from '~/images/logo/tekkendocs-logo-icon.svg';
 import tekkenDocsLogoLarge from '~/images/logo/tekkendocs-logo-large-v2.svg';
 import tekkenDocsLogoMedium from '~/images/logo/tekkendocs-logo-medium-v3.svg';
@@ -25,9 +29,11 @@ const MainLayoutTemplate = ({ children }: MainLayoutTemplateProps) => {
   return (
     <>
       <header className="sticky top-0 z-50 flex min-h-header-height items-center bg-site-header py-1">
+        <HeaderSnow />
         <ContentContainer className="w-full">
           <div className="grid grid-cols-[auto_1fr] items-center justify-between py-1">
-            <Link to="/">
+            <Link to="/" className="relative">
+              <SantaHat />
               {/* <img
                 src={tekkenDocsLogoIcon}
                 className="aspect-[0.76] h-8"
@@ -48,6 +54,7 @@ const MainLayoutTemplate = ({ children }: MainLayoutTemplateProps) => {
               TekkenDocs
             </Link> */}
             <div className="flex place-self-end">
+              <ChristmasThemeToggle />
               <Link title="Search" to="/t8/search" className="px-2">
                 <SearchIcon size="2em" />
               </Link>
@@ -73,6 +80,7 @@ const MainLayoutTemplate = ({ children }: MainLayoutTemplateProps) => {
         {children}
       </main>
       <ScrollToTopButton />
+      <Snowfall />
       <footer className="bg-site-footer">
         <ContentContainer enableBottomPadding enableTopPadding>
           <ul className="flex flex-col gap-3">

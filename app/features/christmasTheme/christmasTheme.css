@@ -1,0 +1,54 @@
+/*
+ * Christmas theme. ChristmasThemeScript sets data-christmas on <html> during
+ * the season unless the visitor turned it off. Every decoration is rendered
+ * all year and only shown here, so server and client markup always match.
+ */
+
+/*
+ * Only the header and footer change colour. --primary stays gold because move
+ * commands use it, and red or green there would read as minus or plus frames.
+ * The focus ring stays neutral, since a red one looks like an input error.
+ */
+:root.dark[data-christmas] {
+  --site-header: oklch(0.31 0.07 155);
+  --site-footer: oklch(0.34 0.075 155);
+}
+
+.christmas-only {
+  display: none;
+}
+:root[data-christmas] .christmas-only {
+  display: block;
+}
+
+.christmas-season-only {
+  display: none;
+}
+:root[data-christmas-season] .christmas-season-only {
+  display: inline-flex;
+}
+
+.christmas-header-snow span {
+  position: absolute;
+  top: -0.5rem;
+  color: white;
+  opacity: 0.7;
+  line-height: 1;
+  animation: christmas-header-snow-fall linear infinite;
+}
+
+@keyframes christmas-header-snow-fall {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(1rem, calc(var(--header-height) + 1.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-header-snow span {
+    animation: none;
+    top: auto;
+  }
+}
