@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { Label } from '~/components/ui/label';
 import { Switch } from '~/components/ui/switch';
+import { QuizSoundToggle } from '~/features/quizSounds/QuizSoundToggle';
 
 export type QuizOption = 'autoShowDetails';
 
@@ -39,6 +40,7 @@ export const QuizOptions = ({ options, onToggle }: QuizOptionsProps) => {
             </span>
           </Label>
         </div>
+        <QuizSoundToggle />
       </div>
     </div>
   );
