@@ -1,5 +1,45 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router';
 import { themeAttribute } from '../ChristmasThemeScript';
+
+/**
+ * Put this below the top of a page (like the character name and tabs) to let
+ * snow fall over everything above it. Below it, and on pages without it, snow
+ * only falls in the side gutters, so it never drifts over frame data.
+ */
+export const SnowAreaEnd = () => <div data-snow-area-end="" />;
+
+// Matches the max-w-5xl of ContentContainer
+const contentMaxWidthRem = 64;
+const fadeDistance = 24;
+
+type SnowBounds = { contentLeft: number; contentRight: number; stopY: number };
+
+const getSnowBounds = (): SnowBounds => {
+  const width = document.documentElement.clientWidth;
+  const rootFontSize = Number.parseFloat(
+    getComputedStyle(document.documentElement).fontSize,
+  );
+  const contentWidth = Math.min(width, contentMaxWidthRem * rootFontSize);
+  const snowAreaEnd = document.querySelector('[data-snow-area-end]');
+  return {
+    contentLeft: (width - contentWidth) / 2,
+    contentRight: (width + contentWidth) / 2,
+    stopY: snowAreaEnd?.getBoundingClientRect().top ?? 0,
+  };
+};
+
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+/** 1 in a gutter or above the snow area, 0 over content, faded in between */
+const getVisibility = (x: number, y: number, bounds: SnowBounds) =>
+  clamp01(
+    Math.max(
+      (bounds.contentLeft - x) / fadeDistance,
+      (x - bounds.contentRight) / fadeDistance,
+      (bounds.stopY - y) / fadeDistance,
+    ),
+  );
 
 type Flake = { x: number; y: number; r: number; speed: number; drift: number };
 
@@ -12,13 +52,17 @@ const createFlake = (width: number, height: number, y?: number): Flake => ({
 });
 
 /**
- * Snow on the page background. It sits behind the content, so cards, rows and
- * the header hide it and it never covers frame data. It never takes clicks and
- * only runs while the theme is on, the tab is visible and the visitor has not
- * asked for reduced motion.
+ * Snow on the page background. On the front page it falls everywhere behind
+ * the content. On other pages it only falls in the side gutters and over the
+ * top of the page (see SnowAreaEnd). It never takes clicks and only runs while the
+ * theme is on, the tab is visible and the visitor has not asked for reduced
+ * motion.
  */
 export const Snowfall = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isFrontPage = useLocation().pathname === '/';
+  const isFrontPageRef = useRef(isFrontPage);
+  isFrontPageRef.current = isFrontPage;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -48,6 +92,7 @@ export const Snowfall = () => {
       const height = window.innerHeight;
       context.clearRect(0, 0, width, height);
       context.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      const bounds = isFrontPageRef.current ? null : getSnowBounds();
       for (const flake of flakes) {
         flake.y += flake.speed;
         flake.drift += 0.01;
@@ -55,10 +100,14 @@ export const Snowfall = () => {
         if (flake.y > height + 5) {
           Object.assign(flake, createFlake(width, height, -5));
         }
+        const visibility = bounds ? getVisibility(flake.x, flake.y, bounds) : 1;
+        if (visibility === 0) continue;
+        context.globalAlpha = visibility;
         context.beginPath();
         context.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
         context.fill();
       }
+      context.globalAlpha = 1;
       frame = requestAnimationFrame(draw);
     };
 

@@ -1,6 +1,7 @@
 import { PencilIcon } from 'lucide-react';
 import { ContentContainer } from '~/components/ContentContainer';
 import { headingVariants } from '~/components/ui/heading';
+import { SnowAreaEnd } from '~/features/christmasTheme/components/Snowfall';
 import { cn } from '~/lib/utils';
 import { t8AvatarMap } from '~/utils/t8AvatarMap';
 import { getCharacterDisplayName } from './characterDisplayName';
@@ -50,6 +51,7 @@ export const CharacterPageHeader = ({
       </div>
 
       <Nav navData={getCharacterNavData(characterName)} />
+      <SnowAreaEnd />
     </ContentContainer>
   );
 };
