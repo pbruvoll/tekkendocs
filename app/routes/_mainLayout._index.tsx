@@ -70,7 +70,7 @@ export default function Index() {
           const imgSrc =
             id === 'generic'
               ? t8AvatarBrandMap256[id]
-              : `https://tekkendocs.b-cdn.net/t8/images/avatars/xmas/${id}-256.webp`;
+              : `https://tekkendocs.b-cdn.net/t8/images/avatars/xmas-v2/${id}-256.webp`;
           // const imgSrc =
           //   'https://tekkendocs.b-cdn.net' +
           //   '/t8/images/avatars/easter/' +
