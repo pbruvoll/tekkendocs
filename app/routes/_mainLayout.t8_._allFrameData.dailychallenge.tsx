@@ -36,6 +36,7 @@ import {
   type SessionAnswer,
 } from '~/features/frameQuiz/types';
 import { playAnswerSound } from '~/features/quizSounds/answerSoundPlayer';
+import { QuizSoundToggle } from '~/features/quizSounds/QuizSoundToggle';
 import { useAppState } from '~/hooks/useAppState';
 import tekkenDocsLogoIcon from '~/images/logo/tekkendocs-logo-icon.svg';
 import { moveUrlFor } from '~/utils/moveUtils';
@@ -524,6 +525,12 @@ export default function DailyChallenge() {
             <Button className="self-start" onClick={handleStart}>
               Start challenge
             </Button>
+            <div className="mt-6 border-t border-border/60 pt-4">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Options
+              </p>
+              <QuizSoundToggle />
+            </div>
           </CardContent>
         </Card>
       )}
