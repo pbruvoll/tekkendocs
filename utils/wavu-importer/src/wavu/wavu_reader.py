@@ -37,8 +37,20 @@ def get_wavu_character_movelist(character_name: str) -> List[dict]:
     return _convert_json_movelist(content["cargoquery"])
 
 
+# wavu stores a <ref> or <nowiki> tag in a field as a placeholder like
+# \x7f&#039;&quot;`UNIQ--ref-00000035-QINU`&quot;&#039;\x7f, and the api returns the
+# placeholder. A footnote's text is lost, so the footnote is dropped. A nowiki is only
+# used on wavu to write a ":" in an input (3<nowiki>:</nowiki>2), so it becomes ":".
+_STRIP_MARKER = re.compile(r"(\s*)\x7f[^\x7f]*?UNIQ--(\w+)-[0-9A-Fa-f]+-QINU[^\x7f]*?\x7f")
+
+
+def _replace_strip_marker(match: re.Match) -> str:
+    return match.group(1) + ":" if match.group(2) == "nowiki" else ""
+
+
 def _normalize_data(data):
     if data:
+        data = _STRIP_MARKER.sub(_replace_strip_marker, data)
         # remove non-ascii stuff
         return re.sub(r'[^\x00-\x7F]+', '', data).replace('&amp;#58;', ':')
     else:

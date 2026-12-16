@@ -11,22 +11,23 @@
 {{MoveDataHeader}}
 {{MoveInherit|Generic-2+3
 |id=Roger Jr.-2+3
+|alt=ROC.2+3
 }}
 {{Move
 |id=Roger Jr.-H.2+3
 |parent=
 |input=H.2+3
-|al=H.ROC.2+3
+|alt=H.ROC.2+3
 |name=Mum's Instinct
 |target=m
 |damage=50
 |startup=i18~33
 |block=+13g
-|hit=±0d
+|hit=+0d
 |ch=
-|crush=js
-|recv=AST
-|tot=
+|crush=js23~41, fs42~44
+|recv=r66
+|tot=99
 |range=
 |tracksLeft=
 |tracksRight=
@@ -35,6 +36,7 @@
 * {{FB}}
 * Shift to attack throw on 1st hit
 * Transition to +13g AST on block
+* 2 chip damage on block
 }}
 }}
 {{Move
@@ -2468,12 +2470,12 @@
 |target=m
 |damage=25
 |startup=i16~28
-|block=-25~-13
-|hit=+10a (+0)
+|block=-27~-15
+|hit=+4a~+16a (-6~+6)
 |ch=
-|crush=cs
-|recv=BT
-|tot=
+|crush=fs2~11, js12~34, fs35~45
+|recv=r34 BT
+|tot=62
 |range=
 |tracksLeft=
 |tracksRight=
@@ -2484,47 +2486,35 @@
 {{MoveInherit|Generic-1+2+3+4
 |id=Roger Jr.-1+2+3+4
 }}
-{{MoveInherit|Generic-1+2+3+4
-|id=Roger Jr.-1+2+3+4
-}}
 {{Move
 |id=Roger Jr.-SS.4
 |parent=
 |input=SS.4
 |name=Animal Sweep
-|target=l
-|damage=18
+|target=L
+|damage=17 (18)
 |startup=i21~22
 |block=-37
 |hit=+5
 |ch=+73a (+57)
-|crush=cs
-|recv=
-|tot=
+|crush=cs6~45
+|recv=r31
+|tot=53
 |range=
 |tracksLeft=
 |tracksRight=
-|notes=Has a clean hit effect (+72a (+56) on hit)
+|notes={{Plainlist|
+* Instant tornado on clean hit
+* Stagger block
+* Recovers 25F slower on block (t77/t78 r56)
+* Has a clean hit effect (18dmg +72a (+56) on hit)
 }}
-{{Move
+}}
+{{MoveInherit|Generic-(back to wall).b,b,UB(3)
 |id=Roger Jr.-(back to wall).b,b,UB
-|parent=
-|input=(back to wall).b,b,UB
-|name=
-|alias=walljump
-|target=m
-|damage=21
-|startup=i35~38
-|block=+2
-|hit=+34d
-|ch=
-|crush=js
-|recv=BT
-|tot=
-|range=
-|tracksLeft=
-|tracksRight=
-|notes=
+|notes={{Plainlist|
+* Typically +1~+3 on block
+}}
 }}
 
 == Throws ==
@@ -2627,6 +2617,7 @@
 * Input f,hcf+1 for bluespark
 * 50 damage on bluespark, 70 damage on wall splat
 * Opponent recovers FUFT
+* f,hcf+1: i10
 }}
 }}
 {{Move
@@ -2656,6 +2647,7 @@
 * 53 damage on bluespark
 * Opponent recovers FDFA
 * Swap position on break
+* f,hcf+2: i11
 }}
 }}
 {{Move
