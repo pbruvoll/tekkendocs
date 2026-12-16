@@ -272,6 +272,7 @@ f+1+2;h,h;12,20;i13, i14~15;-13;+18a (+9);;"* Balcony Break
 * Combo from 1st hit";bbr;;Aggressive One-Two;31;;;File:t8-p2-lee-f+1+2.mp4;Lee-f+1+2;lee;mcfGEq-smBo;132;134
 f+3+4;M,M;10,20;i30~32, i2~4;+4c;+8c;;"* Spike
 * 9 chip damage on block
+* Special spike property on Face-Down opponent '""`UNIQ--ref-00000035-QINU`""'
 * Low crush 14~30
 * Floating state 31~33";spk chp:9 js14~30 fs31~33;FC;Feather Landing;27;FC;;File:t8-p2-lee-f+3+4.mp4;Lee-f+3+4;lee;mcfGEq-smBo;134;137
 df+1;m;10;i13~14;-1;+5;;Links to 10-hit combo;;combo;Quick Upper;19;;;;Lee-df+1;lee;;;
@@ -305,7 +306,7 @@ d+3;L;17;i16;-15;-1;+17a;"* Transition to HMS r31 cs1~15 with 4 (-15/-1/+17a)
 ** Cancel to r1 standing or FC with b_db_d_df (Can block i16 moves)
 * -1c on crouching opponents
 * High crush 6~47";cs6~47;HMS,FC;Silver Low;31;FC;;File:t8-p2-lee-d+3.mp4;Lee-d+3;lee;mcfGEq-smBo;151;154
-d+4;l;7;i12;-13;-14;-2;-14c/-2c on crouching hit/CH;;;Shin;32;;;File:t8-p2-lee-d+4,n,4.mp4;Lee-d+4;lee;;;
+d+4;l;7;i12;-13;-14;-2;-14c/-2c on crouching hit/CH;;;Shin Kick;32;;;File:t8-p2-lee-d+4,n,4.mp4;Lee-d+4;lee;;;
 d+4,4;l, l;7, 8;i12, i20;-15;-16;-4;"* Combo from 1st CH with 10F delay
 * Move cannot be interrupted from 1st block
 * Interrupt with i1 from 1st hit
@@ -332,7 +333,7 @@ d+4,n,4;l, h;7, 16;i12, i23;-9;+2;+27a (+17);"* Combo from 1st CH with 7f delay
 * Links to attacks from 4 (4,4:4, 4,3,4, etc.)
 * d+4,n,4,4,4: Airborne combo from 2nd CH, 3rd hit whiffs (4th 8dmg +29a (+22))
 * Move can be delayed by 11F";stp:SSR intr:4;;Shin > Head Kick;28;;;File:t8-p2-lee-d+4,n,4.mp4;Lee-d+4,n,4;lee;mcfGEq-smBo;154;157
-db+1;sl;5;i10;-5;+6;;"* Transition to standing r24 with f at frame 25
+db+1;sl;5;i10;-5;+6;;"* Transition to standing r24 cs1~25 with f at frame 25
 * +6c on crouching hit
 * High crush 4~";cs4~;FC;Crouch Jab;24;FC;;;Lee-db+1;lee;;;
 db+2;sl;8;i11;-4;+7;;"Alternate input FC.2
@@ -361,13 +362,15 @@ b+1:1+2;h,h;12,25;i14,i21;-6;+39d (-19);;"* Balcony Break
 * 10 chip damage
 * Perfect Input not required during Heat
 * Partially consumes remaining Heat Time";bbr chp:10;;Double Fang Cardinal;;;;File:t8-p2-lee-b+1c1+2.mp4;Lee-b+1:1+2;lee;mcfGEq-smBo;182;186
-b+1+3;;;;;+14BT;;"* High and Mid parry
-* Puts you behind opponent
+b+1+3;;;;;+14b;;"* High and Mid parry
+* Puts you behind opponent 
 * Alternate input b+2+4, HMS.b+1+3, HMS.b+2+4
-* Parry state 5?";ps5?;;Mist Illusion;;;;;Lee-b+1+3;lee;;;
+* effectively +7 without Illusion Edge (4) followup.
+* (strongly recommend duckable BT string: 1, 43[delay]4 against Non-Xiaoyu Raven)
+* Parry state 5~15";dck ps5~15;;Mist Illusion;;;;;Lee-b+1+3;lee;;;
 b+1+3,4;m;35;i20;;+22a (+13);;"* Balcony Break
 * Only available upon successful parry
-* Guaranteed hit";bbr;;Illusion Edge;;;;;Lee-b+1+3,4;lee;;;
+* Guaranteed hit (with exceptions of Zafina/Xiaoyu BT pc6 or ps6 mids / kicks parry)";bbr;;Illusion Edge;;;;;Lee-b+1+3,4;lee;;;
 b+2;h;9;i14;-5;+1;;* Transition to -1, +5 MS with F;;MS;Rear Cross Punch;;;;File:t8-p2-lee-b+2.mp4;Lee-b+2;lee;mcfGEq-smBo;186;189
 b+2,4;h, h;9, 16;i14, i27;-9;+6;;"* Balcony Break
 * Automatically transitions to HMS on hit or block";bbr;HMS;;;HMS;;File:t8-p2-lee-b+2,4,3.mp4;Lee-b+2,4;lee;mcfGEq-smBo;189;193
@@ -384,6 +387,7 @@ b+4;m;20;i20~22;-3;+7c;+64a;"* Spike
 ** Cancel to r2? standing or r7 FC with u_d~b_db_d_df
 * +18d on crouching opponent";spk;HMS;Silver Heel;20;;;File:t8-p2-lee-b+4.mp4;Lee-b+4;lee;mcfGEq-smBo;196;203
 b+3+4;h;23;i20;-9;+15a (+6);;"* Balcony Break
+* Universal realignment upon successful absorption
 * Power crush 7";bbr pc7;;Silver Revolution;;;;File:t8-p2-lee-b+3+4.mp4;Lee-b+3+4;lee;X38X1JoMGZ8;254;261
 ub+3;M;20;i18~22;-13;+20a (+13);+74a (+58);"* Tornado
 * Instant tornado on CH
@@ -498,9 +502,10 @@ FC.UF+4;m;25;i18~28;-17;+28a (+18);;"* Transition to -17, +28a (+18) HMS with 3
 * Alternate input FC.UB+4, FC.U+4
 * Low crush";js;HMS,FC;Catapult Kick;;FC;;File:t8-p2-lee-fc.uf+4.mp4;Lee-FC.UF+4;lee;mcfGEq-smBo;296;300
 FC.UF+3+4;m,M;30;i46~49;-4;+18a (+8);;"* Balcony Break
+* Spike
 * Can hit cross-up
 * Alternate input FC.UB+3+4, FC.U+3+4
-* Low crush";bbr js;FUFT;Catapult Drop;;FUFT;;File:t8-p2-lee-fc.uf+3+4.mp4;Lee-FC.UF+3+4;lee;mcfGEq-smBo;300;306
+* Low crush";bbr spk js;FUFT;Catapult Drop;;FUFT;;File:t8-p2-lee-fc.uf+3+4.mp4;Lee-FC.UF+3+4;lee;mcfGEq-smBo;300;306
 FC.df,d,DF;;;;;;;* High crush;cs;FC;Slide Step;;FC;;File:t8-p2-lee-fc.df,d,df.mp4;Lee-FC.df,d,DF;lee;;;
 FC.df,d,DF:3;l;26;i18~24;-15~-9;+5c;+5d;"* * Frame advantage on block depends on spacing.: Ranges from -15 up close, to -9 at tip range.
 * Perfect Input not required during Heat
@@ -517,7 +522,7 @@ FC.df,d,DF+3;l;20;i18~24;-15~-9;+5c;+5d;"* * Frame advantage on block depends on
 * Low crush";cs js;HMS,FC;Friction Spear;;FC;;;Lee-FC.df,d,DF+3;lee;mcfGEq-smBo;306;310
 FC.df+4;l;17;i16~17;-14;+3c;+25d;"* Transition to HMS with 3 (-14/+3c/+25d)
 * High crush";cs;HMS,FC;Silver Tail;;FC;;File:t8-p2-lee-fc.df+4.mp4;Lee-FC.df+4;lee;mcfGEq-smBo;295;296
-(back to wall).b,b,UB;m;21;i35~38;+1;+34d;;"* Floating state 5~7
+(back to wall).b,b,UB;m;21;i35~38;+1~+4;+34d~+37d;;"* Floating state 5~7
 * is8~24
 * Floating state 25~33
 * Low crush 34~37
@@ -544,6 +549,7 @@ HMS.2;m;23;i19~20;-13;+39a (+29);;"* Tornado
 HMS.3;h,t;21,20;i18~19;-3;+0d;;"* Strong Aerial Tailspin
 * Homing
 * Shifts to throw on hit from the front
+* Post-throw animation disables input buffer.
 * 6 chip damage on block
 * +1 and 8 chip damage on block after attack absorption
 * Power crush 8~17";hom chp:6 pc8~17;;Scatter Kick;30;;;File:t8-p2-lee-hms.3.mp4;Lee-HMS.3;lee;mcfGEq-smBo;344;349
