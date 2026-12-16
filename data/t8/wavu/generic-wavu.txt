@@ -733,87 +733,143 @@
 {{MoveDataHeader}}
 {{Move
 |id=BT.1
-|alt=BT.2
-|name=
-|target=h
 |input=BT.1
+|name=
+|alt=BT.2
+|target=h
 |damage=15
 |startup=i8
+|block=-3
+|hit=+8
+|ch=
 |crush=
 |recv=r22
 |tot=30
-|block=-3
-|hit=+8
-|notes={{Plainlist|}}
+|notes={{Plainlist|
+* BT.2: longer-range, mirrored animation, slightly higher profile}}
 }}
 {{Move
 |id=BT.3
-|alt=BT.4
-|name=
-|target=h
 |input=BT.3
+|name=
+|alt=BT.4
+|target=h
 |damage=18
 |startup=i10
+|block=-8
+|hit=+8
+|ch=
 |crush=
 |recv=r27
 |tot=37
-|block=-8
-|hit=+8
-|notes={{Plainlist|}}
+|notes={{Plainlist|
+* BT.4: longer-range, mirrored animation, slightly higher hitbox}}
 }}
 {{Move
 |id=BT.d+1
-|alt=BT.d+2
-|name=
-|target=sl
 |input=BT.d+1
-|damage=15
+|name=
+|alt=BT.d+2
+|target=sl
+|damage=5
 |startup=i10
-|crush=cs1~
-|recv=r24 FC
-|tot=34
 |block=-5
 |hit=+6
-|notes={{Plainlist|}}
+|ch=
+|crush=cs1~34
+|recv=r24 FC
+|tot=34
+|notes={{Plainlist|
+* BT.d+2: longer-range, mirrored animation, slightly lower hitbox
+* +6c on crouching hit}}
 }}
 {{Move
 |id=BT.d+3
-|alt=BT.d+4
-|name=
-|target=l
 |input=BT.d+3
+|name=
+|alt=BT.d+4
+|target=l
 |damage=6
 |startup=i12
-|crush=cs1~
-|recv=r34 FC
-|tot=46
 |block=-15
 |hit=-4
-|notes={{Plainlist|}}
+|ch=
+|crush=cs1~46
+|recv=r34 FC
+|tot=46
+|notes={{Plainlist|
+* BT.d+4: shorter-range, mirrored animation
+* -4c on crouching hit}}
+}}
+{{Move
+|id=BT.uf+1
+|input=BT.uf+1
+|name=
+|alt={{Dotlist|
+* BT.u+1
+* BT.ub+1
+}}
+|target=m
+|damage=12
+|startup=i18
+|block=-8
+|hit=+3
+|ch=
+|crush={{Plainlist|
+* js9~31
+* fs32~34}}
+|recv=r27
+|tot=45
+|notes={{Plainlist|
+}}
+}}
+{{Move
+|id=BT.uf+2
+|input=BT.uf+2
+|name=
+|alt={{Dotlist|
+* BT.u+2
+* BT.ub+2
+}}
+|target=M
+|damage=18
+|startup=i11~13 (i44~46)
+|block=-23~-21
+|hit=-13c~-11c
+|ch=
+|crush={{Plainlist|
+* js9~35
+* fs36~38}}
+|recv=r40
+|tot=86
+|notes={{Plainlist|
+}}
 }}
 {{Move
 |id=BT.u+3
-|name=
-|target=m
 |input=BT.u+3
+|name=
 |alt={{Dotlist|
 * BT.ub+3
 * BT.uf+3
 * BT.u+4
 * BT.ub+4
 * BT.uf+4}}
+|target=m
 |damage=18
-|startup=i9
+|startup=i9 (i17)
+|block=-12
+|hit=+19a (+9)
+|ch=
 |crush={{Plainlist|
 * js9~24
 * fs25~27}}
 |recv=r31
 |tot=40
-|block=-12
-|hit=+19a (+9)
 |notes={{Plainlist|
 * {{BB}}
 * Effective minimum startup i17
+* BT.uf+4: identical animation
 }}
 }}
 
@@ -947,8 +1003,8 @@
 |target=m
 |damage=21
 |startup=i35~38
-|block=+1
-|hit=+34d
+|block=+1~+4
+|hit=+34d~+37d
 |ch=
 |crush={{Plainlist|
 * fs5~7
@@ -972,6 +1028,7 @@
 * Miary Zo
 * Nina
 * Raven (similar properties)
+* Roger Jr.
 * Shaheen
 * Xiaoyu
 * Yoshimitsu
