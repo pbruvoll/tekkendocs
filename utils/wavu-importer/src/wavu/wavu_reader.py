@@ -39,6 +39,10 @@ def get_wavu_character_movelist(character_name: str) -> List[dict]:
 
 def _normalize_data(data):
     if data:
+        # cargo returns <ref> and <nowiki> tags as \x7f...UNIQ--ref-...-QINU...\x7f placeholders.
+        # wavu only uses nowiki around a ":", and a footnote's text is lost.
+        data = re.sub(r"\x7f[^\x7f]*UNIQ--nowiki[^\x7f]*\x7f", ":", data)
+        data = re.sub(r"\s*\x7f[^\x7f]*\x7f", "", data)
         # remove non-ascii stuff
         return re.sub(r'[^\x00-\x7F]+', '', data).replace('&amp;#58;', ':')
     else:
