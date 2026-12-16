@@ -37,20 +37,38 @@ def get_wavu_character_movelist(character_name: str) -> List[dict]:
     return _convert_json_movelist(content["cargoquery"])
 
 
-# wavu stores a <ref> or <nowiki> tag in a field as a placeholder like
-# \x7f&#039;&quot;`UNIQ--ref-00000035-QINU`&quot;&#039;\x7f, and the api returns the
-# placeholder. A footnote's text is lost, so the footnote is dropped. A nowiki is only
-# used on wavu to write a ":" in an input (3<nowiki>:</nowiki>2), so it becomes ":".
-_STRIP_MARKER = re.compile(r"(\s*)\x7f[^\x7f]*?UNIQ--(\w+)-[0-9A-Fa-f]+-QINU[^\x7f]*?\x7f")
+# A tag like <ref> or <nowiki> in a field is stored by cargo as the parser's strip
+# marker, like \x7f&#039;&quot;`UNIQ--ref-00000035-QINU`&quot;&#039;\x7f, and the api
+# returns the marker instead of the tag. The text inside the tag is lost.
+#  * ref: a footnote, which is dropped.
+#  * nowiki: on wavu so far only used to write a ":" in an input (3<nowiki>:</nowiki>2),
+#    so it becomes ":". The marker does not tell what it wrapped, so check the warning
+#    against the wikitext in data/t8/wavu.
+#  * anything else is left in place, so it shows up in the data.
+# Every marker found is printed, naming the move and field.
+_STRIP_MARKER = re.compile(r"([ \t]*)\x7f[^\x7f]*?UNIQ--([\w-]+?)-[0-9A-Fa-f]+-QINU[^\x7f]*?\x7f")
 
 
-def _replace_strip_marker(match: re.Match) -> str:
-    return match.group(1) + ":" if match.group(2) == "nowiki" else ""
+def _replace_strip_markers(move_id: str, field: str, value):
+    if not isinstance(value, str) or "\x7f" not in value:
+        return value
+
+    def replace(match: re.Match) -> str:
+        kind = match.group(2)
+        if kind == "ref":
+            print(f"  {move_id} {field}: dropped a footnote")
+            return ""
+        if kind == "nowiki":
+            print(f"  {move_id} {field}: replaced a nowiki with ':', check it on wavu")
+            return match.group(1) + ":"
+        print(f"  {move_id} {field}: left a '{kind}' marker in place, the importer does not handle it")
+        return match.group(0)
+
+    return _STRIP_MARKER.sub(replace, value)
 
 
 def _normalize_data(data):
     if data:
-        data = _STRIP_MARKER.sub(_replace_strip_marker, data)
         # remove non-ascii stuff
         return re.sub(r'[^\x00-\x7F]+', '', data).replace('&amp;#58;', ':')
     else:
@@ -119,7 +137,10 @@ def _convert_json_movelist(move_list_json: list) -> List[dict]:
         # a move written on another page as well, like Generic-2+3 on the Heat page,
         # gets a row for each page, so only the rows of the movelist pages are kept
         if move["title"]["ns"] == "0" and move["title"]["page"].endswith(" movelist"):
-            title = move["title"]
+            title = {
+                field: _replace_strip_markers(move["title"]["id"], field, value)
+                for field, value in move["title"].items()
+            }
             move_list.append(_without_empty_values({
                 "id": _normalize_id(title["id"]),
                 "parent": _normalize_id(title["parent"]),
