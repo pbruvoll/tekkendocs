@@ -119,32 +119,37 @@ def writeGuide(characterId, guideId, rows):
         )
 
 
-characterIds = loadCharacterIds()
-# guide id to character id, the main guide's id is the character id
-guideIdToCharacterId = {characterId: characterId for characterId in characterIds}
-guideIdToCharacterId.update(loadAdditionalGuideIds())
-gc = authorize()
-gSheet = gc.open_by_key(SPREADSHEET_ID)
+def main():
+    characterIds = loadCharacterIds()
+    # guide id to character id, the main guide's id is the character id
+    guideIdToCharacterId = {characterId: characterId for characterId in characterIds}
+    guideIdToCharacterId.update(loadAdditionalGuideIds())
+    gc = authorize()
+    gSheet = gc.open_by_key(SPREADSHEET_ID)
 
-guideTitles = []
-for worksheet in gSheet.worksheets():
-    if not worksheet.title.endswith(GUIDE_SUFFIX):
-        continue
-    if worksheet.title[: -len(GUIDE_SUFFIX)] not in guideIdToCharacterId:
-        print("Skipping " + worksheet.title + ", it is not a character")
-        continue
-    guideTitles.append(worksheet.title)
+    guideTitles = []
+    for worksheet in gSheet.worksheets():
+        if not worksheet.title.endswith(GUIDE_SUFFIX):
+            continue
+        if worksheet.title[: -len(GUIDE_SUFFIX)] not in guideIdToCharacterId:
+            print("Skipping " + worksheet.title + ", it is not a character")
+            continue
+        guideTitles.append(worksheet.title)
 
-if not guideTitles:
-    fail("Did not find any character sheets ending with " + GUIDE_SUFFIX)
+    if not guideTitles:
+        fail("Did not find any character sheets ending with " + GUIDE_SUFFIX)
 
-print("Found " + str(len(guideTitles)) + " character guides")
-rowsByTitle = fetchGuideRows(gSheet, guideTitles)
+    print("Found " + str(len(guideTitles)) + " character guides")
+    rowsByTitle = fetchGuideRows(gSheet, guideTitles)
 
-for title in guideTitles:
-    rows = rowsByTitle.get(title, [])
-    guideId = title[: -len(GUIDE_SUFFIX)]
-    writeGuide(guideIdToCharacterId[guideId], guideId, rows)
-    print("  " + guideId + " (" + str(len(rows)) + " rows)")
+    for title in guideTitles:
+        rows = rowsByTitle.get(title, [])
+        guideId = title[: -len(GUIDE_SUFFIX)]
+        writeGuide(guideIdToCharacterId[guideId], guideId, rows)
+        print("  " + guideId + " (" + str(len(rows)) + " rows)")
 
-print("Wrote " + str(len(guideTitles)) + " guides to " + outputRoot)
+    print("Wrote " + str(len(guideTitles)) + " guides to " + outputRoot)
+
+
+if __name__ == "__main__":
+    main()
