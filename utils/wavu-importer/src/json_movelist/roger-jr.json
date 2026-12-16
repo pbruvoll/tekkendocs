@@ -127,7 +127,7 @@
     "target": ",m"
   },
   {
-    "alt": "R1",
+    "alt": "ROC.2+3",
     "block": "+1",
     "crush": "pc7~16",
     "damage": "[12;12]",
@@ -358,16 +358,18 @@
     "target": "t"
   },
   {
-    "alias": "walljump",
-    "block": "+2",
-    "crush": "js",
+    "block": "+1~+4",
+    "crush": "fs5~7 is8~24 fs25~33 js34~37 fs38~40",
     "damage": "21",
-    "hit": "+34d",
+    "hit": "+34d~+37d",
     "id": "Roger Jr.-(back to wall).b,b,UB",
     "input": "(back to wall).b,b,UB",
-    "recv": "BT",
+    "name": "Wall Jump Backflip",
+    "notes": "* Typically +1~+3 on block",
+    "recv": "r17 BT",
     "startup": "i35~38",
-    "target": "m"
+    "target": "m",
+    "tot": "55"
   },
   {
     "block": "!",
@@ -809,7 +811,7 @@
     "id": "Roger Jr.-f+1+4",
     "input": "f+1+4",
     "name": "Whirling Punishment",
-    "notes": "* Throw break 1\n* Perform tech ukemi to reduce 5 damage\n* 65 damage on wall splat \n* Input f,hcf+1 for bluespark\n* 50 damage on bluespark, 70 damage on wall splat\n* Opponent recovers FUFT",
+    "notes": "* Throw break 1\n* Perform tech ukemi to reduce 5 damage\n* 65 damage on wall splat \n* Input f,hcf+1 for bluespark\n* 50 damage on bluespark, 70 damage on wall splat\n* Opponent recovers FUFT\n* f,hcf+1: i10",
     "startup": "i14",
     "target": "t"
   },
@@ -832,7 +834,7 @@
     "id": "Roger Jr.-f+2+3",
     "input": "f+2+3",
     "name": "Uluru Hurricane Bomb",
-    "notes": "* Floor Break\n* Throw break 2\n* Input f,hcf+2 for bluespark\n* 53 damage on bluespark\n* Opponent recovers FDFA\n* Swap position on break",
+    "notes": "* Floor Break\n* Throw break 2\n* Input f,hcf+2 for bluespark\n* 53 damage on bluespark\n* Opponent recovers FDFA\n* Swap position on break\n* f,hcf+2: i11",
     "startup": "i14",
     "target": "t"
   },
@@ -937,30 +939,33 @@
     "target": "m"
   },
   {
-    "block": "-25~-13",
-    "crush": "cs",
+    "block": "-27~-15",
+    "crush": "fs2~11 js12~34 fs35~45",
     "damage": "25",
-    "hit": "+10a (+0)",
+    "hit": "+4a~+16a (-6~+6)",
     "id": "Roger Jr.-FUFT.b+3+4",
     "input": "FUFT.b+3+4",
     "name": "Whirling Spring Kick",
     "notes": "* Balcony Break",
-    "recv": "BT",
+    "recv": "r34 BT",
     "startup": "i16~28",
-    "target": "m"
+    "target": "m",
+    "tot": "62"
   },
   {
+    "alt": "H.ROC.2+3",
     "block": "+13g",
-    "crush": "js",
+    "crush": "js23~41 fs42~44",
     "damage": "50",
-    "hit": "0d",
+    "hit": "+0d",
     "id": "Roger Jr.-H.2+3",
     "input": "H.2+3",
     "name": "Mum's Instinct",
-    "notes": "* Heat Smash\n* Floor Break\n* Shift to attack throw on 1st hit\n* Transition to +13g AST on block",
-    "recv": "AST",
+    "notes": "* Heat Smash\n* Floor Break\n* Shift to attack throw on 1st hit\n* Transition to +13g AST on block\n* 2 chip damage on block",
+    "recv": "r66",
     "startup": "i18~33",
-    "target": "m"
+    "target": "m",
+    "tot": "99"
   },
   {
     "block": "-14",
@@ -1219,15 +1224,17 @@
   {
     "block": "-37",
     "ch": "+73a (+57)",
-    "crush": "cs",
-    "damage": "18",
+    "crush": "cs6~45",
+    "damage": "17 (18)",
     "hit": "+5",
     "id": "Roger Jr.-SS.4",
     "input": "SS.4",
     "name": "Animal Sweep",
-    "notes": "Has a clean hit effect (+72a (+56) on hit)",
+    "notes": "* Instant tornado on clean hit\n* Stagger block\n* Recovers 25F slower on block (t77/t78 r56)\n* Has a clean hit effect (18dmg +72a (+56) on hit)",
+    "recv": "r31",
     "startup": "i21~22",
-    "target": "l"
+    "target": "L",
+    "tot": "53"
   },
   {
     "alt": "ub+1+2",

@@ -27,11 +27,13 @@ H.f+3+4;m;20;i15~40;+0;+10g;;"* Tornado
 * Transition to +10g BOB on hit
 * Partially consumes remaining Heat time
 * Power crush 6~";trn pc6~;BOB;Tasmanian Express;;BOB;;t8-p2-roger-jr.-h.f+3+4.mp4;Roger Jr.-H.f+3+4;roger-jr;;;
-H.2+3;m;50;i18~33;+13g;0d;;"* Heat Smash
+H.2+3;m;50;i18~33;+13g;+0d;;"* Heat Smash
 * Floor Break
 * Shift to attack throw on 1st hit
 * Transition to +13g AST on block
-* Low crush";hs fbr js;AST;Mum's Instinct;;AST;;t8-p2-roger-jr.-h.2+3.mp4;Roger Jr.-H.2+3;roger-jr;;;
+* 2 chip damage on block
+* Low crush 23~41
+* Floating state 42~44";hs fbr chp:2 js23~41 fs42~44;AST;Mum's Instinct;66;;;t8-p2-roger-jr.-h.2+3.mp4;Roger Jr.-H.2+3;roger-jr;;;
 R.df+1+2;m,t;55+;i20;-18;+0d;;"* Rage Art
 * Removes Recoverable Health
 * Reversal Break
@@ -212,9 +214,17 @@ ws3,3;m, h;13, 12;i15, i5~6;-3;+3;;* Combo from 1st hit;;;Spring Stomp Kick;;;;t
 ws3,3*;m, m;13, 25;i15, i23~25;+7c;+33d;;"* Floor Break
 * Combo from 1st CH";fbr;;Charge Stomp Kick;;;;t8-p2-roger-jr.-ws3,3x.mp4;Roger Jr.-ws3,3*;roger-jr;;;
 ws4;m;20;i11~12;-6;+5;;;;;Toe Smash;;;;t8-p2-roger-jr.-ws4.mp4;Roger Jr.-ws4;roger-jr;;;
-SS.4;l;18;i21~22;-37;+5;+73a (+57);"Has a clean hit effect (+72a (+56) on hit)
-* High crush";cs;;Animal Sweep;;;;t8-p2-roger-jr.-ss.4.mp4;Roger Jr.-SS.4;roger-jr;;;
-(back to wall).b,b,UB;m;21;i35~38;+2;+34d;;* Low crush;js;BT;;;BT;;;Roger Jr.-(back to wall).b,b,UB;roger-jr;;;
+SS.4;L;17 (18);i21~22;-37;+5;+73a (+57);"* Instant tornado on clean hit
+* Stagger block
+* Recovers 25F slower on block (t77/t78 r56)
+* Has a clean hit effect (18dmg +72a (+56) on hit)
+* High crush 6~45";cs6~45;;Animal Sweep;31;;;t8-p2-roger-jr.-ss.4.mp4;Roger Jr.-SS.4;roger-jr;;;
+(back to wall).b,b,UB;m;21;i35~38;+1~+4;+34d~+37d;;"* Typically +1~+3 on block
+* Floating state 5~7
+* is8~24
+* Floating state 25~33
+* Low crush 34~37
+* Floating state 38~40";fs5~7 is8~24 fs25~33 js34~37 fs38~40;BT;Wall Jump Backflip;17;BT;;;Roger Jr.-(back to wall).b,b,UB;roger-jr;;;
 AST.1;m;20;i18~19;-5;+14a;;"* Heat Engager
 
 * Heat Dash +5, +67a (+50)
@@ -242,8 +252,10 @@ BT.1+2;h,h;10,10;i13;+0;+6;;;;;Double Spin;;;;t8-p2-roger-jr.-bt.1+2.mp4;Roger J
 BT.1+2,3;h,h, m;10,10, 24;i13, i37~38;-13;+25cs;;* Low crush;js;;Double Spin Castanet kick;;;;t8-p2-roger-jr.-bt.1+2,3.mp4;Roger Jr.-BT.1+2,3;roger-jr;;;
 BT.3+4;m;21;i14~15;-13;+32a (+22);;"* Tornado
 * Low crush";trn js;;Shrimp Kick;;;;t8-p2-roger-jr.-bt.3+4.mp4;Roger Jr.-BT.3+4;roger-jr;;;
-FUFT.b+3+4;m;25;i16~28;-25~-13;+10a (+0);;"* Balcony Break
-* High crush";bbr cs;BT;Whirling Spring Kick;;BT;;;Roger Jr.-FUFT.b+3+4;roger-jr;;;
+FUFT.b+3+4;m;25;i16~28;-27~-15;+4a~+16a (-6~+6);;"* Balcony Break
+* Floating state 2~11
+* Low crush 12~34
+* Floating state 35~45";bbr fs2~11 js12~34 fs35~45;BT;Whirling Spring Kick;34;BT;;;Roger Jr.-FUFT.b+3+4;roger-jr;;;
 ROC.1;m;26;i28~29;+7;+55a;;7 chip damage on block;chp:7;;Wind-up Hook;;;;t8-p2-roger-jr.-roc.1.mp4;Roger Jr.-ROC.1;roger-jr;;;
 ROC.2;h;22;i15;+3;+23cg;;"* Balcony Break
 * 5 chip damage on block";bbr chp:5;;Wind-up Straight;;;;t8-p2-roger-jr.-roc.2.mp4;Roger Jr.-ROC.2;roger-jr;;;
@@ -298,12 +310,14 @@ f+1+4;t;45(50)/65(70);i14;+0;-10;;"* Throw break 1
 * 65 damage on wall splat 
 * Input f,hcf+1 for bluespark
 * 50 damage on bluespark, 70 damage on wall splat
-* Opponent recovers FUFT";;;Whirling Punishment;;;;t8-p2-roger-jr.-f+1+4.mp4;Roger Jr.-f+1+4;roger-jr;;;
+* Opponent recovers FUFT
+* f,hcf+1: i10";;;Whirling Punishment;;;;t8-p2-roger-jr.-f+1+4.mp4;Roger Jr.-f+1+4;roger-jr;;;
 f+2+3;t;47(53);i14;-3;+0;;"* Floor Break
 * Throw break 2
 * Input f,hcf+2 for bluespark
 * 53 damage on bluespark
 * Opponent recovers FDFA
-* Swap position on break";fbr;;Uluru Hurricane Bomb;;;;t8-p2-roger-jr.-f+2+3.mp4;Roger Jr.-f+2+3;roger-jr;;;
+* Swap position on break
+* f,hcf+2: i11";fbr;;Uluru Hurricane Bomb;;;;t8-p2-roger-jr.-f+2+3.mp4;Roger Jr.-f+2+3;roger-jr;;;
 uf+1+2;t;40;i12;-3;+0d;;"* Throw break 1+2
 * Opponent recovers FUFT";;;Naughty Tacker;;;;t8-p2-roger-jr.-uf+1+2.mp4;Roger Jr.-uf+1+2;roger-jr;;;
