@@ -12,7 +12,7 @@ import { google } from '~/google.server';
 import { ServerStatusCode } from '~/types/ServerStatusCode';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
-import { getOrigin } from '~/utils/seoUtils';
+import { generateMetaTags } from '~/utils/seoUtils';
 
 export const loader = async ({ params }: LoaderFunctionArgs) => {
   const character = params.character;
@@ -118,20 +118,20 @@ export const meta: MetaFunction<typeof loader> = ({
     .map((header, index) => `${header}:   ${moveRow[index] || ''}`)
     .join('\n');
 
+  const canonicalPath = `/t7/${characterId}/${move}`;
+
   return [
-    { title },
-    { description },
-    { property: 'og:title', content: title },
-    { property: 'description', content: description },
-    { property: 'og:description', content: description },
-    {
-      property: 'og:image',
-      content: `${getOrigin(matches)}/t7/avatars/${characterTitle}.jpg`,
-    },
+    ...generateMetaTags({
+      matches,
+      title,
+      description,
+      image: { url: `/t7/avatars/${characterTitle}.jpg` },
+      url: canonicalPath,
+    }),
     {
       tagName: 'link',
       rel: 'canonical',
-      href: `https://tekkendocs.com/t7/${characterId}/${move}`,
+      href: `https://tekkendocs.com${canonicalPath}`,
     },
   ];
 };

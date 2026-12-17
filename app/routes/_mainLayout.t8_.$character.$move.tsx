@@ -20,7 +20,7 @@ import { getRelatedMoves } from '~/utils/frameDataUtils';
 import { formatRecovery, simplifyFrameValue } from '~/utils/frameDataViewUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
-import { getOrigin } from '~/utils/seoUtils';
+import { generateMetaTags } from '~/utils/seoUtils';
 import { type Route } from './+types/_mainLayout.t8_.$character.$move';
 
 export const headers = () => getCacheControlHeaders({ seconds: 60 * 5 });
@@ -75,14 +75,17 @@ export const meta: MetaFunction = ({ params, matches }) => {
         .filter(Boolean)
         .join('\n');
 
-  const origin = getOrigin(matches);
-  const avatar = `${origin}/t8/avatars/${characterId}-512.png`;
-  let image = move.image?.startsWith('File:')
-    ? `https://wavu.wiki/t/Special:Redirect/file/${move.image}`
-    : avatar;
-
+  // only the avatar has a known size, the other images vary
+  let image: { url: string; width?: number; height?: number } = {
+    url: `/t8/avatars/${characterId}-512.png`,
+    width: 512,
+    height: 512,
+  };
+  if (move.image?.startsWith('File:')) {
+    image = { url: `https://wavu.wiki/t/Special:Redirect/file/${move.image}` };
+  }
   if (move.id === 'Paul-CS.2') {
-    image = `${origin}/t8/moves/${characterId}/Paul_CS.2.gif`;
+    image = { url: `/t8/moves/${characterId}/Paul_CS.2.gif` };
   }
   let video: string | undefined;
   if (move.video) {
@@ -90,28 +93,20 @@ export const meta: MetaFunction = ({ params, matches }) => {
     const prefix = charVideoInfoT8[characterId]?.videoPostFix ?? '-426';
     video = `${cdnUrl}/t8/videos/${characterId}/${base}${prefix}.mp4`;
     if (charVideoInfoT8[characterId]?.gifs) {
-      image = `${cdnUrl}/t8/videos/${characterId}/${base}-320.gif`;
+      image = { url: `${cdnUrl}/t8/videos/${characterId}/${base}-320.gif` };
     }
   }
 
+  const canonicalPath = `/t8/${characterId}/${command}`;
+
   return [
-    { title },
-    { description },
-    { property: 'og:title', content: title },
-    { property: 'description', content: description },
-    { property: 'og:description', content: description },
-    { property: 'og:image', content: image },
-    // only the avatar has a known size, the other images vary
-    ...(image === avatar
-      ? [
-          { property: 'og:image:width', content: '512' },
-          { property: 'og:image:height', content: '512' },
-        ]
-      : []),
-    { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: title },
-    { name: 'twitter:description', content: description },
-    { name: 'twitter:image', content: image },
+    ...generateMetaTags({
+      matches,
+      title,
+      description,
+      image,
+      url: canonicalPath,
+    }),
     ...(video
       ? [
           { property: 'og:video:url', content: video },
@@ -123,7 +118,7 @@ export const meta: MetaFunction = ({ params, matches }) => {
     {
       tagName: 'link',
       rel: 'canonical',
-      href: `https://tekkendocs.com/t8/${characterId}/${command}`,
+      href: `https://tekkendocs.com${canonicalPath}`,
     },
   ];
 };

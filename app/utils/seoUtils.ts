@@ -1,15 +1,18 @@
-import { type MetaFunction } from 'react-router';
+import { type MetaDescriptor } from 'react-router';
 import { type LoaderData as RootLoaderData } from '~/root';
 
 type GenerateMetaTagsOptions = {
   matches: { id: string; loaderData?: unknown }[];
   title?: string;
   image?: {
+    /** A path on this site, or a full url to an image elsewhere */
     url: string;
+    width?: number;
+    height?: number;
   };
   /** Path of the page, relative to the origin. Defaults to the requested path. */
   url?: string;
-  description: string;
+  description?: string;
 };
 
 const defaultImage = {
@@ -33,7 +36,7 @@ export const generateMetaTags = ({
   image,
   url: urlOption,
   matches,
-}: GenerateMetaTagsOptions): ReturnType<MetaFunction> => {
+}: GenerateMetaTagsOptions): MetaDescriptor[] => {
   const match = matches.find((m) => m.id === 'root');
   const rootData = match?.loaderData as RootLoaderData;
   const url = new URL(rootData.url);
@@ -43,8 +46,12 @@ export const generateMetaTags = ({
   const description =
     descriptionOption ||
     'Frame data and resources for leveling up your skills in Tekken';
-  const imagePath = image ? image.url : defaultImage.url;
-  const imageUrl = origin + imagePath;
+  const {
+    url: imagePath,
+    width,
+    height,
+  } = !image || image.url === defaultImage.url ? defaultImage : image;
+  const imageUrl = new URL(imagePath, origin).href;
   const tags = [
     { title },
     {
@@ -67,16 +74,10 @@ export const generateMetaTags = ({
     { property: 'twitter:image', content: imageUrl },
   ];
 
-  if (imagePath === defaultImage.url) {
+  if (width && height) {
     tags.push(
-      {
-        property: 'og:image:width',
-        content: defaultImage.width.toString(),
-      },
-      {
-        property: 'og:image:height',
-        content: defaultImage.height.toString(),
-      },
+      { property: 'og:image:width', content: width.toString() },
+      { property: 'og:image:height', content: height.toString() },
     );
   }
 
