@@ -20,6 +20,7 @@ import { getRelatedMoves } from '~/utils/frameDataUtils';
 import { formatRecovery, simplifyFrameValue } from '~/utils/frameDataViewUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
+import { getOrigin } from '~/utils/seoUtils';
 import { type Route } from './+types/_mainLayout.t8_.$character.$move';
 
 export const headers = () => getCacheControlHeaders({ seconds: 60 * 5 });
@@ -74,12 +75,14 @@ export const meta: MetaFunction = ({ params, matches }) => {
         .filter(Boolean)
         .join('\n');
 
+  const origin = getOrigin(matches);
+  const avatar = `${origin}/t8/avatars/${characterId}-512.png`;
   let image = move.image?.startsWith('File:')
     ? `https://wavu.wiki/t/Special:Redirect/file/${move.image}`
-    : `/t8/avatars/${characterId}-512.png`;
+    : avatar;
 
   if (move.id === 'Paul-CS.2') {
-    image = `/t8/moves/${characterId}/Paul_CS.2.gif`;
+    image = `${origin}/t8/moves/${characterId}/Paul_CS.2.gif`;
   }
   let video: string | undefined;
   if (move.video) {
@@ -98,8 +101,13 @@ export const meta: MetaFunction = ({ params, matches }) => {
     { property: 'description', content: description },
     { property: 'og:description', content: description },
     { property: 'og:image', content: image },
-    { property: 'og:image:width', content: '640' },
-    { property: 'og:image:height', content: '360' },
+    // only the avatar has a known size, the other images vary
+    ...(image === avatar
+      ? [
+          { property: 'og:image:width', content: '512' },
+          { property: 'og:image:height', content: '512' },
+        ]
+      : []),
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },

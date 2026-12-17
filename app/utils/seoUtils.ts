@@ -18,6 +18,15 @@ const defaultImage = {
   height: 630,
 };
 
+/** Origin of the requested page, such as https://tekkendocs.com or http://localhost:3000 */
+export const getOrigin = (
+  matches: { id: string; loaderData?: unknown }[],
+): string => {
+  const match = matches.find((m) => m.id === 'root');
+  const rootData = match?.loaderData as RootLoaderData;
+  return new URL(rootData.url).origin;
+};
+
 export const generateMetaTags = ({
   title: titleOption,
   description: descriptionOption,
@@ -28,7 +37,7 @@ export const generateMetaTags = ({
   const match = matches.find((m) => m.id === 'root');
   const rootData = match?.loaderData as RootLoaderData;
   const url = new URL(rootData.url);
-  const origin = url.origin;
+  const origin = getOrigin(matches);
   const title =
     titleOption || 'TekkenDocs - Frame data and resources for Tekken';
   const description =
