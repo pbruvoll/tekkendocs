@@ -103,6 +103,7 @@ From [Arabic Wikipedia] where listed; the rest transliterated the same way.
 | Lili / Asuka Kazama / Jun Kazama | ليلي / أسوكا كازاما / جون كازاما |
 | Yoshimitsu / Raven / Kuma / Panda | يوشيميتسو / ريفن / كوما / باندا |
 | Steve Fox / Feng Wei / Eddy Gordo | ستيف فوكس / فينغ ويه / إيدي غوردو |
+| Steve: Lionheart / Weave / Outfox / Nemesis Hook / Quick Spin | وضعية لاين هارت / التمايل / آوت فوكس / نيميسيس هوك / الدوران السريع (كويك سبين) |
 | Zafina / Shaheen / Alisa Bosconovitch | زافينا / شاهين / أليسا بوسكونوفيتش |
 | Lee Chaolan / Kunimitsu / Ling Xiaoyu | لي تشاولان / كونيمتسو / لينغ شياويو |
 | Dragunov / Leo / Jack-8 / Claudio | دراغونوف / ليو / جاك-8 / كلاوديو |

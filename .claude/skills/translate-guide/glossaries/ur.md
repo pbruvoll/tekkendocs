@@ -400,6 +400,7 @@ The Reina author (Heavenly) is "he" in the source: masculine plural of respect (
 | Weave / Sway | ویو / سوے |
 | Outfox / Swindler / Sonic Fang / Gatling punch / Snake Charmer / Five Fox Fury / Two Face | آؤٹ فاکس / سوئنڈلر / سونک فینگ / گیٹلنگ پنچ / اسنیک چارمر / فائیو فاکس فیوری / ٹو فیس |
 | back kenpo | بیک کینپو (پیچھے ہٹنے والی موو) |
+| Nemesis Hook / Quick Spin | نیمیسس ہک / کوئک اسپن |
 
 SEAGERR is male (see SKILL.md): masculine first-person verbs ("میں ڈوب گیا") are fine.
 

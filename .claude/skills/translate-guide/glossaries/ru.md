@@ -383,7 +383,7 @@ The Reina author (Heavenly) is "he" in the source: masculine forms are fine ther
 | English | Russian | Note |
 | --- | --- | --- |
 | Steve Fox | Стив Фокс (gen. Стива) | glossary above |
-| Lionheart, Flicker, Peekaboo, Duck, extended duck, Weave, Sway, Albatross, Outfox, Swindler, Sonic Fang, Gatling punch, Snake Charmer, Five Fox Fury, Two Face | in Latin, "стойка Lionheart" | |
+| Lionheart, Flicker, Peekaboo, Duck, extended duck, Weave, Sway, Albatross, Quick Spin, Nemesis Hook, Outfox, Swindler, Sonic Fang, Gatling punch, Snake Charmer, Five Fox Fury, Two Face | in Latin, "стойка Lionheart" | |
 | back kenpo | отскок назад | descriptive |
 
 SEAGERR is male (see SKILL.md): masculine past tense ("я провёл") is fine.

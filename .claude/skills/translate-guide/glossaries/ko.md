@@ -417,7 +417,8 @@ Sources: [철권 교실](https://www.tekkenclass.com/characters/asuka/move/), [�
 | Two Face (heat grab) | 투 페이스드 | same source (투 페이스드 중 LP 잡기) |
 | Albatross (ALB) | 앨버트로스 | unverified |
 | Sonic Fang (1+2) | 소닉 팽 | transliteration, unverified |
-| Outfox, Swindler, Gatling punch, Snake Charmer, Five Fox Fury | keep English | no Korean name found |
+| Outfox, Swindler, Gatling punch, Snake Charmer, Five Fox Fury, Nemesis Hook | keep English | no Korean name found |
+| Quick Spin (3+4, ALB entry) | 퀵 스핀 | transliteration, unverified |
 | Feng Wei's back kenpo | 펭 웨이의 백 켄포(뒤로 물러나는 기술) | glossed |
 
 ## Anna
