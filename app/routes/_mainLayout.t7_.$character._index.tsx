@@ -27,6 +27,7 @@ import { commandInputProps } from '~/utils/commandUtils';
 import { cleanCommand } from '~/utils/filterUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
+import { generateMetaTags } from '~/utils/seoUtils';
 
 export const headers: HeadersFunction = (args) => ({
   ...getCacheControlHeaders({ seconds: 60 * 5 }),
@@ -54,17 +55,20 @@ export const meta: MetaFunction = ({ params, matches }) => {
   const title = `${characterTitle} Tekken 7 Frame Data | TekkenDocs`;
   const description = `Frame data for ${characterTitle} in Tekken 7`;
 
+  const canonicalPath = `/t7/${characterId}`;
+
   return [
-    { title },
-    { description },
-    { property: 'og:title', content: title },
-    { property: 'description', content: description },
-    { property: 'og:description', content: description },
-    { property: 'og:image', content: `/t7/avatars/${characterTitle}.jpg` },
+    ...generateMetaTags({
+      matches,
+      title,
+      description,
+      image: { url: `/t7/avatars/${characterTitle}.jpg` },
+      url: canonicalPath,
+    }),
     {
       tagName: 'link',
       rel: 'canonical',
-      href: `https://tekkendocs.com/t7/${characterId}`,
+      href: `https://tekkendocs.com${canonicalPath}`,
     },
   ];
 };

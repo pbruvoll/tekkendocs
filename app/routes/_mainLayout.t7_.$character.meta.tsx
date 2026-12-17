@@ -26,6 +26,7 @@ import { type RouteHandle } from '~/types/RouteHandle';
 import { cachified } from '~/utils/cache.server';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
+import { generateMetaTags } from '~/utils/seoUtils';
 import {
   sheetSectionToTable,
   sheetToSections,
@@ -102,17 +103,20 @@ export const meta: MetaFunction = ({ params, matches }) => {
   const title = `${characterTitle} Tekken 7 Guide | TekkenDocs`;
   const description = `Guide with cheat sheet for ${characterTitle} in Tekken 7`;
 
+  const canonicalPath = `/t7/${characterId}/meta`;
+
   return [
-    { title },
-    { description },
-    { property: 'og:title', content: title },
-    { property: 'description', content: description },
-    { property: 'og:description', content: description },
-    { property: 'og:image', content: `/t7/avatars/${characterTitle}.jpg` },
+    ...generateMetaTags({
+      matches,
+      title,
+      description,
+      image: { url: `/t7/avatars/${characterTitle}.jpg` },
+      url: canonicalPath,
+    }),
     {
       tagName: 'link',
       rel: 'canonical',
-      href: `https://tekkendocs.com/t7/${characterId}/meta`,
+      href: `https://tekkendocs.com${canonicalPath}`,
     },
   ];
 };

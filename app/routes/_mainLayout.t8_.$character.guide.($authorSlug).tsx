@@ -56,7 +56,7 @@ import { type RouteHandle } from '~/types/RouteHandle';
 import { cachified } from '~/utils/cache.server';
 import { compressCommand } from '~/utils/commandUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
-import { generateMetaTags } from '~/utils/seoUtils';
+import { generateMetaTags, getOrigin } from '~/utils/seoUtils';
 import { sheetToSections } from '~/utils/sheetUtils.server';
 import { t8GuideImgMap } from '~/utils/t8GuideImgMap';
 import { t8GuideImgSmallMap } from '~/utils/t8GuideImgSmallMap';
@@ -189,7 +189,7 @@ export const meta: MetaFunction<typeof loader> = ({
     inLanguage: language,
     headline: title,
     description: description,
-    image: imageUrl,
+    image: `${getOrigin(matches)}${imageUrl}`,
     author: author
       ? {
           '@type': 'Person',
@@ -202,7 +202,7 @@ export const meta: MetaFunction<typeof loader> = ({
       name: 'TekkenDocs',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://tekkendocs.com//logo-256.png',
+        url: 'https://tekkendocs.com/logo-256.png',
         width: 256,
       },
     },
