@@ -12,7 +12,10 @@ import {
 } from '~/components/ui/table';
 import { HeartButton } from '~/features/favorites/HeartButton';
 import { useIsFavorite } from '~/features/favorites/useFavorites';
-import { getMoveOgImage } from '~/features/moveOgImage/moveOgImage';
+import {
+  getMoveOgImage,
+  hasGeneratedOgImage,
+} from '~/features/moveOgImage/moveOgImage';
 import { cdnUrl, charVideoInfoT8 } from '~/services/staticDataService';
 import { type Move } from '~/types/Move';
 import { type RouteHandle } from '~/types/RouteHandle';
@@ -76,12 +79,24 @@ export const meta: MetaFunction = ({ params, matches }) => {
         .filter(Boolean)
         .join('\n');
 
-  const image = getMoveOgImage(characterId, move);
+  let image: { url: string; width?: number; height?: number } =
+    hasGeneratedOgImage(characterId)
+      ? getMoveOgImage(characterId, move)
+      : { url: `/t8/avatars/${characterId}-512.png`, width: 512, height: 512 };
+  if (move.image?.startsWith('File:')) {
+    image = { url: `https://wavu.wiki/t/Special:Redirect/file/${move.image}` };
+  }
+  if (move.id === 'Paul-CS.2') {
+    image = { url: `/t8/moves/${characterId}/Paul_CS.2.gif` };
+  }
   let video: string | undefined;
   if (move.video) {
     const base = move.video.replace('File:', '').replace('.mp4', '');
     const prefix = charVideoInfoT8[characterId]?.videoPostFix ?? '-426';
     video = `${cdnUrl}/t8/videos/${characterId}/${base}${prefix}.mp4`;
+    if (charVideoInfoT8[characterId]?.gifs) {
+      image = { url: `${cdnUrl}/t8/videos/${characterId}/${base}-320.gif` };
+    }
   }
 
   const canonicalPath = `/t8/${characterId}/${command}`;

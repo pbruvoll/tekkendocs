@@ -4,6 +4,11 @@ import { getMoveOgImageContent } from './moveOgImageContent';
 
 export const ogImageSize = { width: 1200, height: 630 };
 
+const charactersWithGeneratedOgImage = ['jin'];
+
+export const hasGeneratedOgImage = (characterId: string) =>
+  charactersWithGeneratedOgImage.includes(characterId);
+
 // bump when the look of the card changes, so cached images are replaced
 const cardDesignVersion = 1;
 

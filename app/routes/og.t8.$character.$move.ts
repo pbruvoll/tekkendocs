@@ -1,6 +1,9 @@
 import { redirect } from 'react-router';
 import { environment } from '~/constants/environment.server';
-import { getMoveOgImage } from '~/features/moveOgImage/moveOgImage';
+import {
+  getMoveOgImage,
+  hasGeneratedOgImage,
+} from '~/features/moveOgImage/moveOgImage';
 import { getMoveOgImageContent } from '~/features/moveOgImage/moveOgImageContent';
 import { renderMoveOgImage } from '~/features/moveOgImage/renderMoveOgImage.server';
 import { SheetServiceMock } from '~/mock/SheetServiceMock';
@@ -18,6 +21,9 @@ const fiveMinutesInSeconds = 60 * 5;
 export const loader = async ({ params, request }: Route.LoaderArgs) => {
   const characterId = params.character.toLowerCase();
   const moveUrlSegment = params.move.replace(/\.png$/, '');
+  if (!hasGeneratedOgImage(characterId)) {
+    throw new Response(null, { status: 404 });
+  }
 
   const service: SheetService = environment.useMockData
     ? new SheetServiceMock()
