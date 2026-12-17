@@ -448,7 +448,8 @@ Sources: [鉄拳8 初心者向け攻略wiki — 飛鳥](https://seesaawiki.jp/te
 | Sonic Fang (1+2) | ソニックファング | same source |
 | Weave (WV) / Sway (SWY) | ウィービング / スウェー | katakana; 철권 교실 lists 위빙 레프트/라이트 |
 | Two Face (heat grab) | トゥーフェイス | unverified |
-| Outfox, Swindler, Gatling punch, Snake Charmer, Five Fox Fury | keep English | no Japanese name found |
+| Outfox, Swindler, Gatling punch, Snake Charmer, Five Fox Fury, Nemesis Hook | keep English | no Japanese name found |
+| Quick Spin (3+4, ALB entry) | クイックスピン | katakana, unverified |
 | back kenpo (Feng Wei) | バック拳法（後ろに下がる技） | glossed |
 
 ## Anna

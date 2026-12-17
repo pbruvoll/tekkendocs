@@ -218,7 +218,7 @@ export const characterGuideAuthors: Record<
     raven: [{ author: 'JacobKaas', version: 'S3', translated: true }],
     reina: [{ author: 'Heavenly', version: 'S3', translated: true }],
     shaheen: [{ author: 'Alihandal', version: 'S3', translated: true }],
-    steve: [{ author: 'Seagerr', version: 'S2', translated: true }],
+    steve: [{ author: 'Seagerr', version: 'S3', translated: true }],
     victor: [{ author: 'Yung_P', version: 'S3', translated: true }],
     yoshimitsu: [
       { author: 'Trizzy the Rapper', version: 'S3', translated: true },

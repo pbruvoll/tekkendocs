@@ -231,7 +231,7 @@ NSS, KIN (Kincho), DGF (Dragonfly), IND (Indian), FLE (Flea), BDS / Bad Breath, 
 
 ## Steve
 
-Lionheart (LNH), Flicker (FLK), Peekaboo (PAB), Duck (DCK), Extended Duck (EXD), Duck Cancel, Weave (WV), Sway (SWY), Albatross (ALB), Outfox, Swindler, Sonic Fang, Gatling Punch, Snake Charmer, Five Fox Fury, Two Face, Flicker Cancel, Back Kenpo, Balcony Break stay English ("Lionheart-Stance"). SEAGERR is male (see SKILL.md): "als einziger Steve-Spieler" is fine.
+Lionheart (LNH), Flicker (FLK), Peekaboo (PAB), Duck (DCK), Extended Duck (EXD), Duck Cancel, Weave (WV), Sway (SWY), Albatross (ALB), Quick Spin, Nemesis Hook, Outfox, Swindler, Sonic Fang, Gatling Punch, Snake Charmer, Five Fox Fury, Two Face, Flicker Cancel, Back Kenpo, Balcony Break stay English ("Lionheart-Stance"). SEAGERR is male (see SKILL.md): "als einziger Steve-Spieler" is fine.
 
 ## Anna
 
