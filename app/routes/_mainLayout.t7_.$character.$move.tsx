@@ -12,6 +12,7 @@ import { google } from '~/google.server';
 import { ServerStatusCode } from '~/types/ServerStatusCode';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
+import { getOrigin } from '~/utils/seoUtils';
 
 export const loader = async ({ params }: LoaderFunctionArgs) => {
   const character = params.character;
@@ -88,7 +89,11 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 
 export const headers = () => getCacheControlHeaders({ seconds: 60 * 5 });
 
-export const meta: MetaFunction<typeof loader> = ({ loaderData, params }) => {
+export const meta: MetaFunction<typeof loader> = ({
+  loaderData,
+  params,
+  matches,
+}) => {
   const character = params.character;
   const move = params.move;
   if (!loaderData || !character) {
@@ -119,7 +124,10 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData, params }) => {
     { property: 'og:title', content: title },
     { property: 'description', content: description },
     { property: 'og:description', content: description },
-    { property: 'og:image', content: `/t7/avatars/${characterTitle}.jpg` },
+    {
+      property: 'og:image',
+      content: `${getOrigin(matches)}/t7/avatars/${characterTitle}.jpg`,
+    },
     {
       tagName: 'link',
       rel: 'canonical',
