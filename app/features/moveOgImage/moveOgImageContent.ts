@@ -1,4 +1,5 @@
 import { type MoveTag, MoveTags } from '~/constants/moveTags';
+import { moveTagIconNames } from '~/features/moveTagIcons/moveTagIcons';
 import { type Move } from '~/types/Move';
 import { simplifyFrameValue } from '~/utils/frameDataViewUtils';
 
@@ -32,9 +33,9 @@ export const getMoveOgImageContent = (move: Move) => {
     block: simplifyFrameValue(move.block || ''),
     hit,
     counterHit: counterHit !== hit ? counterHit : '',
-    tags: Object.entries(tagLabelsByPriority)
+    tags: (Object.entries(tagLabelsByPriority) as [MoveTag, string][])
       .filter(([tag]) => tag in moveTags)
-      .map(([, label]) => label)
+      .map(([tag, label]) => ({ label, iconName: moveTagIconNames[tag] }))
       .slice(0, maxTags),
   };
 };
