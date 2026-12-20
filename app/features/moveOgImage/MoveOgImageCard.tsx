@@ -1,6 +1,7 @@
 // Markup for satori: it supports a subset of css, needs display flex on every
 // element with children, and can not read oklch colors or measure text
 import { type ReactNode } from 'react';
+import { moveTagIconPngDataUrls } from '~/features/moveTagIcons/moveTagIconPngDataUrls';
 import { ogImageSize } from './moveOgImage';
 import { type MoveOgImageContent } from './moveOgImageContent';
 
@@ -58,11 +59,15 @@ const maxCommandFontSize = 150;
 const minInlineCommandFontSize = 96;
 const wrappedCommandFontSize = 76;
 const characterNameFontSize = { inline: 40, below: 30 };
-const maxMoveNameLength = { inline: 36, below: 30 };
+const moveNameFontSize = 30;
 const headerGap = 20;
+const moveNameRowGap = 12;
 const condensedEmPerChar = 0.38;
 const condensedUppercaseEmPerChar = 0.45;
 const condensedDescentEm = 0.08;
+const bodyEmPerChar = 0.52;
+
+const tagIcon = { size: 44, gap: 8 };
 
 const avatarImage = {
   size: 600,
@@ -140,7 +145,25 @@ const getHeaderLayout = (
 };
 
 const truncate = (text: string, length: number) =>
-  text.length > length ? `${text.slice(0, length)}…` : text;
+  text.length > length ? `${text.slice(0, length - 1)}…` : text;
+
+const getMoveNameMaxLength = (
+  placement: CharacterNamePlacement,
+  characterName: string,
+  tagIconCount: number,
+) => {
+  const characterNameWidth =
+    placement === 'below'
+      ? characterName.length *
+          characterNameFontSize.below *
+          condensedUppercaseEmPerChar +
+        moveNameRowGap
+      : 0;
+  const tagIconsWidth = tagIconCount * (tagIcon.size + tagIcon.gap);
+  const moveNameWidth =
+    cropSafeContentWidth - characterNameWidth - tagIconsWidth;
+  return Math.floor(moveNameWidth / (moveNameFontSize * bodyEmPerChar));
+};
 
 type MoveOgImageCardProps = {
   characterName: string;
@@ -210,7 +233,10 @@ const CropSafeSquare = ({
   characterName: string;
   content: MoveOgImageContent;
 }) => {
-  const { command, name, startup, block, hit, counterHit } = content;
+  const { command, name, startup, block, hit, counterHit, tags } = content;
+  const tagIconNames = [
+    ...new Set(tags.flatMap(({ iconName }) => (iconName ? [iconName] : []))),
+  ];
   const { placement, commandLines, commandFontSize } = getHeaderLayout(
     command,
     characterName,
@@ -262,8 +288,8 @@ const CropSafeSquare = ({
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 12,
-          height: 38,
+          gap: moveNameRowGap,
+          height: tagIcon.size,
         }}
       >
         {placement === 'below' && (
@@ -274,11 +300,24 @@ const CropSafeSquare = ({
         <div
           style={{
             fontFamily: fontFamily.body,
-            fontSize: 26,
+            fontSize: moveNameFontSize,
             color: darkThemeHex.muted,
           }}
         >
-          {truncate(name, maxMoveNameLength[placement])}
+          {truncate(
+            name,
+            getMoveNameMaxLength(placement, characterName, tagIconNames.length),
+          )}
+        </div>
+        <div style={{ display: 'flex', gap: tagIcon.gap, marginLeft: 'auto' }}>
+          {tagIconNames.map((iconName) => (
+            <img
+              key={iconName}
+              alt=""
+              src={moveTagIconPngDataUrls[iconName]}
+              style={{ width: tagIcon.size, height: tagIcon.size }}
+            />
+          ))}
         </div>
       </div>
       <div
@@ -373,7 +412,7 @@ const TagsAndLogoBand = ({
   tags,
   logoDataUrl,
 }: {
-  tags: string[];
+  tags: MoveOgImageContent['tags'];
   logoDataUrl: string;
 }) => (
   <div
@@ -396,9 +435,9 @@ const TagsAndLogoBand = ({
         gap: 10,
       }}
     >
-      {tags.map((tag) => (
+      {tags.map(({ label }) => (
         <div
-          key={tag}
+          key={label}
           style={{
             fontFamily: fontFamily.body,
             fontSize: 22,
@@ -407,7 +446,7 @@ const TagsAndLogoBand = ({
             padding: '4px 16px',
           }}
         >
-          {tag}
+          {label}
         </div>
       ))}
     </div>
