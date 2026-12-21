@@ -10,7 +10,7 @@ export const hasGeneratedOgImage = (characterId: string) =>
   charactersWithGeneratedOgImage.includes(characterId);
 
 // bump when the look of the card changes, so cached images are replaced
-const cardDesignVersion = 2;
+const cardDesignVersion = 3;
 
 const fnv1aHash = (text: string): string => {
   let hash = 0x811c9dc5;
@@ -27,7 +27,7 @@ export const getMoveOgImage = (characterId: string, move: Move) => {
     JSON.stringify({ cardDesignVersion, content: getMoveOgImageContent(move) }),
   );
   return {
-    url: `/og/t8/${characterId}/${fileName}?v=${version}`,
+    url: `/t8/${characterId}/${fileName}?v=${version}`,
     ...ogImageSize,
   };
 };

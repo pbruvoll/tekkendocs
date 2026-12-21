@@ -1,72 +1,17 @@
 import { redirect } from 'react-router';
-import { environment } from '~/constants/environment.server';
-import {
-  getMoveOgImage,
-  hasGeneratedOgImage,
-} from '~/features/moveOgImage/moveOgImage';
-import { getMoveOgImageContent } from '~/features/moveOgImage/moveOgImageContent';
-import { renderMoveOgImage } from '~/features/moveOgImage/renderMoveOgImage.server';
-import { SheetServiceMock } from '~/mock/SheetServiceMock';
-import { SheetServiceImpl } from '~/services/sheetServiceImpl.server';
-import { type SheetService } from '~/types/SheetService';
-import { frameDataTableToJson } from '~/utils/frameDataUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
-import { commandToUrlSegment } from '~/utils/moveUtils';
 import { type Route } from './+types/og.t8.$character.$move';
 
 const oneDayInSeconds = 60 * 60 * 24;
-const thirtyDaysInSeconds = 30 * oneDayInSeconds;
-const fiveMinutesInSeconds = 60 * 5;
 
-export const loader = async ({ params, request }: Route.LoaderArgs) => {
-  const characterId = params.character.toLowerCase();
-  const moveUrlSegment = params.move.replace(/\.png$/, '');
-  if (!hasGeneratedOgImage(characterId)) {
-    throw new Response(null, { status: 404 });
-  }
-
-  const service: SheetService = environment.useMockData
-    ? new SheetServiceMock()
-    : new SheetServiceImpl();
-  const { tables } = await service.getCharacterData(
-    'T8',
-    characterId,
-    'frameData',
-  );
-  const normalMoves = tables.find((t) => t.name === 'frames_normal');
-  const move = normalMoves
-    ? frameDataTableToJson(normalMoves, characterId).find(
-        (m) => commandToUrlSegment(m.command) === moveUrlSegment,
-      )
-    : undefined;
-  if (!move) {
-    throw new Response(null, { status: 404, statusText: 'Move not found' });
-  }
-
-  // any other spelling of the url, even one that decodes to the same params, is a
-  // new cdn cache key that would make the server render again
-  const image = getMoveOgImage(characterId, move);
-  const requestedUrl = new URL(request.url);
-  const canonicalUrl = new URL(image.url, requestedUrl.origin);
-  const isCanonicalImageUrl =
-    requestedUrl.pathname === canonicalUrl.pathname &&
-    requestedUrl.search === canonicalUrl.search;
-  if (!isCanonicalImageUrl) {
-    return redirect(image.url, {
-      headers: getCacheControlHeaders({ seconds: fiveMinutesInSeconds }),
-    });
-  }
-
-  const png = await renderMoveOgImage({
-    characterId,
-    characterName: characterId.replace(/-/g, ' '),
-    content: getMoveOgImageContent(move),
-  });
-
-  return new Response(new Uint8Array(png), {
-    headers: {
-      'Content-Type': 'image/png',
-      'Cache-Control': `public, max-age=${oneDayInSeconds}, s-maxage=${thirtyDaysInSeconds}`,
-    },
+// The move card image moved from /og/t8/<character>/<move>.png to
+// /t8/<character>/<move>.png. This redirect keeps links that Discord, X and
+// others already cached working. We plan to remove it once those caches have
+// expired.
+export const loader = ({ request }: Route.LoaderArgs) => {
+  const { pathname, search } = new URL(request.url);
+  return redirect(`${pathname.replace(/^\/og/, '')}${search}`, {
+    status: 301,
+    headers: getCacheControlHeaders({ seconds: oneDayInSeconds }),
   });
 };
