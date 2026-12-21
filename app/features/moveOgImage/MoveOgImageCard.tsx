@@ -62,7 +62,6 @@ const characterNameFontSize = { inline: 40, below: 30 };
 const moveNameFontSize = 30;
 const headerGap = 20;
 const moveNameRowGap = 12;
-const condensedEmPerChar = 0.38;
 const condensedUppercaseEmPerChar = 0.45;
 const condensedDescentEm = 0.08;
 const bodyEmPerChar = 0.52;
@@ -76,8 +75,20 @@ const avatarImage = {
   opacity: 0.6,
 };
 
-const fontSizeToFit = (text: string, width: number, emPerChar: number) =>
-  Math.floor(width / (text.length * emPerChar));
+// glyph widths of bold Barlow Condensed, rounded up a little. Capitals are
+// twice as wide as dots and commas, so one average per character does not fit
+const condensedCharEm = (char: string) => {
+  if (/[iIjl1.,:;' ]/.test(char)) return 0.23;
+  if (/[frt()]/.test(char)) return 0.32;
+  if (/[mwMW]/.test(char)) return 0.67;
+  if (/[A-Z+]/.test(char)) return 0.49;
+  return 0.45;
+};
+
+const fontSizeToFit = (text: string, width: number) =>
+  Math.floor(
+    width / [...text].reduce((em, char) => em + condensedCharEm(char), 0),
+  );
 
 const splitAtMiddleSpace = (text: string): string[] => {
   const middle = text.length / 2;
@@ -101,10 +112,7 @@ const getHeaderLayout = (
   commandFontSize: number;
 } => {
   const commandFontSizeFor = (width: number) =>
-    Math.min(
-      maxCommandFontSize,
-      fontSizeToFit(command, width, condensedEmPerChar),
-    );
+    Math.min(maxCommandFontSize, fontSizeToFit(command, width));
   const inlineNameWidth =
     characterName.length *
       characterNameFontSize.inline *
@@ -133,7 +141,7 @@ const getHeaderLayout = (
       commandLines,
       commandFontSize: Math.min(
         wrappedCommandFontSize,
-        fontSizeToFit(longestLine, cropSafeContentWidth, condensedEmPerChar),
+        fontSizeToFit(longestLine, cropSafeContentWidth),
       ),
     };
   }
