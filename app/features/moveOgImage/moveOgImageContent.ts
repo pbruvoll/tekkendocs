@@ -79,15 +79,42 @@ const toCardHitLevel = (hitLevel: string) =>
     .map((hit) => hit.trim())
     .join(' ');
 
+// "+29d", "+14g" and "+34a (+24)" keep the letters, since they tell if the
+// opponent is knocked down (d), launched (a), crouching (c) or can guard (g)
+const toCardFrameValue = (frames: string) => {
+  const value = simplifyFrameValue(frames);
+  const afterValue = frames.slice(frames.indexOf(value) + value.length);
+  return value + (afterValue.match(/^[a-z]+/i)?.[0] ?? '');
+};
+
+const maxDamageTextLength = 8;
+
+// strings get the total. Damage in round brackets is for another situation, so
+// it is left out. Notations that can not be added up, like "7/15" and "55+",
+// are kept when they are short
+const toCardDamage = (damage: string) => {
+  const text = damage.replace(/\([^)]*\)/g, '').trim();
+  const isList = /^\d+(\s*,\s*\d+)+$/.test(text);
+  if (isList) {
+    const total = text.split(',').reduce((sum, hit) => sum + Number(hit), 0);
+    return { label: 'Total damage', value: total.toString() };
+  }
+  return {
+    label: 'Damage',
+    value: text.length <= maxDamageTextLength ? text : '',
+  };
+};
+
 export const getMoveOgImageContent = (move: Move) => {
-  const hit = simplifyFrameValue(move.hit || '');
-  const counterHit = simplifyFrameValue(move.counterHit || '');
+  const hit = toCardFrameValue(move.hit || '');
+  const counterHit = toCardFrameValue(move.counterHit || '');
   return {
     command: toCardCommand(move.command),
     name: move.name || '',
     startup: simplifyFrameValue(move.startup || ''),
     hitLevel: toCardHitLevel(move.hitLevel || ''),
-    block: simplifyFrameValue(move.block || ''),
+    damage: toCardDamage(move.damage || ''),
+    block: toCardFrameValue(move.block || ''),
     hit,
     counterHit: counterHit !== hit ? counterHit : '',
     tags: tagsByPriority.flatMap((getTag) => getTag(move) ?? []),

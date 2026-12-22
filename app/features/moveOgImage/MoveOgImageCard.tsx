@@ -361,9 +361,13 @@ const Tags = ({ tags }: { tags: CardTag[] }) => (
 );
 
 const FrameTiles = ({ content }: { content: MoveOgImageContent }) => {
-  const { startup, hitLevel, block, hit, counterHit } = content;
+  const { startup, hitLevel, damage, block, hit, counterHit } = content;
   const hitLevelColumns =
     hitLevel.split(' ').length > maxHitsInOneColumn ? 2 : 1;
+  const damageTile = damage.value && (
+    <FrameTile label={damage.label} value={damage.value} />
+  );
+  const isTopRowFull = hitLevelColumns === 2;
   return (
     <div
       style={{
@@ -380,6 +384,7 @@ const FrameTiles = ({ content }: { content: MoveOgImageContent }) => {
           value={hitLevel}
           columns={hitLevelColumns}
         />
+        {!isTopRowFull && damageTile}
       </div>
       <div style={{ display: 'flex', gap: tileGap }}>
         <FrameTile label="Block" value={block} color={blockFrameColor(block)} />
@@ -391,6 +396,7 @@ const FrameTiles = ({ content }: { content: MoveOgImageContent }) => {
             color={hitFrameColor(counterHit)}
           />
         )}
+        {isTopRowFull && !counterHit && damageTile}
       </div>
     </div>
   );
