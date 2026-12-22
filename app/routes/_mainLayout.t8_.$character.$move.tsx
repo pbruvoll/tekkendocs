@@ -16,6 +16,7 @@ import {
   getMoveOgImage,
   hasGeneratedOgImage,
 } from '~/features/moveOgImage/moveOgImage';
+import { ShareMoveButton } from '~/features/shareMove/ShareMoveButton';
 import { cdnUrl, charVideoInfoT8 } from '~/services/staticDataService';
 import { type Move } from '~/types/Move';
 import { type RouteHandle } from '~/types/RouteHandle';
@@ -158,21 +159,27 @@ export default function MoveRoute({ params }: Route.ComponentProps) {
   return (
     <ContentContainer enableTopPadding enableBottomPadding>
       <span className="sr-only">Tekken 8</span>
-      <Heading as="h1" className="mt-2 mb-4 flex items-start gap-2">
-        <span className="flex flex-wrap items-center gap-2">
+      <div className="mt-2 mb-4 flex items-start gap-2">
+        <Heading as="h1" className="flex flex-wrap items-center gap-2">
           <Link to={`/t8/${characterName}`} className="capitalize text-primary">
             {characterName}
           </Link>
           {move.command}
           {move.name ? ` - ${move.name}` : ''}
-        </span>
+        </Heading>
+        <ShareMoveButton
+          characterId={characterName.toLowerCase()}
+          move={move}
+          size={18}
+          className="ml-auto shrink-0"
+        />
         <HeartButton
           isFavorite={isFavorite}
           onToggle={toggleFavorite}
           size={18}
-          className="ml-auto shrink-0"
+          className="shrink-0"
         />
-      </Heading>
+      </div>
       <div className="mt-4 max-w-[600px]">
         <MoveVideo move={move} />
       </div>

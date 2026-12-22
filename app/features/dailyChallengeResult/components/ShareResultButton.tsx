@@ -3,10 +3,7 @@ import { Button } from '~/components/ui/button';
 import { getRankForScore } from '~/features/dailyChallengeResult/scoreRank';
 import { buildDailyShareText } from '~/features/dailyChallengeResult/shareText';
 import { type DailyResultSummary } from '~/features/dailyChallengeResult/types';
-import {
-  type ShareStatus,
-  useShareResult,
-} from '~/features/dailyChallengeResult/useShareResult';
+import { type ShareStatus, useShare } from '~/features/share/useShare';
 
 type ShareResultButtonProps = DailyResultSummary & { className?: string };
 
@@ -23,7 +20,7 @@ export const ShareResultButton = ({
   answers,
   className,
 }: ShareResultButtonProps) => {
-  const { status, shareText } = useShareResult();
+  const { status, shareText } = useShare();
 
   const handleShare = () => {
     shareText(

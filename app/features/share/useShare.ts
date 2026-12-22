@@ -103,11 +103,11 @@ const downloadBlob = (blob: Blob, fileName: string): boolean => {
 };
 
 /**
- * Shares a result through the native share sheet on touch devices, and puts it
+ * Shares text or an image through the native share sheet on touch devices, and puts it
  * on the clipboard everywhere else (falling back to a download for images).
  * Cancelling the native share sheet is not an error.
  */
-export const useShareResult = () => {
+export const useShare = () => {
   const [status, setStatus] = useState<ShareStatus>('idle');
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // A second tap while the share sheet is open would make `navigator.share`
@@ -139,7 +139,7 @@ export const useShareResult = () => {
   );
 
   const shareText = useCallback(
-    async (text: string) => {
+    async (text: string, shareData: ShareData = { text }) => {
       if (inFlightRef.current) {
         return;
       }
@@ -150,9 +150,9 @@ export const useShareResult = () => {
           // Pending keeps the button disabled for as long as the sheet is up.
           updateStatus('pending', false);
           try {
-            // Only `text`, since some share targets drop either `text` or `url`
-            // when both are given, and the url is already the last line.
-            await navigator.share({ text });
+            // Only `text` by default, since some share targets drop either `text`
+            // or `url` when both are given, so text should include its own url.
+            await navigator.share(shareData);
             updateStatus('idle', false);
             return;
           } catch (error) {
