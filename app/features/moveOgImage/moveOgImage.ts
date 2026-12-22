@@ -10,7 +10,7 @@ export const hasGeneratedOgImage = (characterId: string) =>
   charactersWithGeneratedOgImage.includes(characterId);
 
 // bump when the look of the card changes, so cached images are replaced
-const cardDesignVersion = 3;
+const cardDesignVersion = 4;
 
 const fnv1aHash = (text: string): string => {
   let hash = 0x811c9dc5;
