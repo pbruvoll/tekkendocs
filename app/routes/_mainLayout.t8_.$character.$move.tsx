@@ -12,10 +12,7 @@ import {
 } from '~/components/ui/table';
 import { HeartButton } from '~/features/favorites/HeartButton';
 import { useIsFavorite } from '~/features/favorites/useFavorites';
-import {
-  getMoveOgImage,
-  hasGeneratedOgImage,
-} from '~/features/moveOgImage/moveOgImage';
+import { getMoveOgImage } from '~/features/moveOgImage/moveOgImage';
 import { cdnUrl, charVideoInfoT8 } from '~/services/staticDataService';
 import { type Move } from '~/types/Move';
 import { type RouteHandle } from '~/types/RouteHandle';
@@ -83,10 +80,10 @@ export const meta: MetaFunction = ({ params, matches }) => {
         .filter(Boolean)
         .join('\n');
 
-  let image: { url: string; width?: number; height?: number } =
-    hasGeneratedOgImage(characterId)
-      ? getMoveOgImage(characterId, move)
-      : { url: `/t8/avatars/${characterId}-512.png`, width: 512, height: 512 };
+  let image: { url: string; width?: number; height?: number } = getMoveOgImage(
+    characterId,
+    move,
+  );
   if (move.image?.startsWith('File:')) {
     image = { url: `https://wavu.wiki/t/Special:Redirect/file/${move.image}` };
   }

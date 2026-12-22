@@ -110,7 +110,8 @@ export const getMoveOgImageContent = (move: Move) => {
   const counterHit = toCardFrameValue(move.counterHit || '');
   return {
     command: toCardCommand(move.command),
-    name: move.name || '',
+    // the card font has no full-width characters, like the ＞ in one Raven move
+    name: (move.name || '').normalize('NFKC'),
     startup: simplifyFrameValue(move.startup || ''),
     hitLevel: toCardHitLevel(move.hitLevel || ''),
     damage: toCardDamage(move.damage || ''),
