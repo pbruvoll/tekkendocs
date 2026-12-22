@@ -4,7 +4,20 @@ import { getMoveOgImageContent } from './moveOgImageContent';
 
 export const ogImageSize = { width: 1200, height: 630 };
 
-const charactersWithGeneratedOgImage = ['jin'];
+// enabled for some characters at a time, since each new card is rendered on the
+// server and blocks it for a moment
+const charactersWithGeneratedOgImage = [
+  'bryan',
+  'devil-jin',
+  'dragunov',
+  'hwoarang',
+  'jin',
+  'kazuya',
+  'king',
+  'law',
+  'lili',
+  'nina',
+];
 
 export const hasGeneratedOgImage = (characterId: string) =>
   charactersWithGeneratedOgImage.includes(characterId);
