@@ -39,7 +39,8 @@ export const meta: MetaFunction = ({ params, matches }) => {
         title: 'TekkenDocs - Uknown character',
       },
       {
-        description: `There is no character with the ID of ${params.character}.`,
+        name: 'description',
+        content: `There is no character with the ID of ${params.character}.`,
       },
     ];
   }
@@ -56,8 +57,10 @@ export const meta: MetaFunction = ({ params, matches }) => {
         title: `${command} - ${characterTitle} Tekken8 Frame Data | TekkenDocs`,
       },
       {
-        description: `Frame data for ${params.move}.`,
+        name: 'description',
+        content: `Frame data for ${params.move}.`,
       },
+      { name: 'robots', content: 'noindex' },
     ];
   }
 

@@ -17,6 +17,7 @@ import { HeadingFontPreviewScript } from './features/headingFontPreview/HeadingF
 import { withHttpsFromProxy } from './features/pageUrl/withHttpsFromProxy';
 import tailwindStyleSheetUrl from './tailwind.css?url';
 import { getCacheControlHeaders } from './utils/headerUtils';
+import { defaultDescription } from './utils/seoUtils';
 
 export const links: LinksFunction = () => {
   return [{ rel: 'stylesheet', href: tailwindStyleSheetUrl }].filter(Boolean);
@@ -29,7 +30,8 @@ export const meta: MetaFunction = () => [
     title: 'TekkenDocs | Frame data for Tekken',
   },
   {
-    description: 'Frame data and usefull resources for Tekken',
+    name: 'description',
+    content: defaultDescription,
   },
 ];
 

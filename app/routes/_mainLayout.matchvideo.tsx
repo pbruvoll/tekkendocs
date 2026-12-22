@@ -21,9 +21,8 @@ export const meta: MetaFunction = ({ loaderData }) => {
     'A curated list of videos from the biggest Tekken tournaments';
   return [
     { title },
-    { description },
+    { name: 'description', content: description },
     { property: 'og:title', content: title },
-    { property: 'description', content: description },
     { property: 'og:description', content: description },
     {
       property: 'og:image',

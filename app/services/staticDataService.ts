@@ -195,7 +195,7 @@ export const characterGuideAuthors: Record<
     eddy: [{ author: 'Ace', version: 'S3', translated: true }],
     fahkumram: [{ author: 'Leemishima', version: 'S3', translated: true }],
     feng: [{ author: 'Weak Akuma', version: 'S3', translated: true }],
-    hwoarang: [{ author: 'Kicking Macine', version: 'S3', translated: true }],
+    hwoarang: [{ author: 'Kicking Machine', version: 'S3', translated: true }],
     heihachi: [{ author: 'Trunkiez', version: 'S3', translated: true }],
     'jack-8': [{ author: 'Fisherboat', version: 'S3', translated: true }],
     jin: [{ author: 'Bok Dibi', version: 'S2', translated: true }],
