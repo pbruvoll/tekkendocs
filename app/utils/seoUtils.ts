@@ -15,6 +15,9 @@ type GenerateMetaTagsOptions = {
   description?: string;
 };
 
+export const defaultDescription =
+  'Tekken 8 frame data with move videos, character guides and quizzes. Look up startup, block and hit frames for every character and level up your skills.';
+
 const defaultImage = {
   url: '/images/tekkendocs-og-image-v3.jpg',
   width: 1200,
@@ -43,9 +46,7 @@ export const generateMetaTags = ({
   const origin = getOrigin(matches);
   const title =
     titleOption || 'TekkenDocs - Frame data and resources for Tekken';
-  const description =
-    descriptionOption ||
-    'Frame data and resources for leveling up your skills in Tekken';
+  const description = descriptionOption || defaultDescription;
   const {
     url: imagePath,
     width,
@@ -68,6 +69,7 @@ export const generateMetaTags = ({
     { property: 'og:image', content: imageUrl },
 
     { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: 'TekkenDocs' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { property: 'twitter:title', content: title },
     { property: 'twitter:description', content: description },

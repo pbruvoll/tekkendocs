@@ -92,7 +92,8 @@ export const meta: MetaFunction = ({ params, matches }) => {
         title: 'TekkenDocs - Uknown character',
       },
       {
-        description: `There is no character with the ID of ${params.character}.`,
+        name: 'description',
+        content: `There is no character with the ID of ${params.character}.`,
       },
     ];
   }
