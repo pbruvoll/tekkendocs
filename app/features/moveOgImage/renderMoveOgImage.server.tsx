@@ -3,7 +3,12 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori, { type SatoriOptions } from 'satori';
-import { fontFamily, MoveOgImageCard } from './MoveOgImageCard';
+import { getBrandAvatarFaceX } from './brandAvatarFaceX';
+import {
+  type CardAvatar,
+  fontFamily,
+  MoveOgImageCard,
+} from './MoveOgImageCard';
 import { ogImageSize } from './moveOgImage';
 import { type MoveOgImageContent } from './moveOgImageContent';
 
@@ -54,12 +59,21 @@ const getStaticAssets = (): StaticAssets => {
 const isPlainCharacterId = (characterId: string) =>
   /^[a-z0-9-]+$/.test(characterId);
 
-const readAvatarDataUrl = (characterId: string) => {
+const readAvatar = (characterId: string): CardAvatar | undefined => {
   if (!isPlainCharacterId(characterId)) {
     return undefined;
   }
-  const avatarPath = publicFile('t8', 'avatars', `${characterId}-512.png`);
-  return existsSync(avatarPath) ? toPngDataUrl(avatarPath) : undefined;
+  const avatarPath = publicFile(
+    't8',
+    'avatars',
+    `${characterId}-brand-512.png`,
+  );
+  return existsSync(avatarPath)
+    ? {
+        dataUrl: toPngDataUrl(avatarPath),
+        faceX: getBrandAvatarFaceX(characterId),
+      }
+    : undefined;
 };
 
 export const renderMoveOgImage = async ({
@@ -76,7 +90,7 @@ export const renderMoveOgImage = async ({
     <MoveOgImageCard
       characterName={characterName}
       content={content}
-      avatarDataUrl={readAvatarDataUrl(characterId)}
+      avatar={readAvatar(characterId)}
       logoDataUrl={logoDataUrl}
     />,
     { ...ogImageSize, fonts },
