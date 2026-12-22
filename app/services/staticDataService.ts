@@ -203,7 +203,7 @@ export const characterGuideAuthors: Record<
     kazuya: [{ author: 'Ishan', version: 'S3', translated: true }],
     kuma: [{ author: 'Nino', version: 'S2', translated: true }],
     kunimitsu: [{ author: 'Koenji', version: 'S3', translated: true }],
-    lars: [{ author: 'KayDash', version: 'S2', translated: true }],
+    lars: [{ author: 'KayDash', version: 'S3', translated: true }],
     law: [{ author: 'Landon D', version: 'S2', translated: true }],
     lee: [{ author: 'Super Akouma', version: 'S2', translated: true }],
     leo: [
