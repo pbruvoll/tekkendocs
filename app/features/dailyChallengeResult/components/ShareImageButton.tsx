@@ -6,10 +6,7 @@ import {
 } from '~/features/dailyChallengeResult/renderResultImage';
 import { getRankForScore } from '~/features/dailyChallengeResult/scoreRank';
 import { type DailyResultSummary } from '~/features/dailyChallengeResult/types';
-import {
-  type ShareStatus,
-  useShareResult,
-} from '~/features/dailyChallengeResult/useShareResult';
+import { type ShareStatus, useShare } from '~/features/share/useShare';
 import tekkenDocsLogoIcon from '~/images/logo/tekkendocs-logo-icon.svg';
 
 type ShareImageButtonProps = DailyResultSummary & { className?: string };
@@ -35,7 +32,7 @@ export const ShareImageButton = ({
   answers,
   className,
 }: ShareImageButtonProps) => {
-  const { status, shareImage } = useShareResult();
+  const { status, shareImage } = useShare();
 
   const handleShare = () => {
     const rank = getRankForScore(score, totalQuestions);
