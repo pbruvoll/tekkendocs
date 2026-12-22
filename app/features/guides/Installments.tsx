@@ -1,5 +1,6 @@
 import { TextWithCommand } from '~/components/TextWithCommand';
 import { Heading } from '~/components/ui/heading';
+import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
 import { useGuideContext } from './GuideContext';
 import { type Installment } from './GuideData';
 import { GuideSectionHeading } from './GuideSectionHeading';
@@ -10,7 +11,7 @@ type InstallmentsProps = {
 export const Installments = ({ installments }: InstallmentsProps) => {
   const { charUrl, compressedCommandMap } = useGuideContext();
   return (
-    <section className="my-6 mb-10" id="installments">
+    <section className="my-6 mb-10" id={getGuideSectionId('installments')}>
       <GuideSectionHeading section="installments" />
       {installments.map(({ name, description }) => (
         <section key={name} className="my-4">

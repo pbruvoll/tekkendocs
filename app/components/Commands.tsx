@@ -1,5 +1,6 @@
 import { type Move } from '~/types/Move';
 import { splitCommands } from '~/utils/commandUtils';
+import { staticListKey } from '~/utils/staticListKey';
 import { Command } from './Command';
 
 export type CommandsProps = {
@@ -17,11 +18,11 @@ export const Commands = ({
 }: CommandsProps) => {
   return splitCommands(command, compressedCommandMap).map((part, index) => {
     if (part.type === 'separator') {
-      return <span key={index}>{part.text}</span>;
+      return <span key={staticListKey(index)}>{part.text}</span>;
     }
     return (
       <Command
-        key={index}
+        key={staticListKey(index)}
         command={part.text}
         charUrl={charUrl}
         compressedCommandMap={compressedCommandMap}

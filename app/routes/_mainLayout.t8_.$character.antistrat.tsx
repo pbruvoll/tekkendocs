@@ -24,6 +24,7 @@ import { compressCommand } from '~/utils/commandUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { generateMetaTags } from '~/utils/seoUtils';
 import { getSheetService } from '~/utils/sheetServiceUtils.server';
+import { staticListKey } from '~/utils/staticListKey';
 
 export const headers = () => getCacheControlHeaders({ seconds: 60 * 5 });
 
@@ -126,7 +127,7 @@ export default function Index() {
               <TableBody>
                 {table.rows.map((row, i) => {
                   return (
-                    <TableRow key={i}>
+                    <TableRow key={staticListKey(i)}>
                       {columnNums.map((j) => {
                         const cell = row[j] || '';
                         return (

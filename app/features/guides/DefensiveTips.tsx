@@ -1,5 +1,6 @@
 import { TextWithCommand } from '~/components/TextWithCommand';
 import { Heading } from '~/components/ui/heading';
+import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
 import { useGuideContext } from './GuideContext';
 import { type DefensiveTip } from './GuideData';
 import { GuideSectionHeading } from './GuideSectionHeading';
@@ -10,7 +11,7 @@ type DefensiveTipsProps = {
 export const DefensiveTips = ({ tips }: DefensiveTipsProps) => {
   const { charUrl, compressedCommandMap } = useGuideContext();
   return (
-    <section className="my-6 mb-10" id="defensive-tips">
+    <section className="my-6 mb-10" id={getGuideSectionId('defensiveTips')}>
       <GuideSectionHeading section="defensiveTips" />
       {tips.map(({ title, description }) => (
         <section key={title} className="my-2 mb-4">

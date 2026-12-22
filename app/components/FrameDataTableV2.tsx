@@ -18,6 +18,7 @@ import { type Move } from '~/types/Move';
 import { type SortOrder } from '~/types/SortOrder';
 import { hasVideo, moveUrlFor } from '~/utils/moveUtils';
 import { getNextSortSearchParams, getSortSettings } from '~/utils/sortingUtils';
+import { staticListKey } from '~/utils/staticListKey';
 import { MovePreviewDialogButton } from './MovePreviewDialogButton';
 
 export type FrameDataTableProps = FrameDataListProps;
@@ -110,7 +111,7 @@ export const FrameDataTable = ({
                     md up the notes wrap to fit, so the table doesn't scroll */}
                 <TableCell className="max-md:min-w-[40ch]">
                   {move.notes?.split('\n').map((line, index) => (
-                    <div key={index}>{line}</div>
+                    <div key={staticListKey(index)}>{line}</div>
                   ))}
                 </TableCell>
               </TableRow>

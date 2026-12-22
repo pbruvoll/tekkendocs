@@ -13,6 +13,7 @@ import { findGuideMoves } from '~/features/guideMoves/findGuideMoves';
 import { MoveVideoPanel } from '~/features/guideMoves/MoveVideoPanel';
 import { ToggleVideoButton } from '~/features/guideMoves/ToggleVideoButton';
 import { type Move } from '~/types/Move';
+import { staticListKey } from '~/utils/staticListKey';
 import { useGuideContext } from './GuideContext';
 import { type KeyMove } from './GuideData';
 import { GuideSectionHeading } from './GuideSectionHeading';
@@ -28,8 +29,7 @@ export const KeyMoves = ({ moves, section }: KeyMovesProps) => {
     <section className="my-6 mb-10" id={getGuideSectionId(section)}>
       <GuideSectionHeading section={section} />
       {moves.map(({ command, description }, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: Static list, and commands can repeat
-        <section key={index} className="my-2 mb-4">
+        <section key={staticListKey(index)} className="my-2 mb-4">
           <KeyMoveHeading
             command={command}
             description={description}

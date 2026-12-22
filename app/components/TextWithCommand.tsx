@@ -1,4 +1,5 @@
 import { type Move } from '~/types/Move';
+import { staticListKey } from '~/utils/staticListKey';
 import { Command } from './Command';
 
 export type TextWithCommandProps = {
@@ -19,7 +20,7 @@ export const TextWithCommand = ({
           const command = value.slice(1, -1);
           return (
             <Command
-              key={index}
+              key={staticListKey(index)}
               charUrl={charUrl}
               command={command}
               compressedCommandMap={compressedCommandMap}

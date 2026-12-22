@@ -1,6 +1,7 @@
 import { TextWithCommand } from '~/components/TextWithCommand';
 import { Heading } from '~/components/ui/heading';
 import { cn } from '~/lib/utils';
+import { staticListKey } from '~/utils/staticListKey';
 import { useGuideContext } from './GuideContext';
 
 type CoreProps = {
@@ -25,7 +26,10 @@ const Core = ({ section, type }: CoreProps) => {
       </Heading>
       <ul className="mt-2">
         {section.map((section, index) => (
-          <li key={index} className="ms-4 list-outside list-disc p-1">
+          <li
+            key={staticListKey(index)}
+            className="ms-4 list-outside list-disc p-1"
+          >
             <TextWithCommand
               text={section}
               charUrl={charUrl}

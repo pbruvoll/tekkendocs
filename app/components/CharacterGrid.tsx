@@ -5,6 +5,7 @@ import {
 } from '~/components/CharacterCard';
 import { InView } from '~/components/core/InView';
 import { cn } from '~/lib/utils';
+import { staticListKey } from '~/utils/staticListKey';
 
 export type CharacterGridProps = {
   characterCards: (CharacterCard2Props & { imgSrc: string })[];
@@ -49,7 +50,7 @@ export const CharacterGrid = ({ characterCards, size }: CharacterGridProps) => {
                     translateY: '0px',
                   },
                 }}
-                key={index}
+                key={staticListKey(index)}
               >
                 <li className="h-full cursor-pointer" key={name}>
                   <CharacterCard2

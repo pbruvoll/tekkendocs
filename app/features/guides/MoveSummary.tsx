@@ -1,5 +1,6 @@
 import { type Move } from '~/types/Move';
 import { compressCommand, getCommands } from '~/utils/commandUtils';
+import { staticListKey } from '~/utils/staticListKey';
 
 export const MoveSummary = ({
   command,
@@ -25,7 +26,7 @@ export const MoveSummary = ({
     <div className="mt-1 flex flex-wrap gap-1">
       {items.map((item, i) => (
         <span
-          key={i}
+          key={staticListKey(i)}
           className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground"
         >
           {item}

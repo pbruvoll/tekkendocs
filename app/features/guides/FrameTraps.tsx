@@ -1,4 +1,6 @@
 import { Commands } from '~/components/Commands';
+import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
+import { staticListKey } from '~/utils/staticListKey';
 import { useGuideContext } from './GuideContext';
 import { type FrameTrap } from './GuideData';
 import { GuideSectionHeading } from './GuideSectionHeading';
@@ -9,11 +11,10 @@ type FrameTrapsProps = {
 export const FrameTraps = ({ frameTraps }: FrameTrapsProps) => {
   const { charUrl, compressedCommandMap } = useGuideContext();
   return (
-    <section className="my-6 mb-10" id="frame-traps">
+    <section className="my-6 mb-10" id={getGuideSectionId('frameTraps')}>
       <GuideSectionHeading section="frameTraps" />
       {frameTraps.map(({ starter, trap }, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: Static list, and starters can repeat
-        <section key={index} className="my-2 mb-4">
+        <section key={staticListKey(index)} className="my-2 mb-4">
           <Commands
             charUrl={charUrl}
             compressedCommandMap={compressedCommandMap}

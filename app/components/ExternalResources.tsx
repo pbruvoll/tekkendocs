@@ -84,8 +84,8 @@ const data: ExternalResourceLink[] = [
 export const ExternalResources = () => {
   return (
     <div className="grid grid-cols-2 gap-x-1 gap-y-3 xs:grid-cols-2 xs:gap-x-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4">
-      {data.map(({ url, description, imageUrl, name, padImage }, index) => (
-        <a href={url} key={index}>
+      {data.map(({ url, description, imageUrl, name, padImage }) => (
+        <a href={url} key={url}>
           <Card className="h-full border border-card-raised-border bg-card-raised pt-0 ring-0 transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg">
             <div className={cn('flex aspect-video w-full', padImage && 'p-4')}>
               <img className="h-full w-full" src={imageUrl} alt="" />

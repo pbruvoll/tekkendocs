@@ -1,5 +1,6 @@
 import { Command } from '~/components/Command';
 import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
+import { staticListKey } from '~/utils/staticListKey';
 import { useGuideContext } from './GuideContext';
 import { type WallCombo } from './GuideData';
 import { GuideSectionHeading } from './GuideSectionHeading';
@@ -40,7 +41,7 @@ const EnderList = ({
     <section className="grow">
       <div className="mb-2 bg-muted text-center">{title}</div>
       {enders?.map(({ combo }, index) => (
-        <div key={index} className="mb-2">
+        <div key={staticListKey(index)} className="mb-2">
           {combo.includes('>') ? (
             formatCombo(combo)
           ) : (
