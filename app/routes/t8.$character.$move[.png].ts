@@ -19,6 +19,7 @@ const fiveMinutesInSeconds = 60 * 5;
 export const loader = async ({ params, request }: Route.LoaderArgs) => {
   const characterId = params.character.toLowerCase();
   const moveUrlSegment = params.move;
+  // every character has a card, but only some link it as their og:image yet
   const character = characterInfoT8List.find((c) => c.id === characterId);
   if (!character) {
     throw new Response(null, { status: 404 });
