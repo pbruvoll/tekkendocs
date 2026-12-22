@@ -4,21 +4,17 @@ import {
   type ShouldRevalidateFunctionArgs,
   useMatches,
 } from 'react-router';
-import { environment } from '~/constants/environment.server';
 import { CharacterPageHeader } from '~/features/characterPage/CharacterPageHeader';
 import { loadFrameDataWithCache } from '~/features/clientCache/frameDataCache';
+import { loadT8FrameData } from '~/features/frameData/loadT8FrameData.server';
 import { applyOverrideSheet } from '~/features/overrideSheet/applyOverrideSheet.server';
-import { SheetServiceMock } from '~/mock/SheetServiceMock';
-import { SheetServiceImpl } from '~/services/sheetServiceImpl.server';
 import { charVideoInfoT8 } from '~/services/staticDataService';
-import { type CharacterFrameDataPage } from '~/types/CharacterFrameDataPage';
 import { type Game } from '~/types/Game';
-import { type Move } from '~/types/Move';
 import { type RouteHandle } from '~/types/RouteHandle';
-import { type SheetService } from '~/types/SheetService';
-import { frameDataTableToJson } from '~/utils/frameDataUtils';
+import { getCharacterFromParams } from '~/utils/characterRoute.utils.server';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { videoFileNameFromMove } from '~/utils/moveUtils';
+import { getSheetService } from '~/utils/sheetServiceUtils.server';
 import { type Route } from './+types/_mainLayout.t8_.$character';
 
 export function shouldRevalidate({
@@ -32,36 +28,15 @@ export function shouldRevalidate({
 }
 
 export const loader = async ({ params }: Route.LoaderArgs) => {
-  const characterId = params.character;
-  if (!characterId) {
-    throw new Response(null, {
-      status: 400,
-      statusText: 'Character cant be empty',
-    });
-  }
+  const characterId = getCharacterFromParams(params);
 
   const game: Game = 'T8';
 
-  const service: SheetService = environment.useMockData
-    ? new SheetServiceMock()
-    : new SheetServiceImpl();
-
-  const sheetData = await service.getCharacterData(
-    game,
-    characterId,
-    'frameData',
-  );
-
-  // the raw sheet rows stay on the server, the page only needs the moves
-  const { tables, characterName, editUrl } = sheetData;
-
-  const normalMoves = tables.find((t) => t.name === 'frames_normal');
-  const moves: Move[] = normalMoves
-    ? frameDataTableToJson(normalMoves, characterId)
-    : [];
+  const frameData = await loadT8FrameData(characterId);
+  const { moves } = frameData;
   // The videos of the override sheets are part of the frame data csv. Enable this to see
   // a change in an override sheet right away, without uploading the frame data again
-  await applyOverrideSheet(service, game, characterId, moves, {
+  await applyOverrideSheet(getSheetService(), game, characterId, moves, {
     enabled: false,
   });
   if (charVideoInfoT8[characterId]?.localVideoFolder) {
@@ -69,11 +44,6 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
       move.video = `${charVideoInfoT8[characterId].localVideoFolder}/${videoFileNameFromMove(move)}`;
     });
   }
-  const frameData: CharacterFrameDataPage = {
-    characterName,
-    editUrl,
-    moves,
-  };
 
   return data(frameData, {
     headers: getCacheControlHeaders({ seconds: 60 * 5 }),

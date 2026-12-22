@@ -1,13 +1,9 @@
 import { redirect } from 'react-router';
 import { characterInfoT8List } from '~/constants/characterInfoListT8';
-import { environment } from '~/constants/environment.server';
+import { loadT8FrameData } from '~/features/frameData/loadT8FrameData.server';
 import { getMoveOgImage } from '~/features/moveOgImage/moveOgImage';
 import { getMoveOgImageContent } from '~/features/moveOgImage/moveOgImageContent';
 import { renderMoveOgImage } from '~/features/moveOgImage/renderMoveOgImage.server';
-import { SheetServiceMock } from '~/mock/SheetServiceMock';
-import { SheetServiceImpl } from '~/services/sheetServiceImpl.server';
-import { type SheetService } from '~/types/SheetService';
-import { frameDataTableToJson } from '~/utils/frameDataUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
 import { type Route } from './+types/t8.$character.$move[.png]';
@@ -25,20 +21,10 @@ export const loader = async ({ params, request }: Route.LoaderArgs) => {
     throw new Response(null, { status: 404 });
   }
 
-  const service: SheetService = environment.useMockData
-    ? new SheetServiceMock()
-    : new SheetServiceImpl();
-  const { tables } = await service.getCharacterData(
-    'T8',
-    characterId,
-    'frameData',
+  const { moves } = await loadT8FrameData(characterId);
+  const move = moves.find(
+    (m) => commandToUrlSegment(m.command) === moveUrlSegment,
   );
-  const normalMoves = tables.find((t) => t.name === 'frames_normal');
-  const move = normalMoves
-    ? frameDataTableToJson(normalMoves, characterId).find(
-        (m) => commandToUrlSegment(m.command) === moveUrlSegment,
-      )
-    : undefined;
   if (!move) {
     throw new Response(null, { status: 404, statusText: 'Move not found' });
   }

@@ -1,40 +1,16 @@
 import { data, type LoaderFunctionArgs } from 'react-router';
-import { environment } from '~/constants/environment.server';
-import { SheetServiceMock } from '~/mock/SheetServiceMock';
-import { SheetServiceImpl } from '~/services/sheetServiceImpl.server';
+import { loadT8FrameData } from '~/features/frameData/loadT8FrameData.server';
 import { type Game } from '~/types/Game';
-import { type Move } from '~/types/Move';
-import { type SheetService } from '~/types/SheetService';
-import { frameDataTableToJson, getStances } from '~/utils/frameDataUtils';
+import { getCharacterFromParams } from '~/utils/characterRoute.utils.server';
+import { getStances } from '~/utils/frameDataUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 
 export const loader = async ({ params }: LoaderFunctionArgs) => {
-  const characterId = params.character;
-  if (!characterId) {
-    throw new Response(null, {
-      status: 400,
-      statusText: 'Character cant be empty',
-    });
-  }
+  const characterId = getCharacterFromParams(params);
 
   const game: Game = 'T8';
 
-  const service: SheetService = environment.useMockData
-    ? new SheetServiceMock()
-    : new SheetServiceImpl();
-
-  const sheetData = await service.getCharacterData(
-    game,
-    characterId,
-    'frameData',
-  );
-
-  const { tables, characterName, editUrl } = sheetData;
-
-  const normalMoves = tables.find((t) => t.name === 'frames_normal');
-  const moves: Move[] = normalMoves
-    ? frameDataTableToJson(normalMoves, characterId)
-    : [];
+  const { characterName, editUrl, moves } = await loadT8FrameData(characterId);
   const stances = Array.from(getStances(moves));
   const loaderData = {
     characterName,
