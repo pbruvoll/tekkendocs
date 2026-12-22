@@ -1,7 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseCsv } from '~/features/guideLanguage/csvUtils.server';
-import { type SheetObject } from '~/services/googleSheetService.server';
+import {
+  type SheetObject,
+  spreadSheetToSheetId,
+} from '~/services/googleSheetService.server';
 import { type CharacterDataType } from '~/types/CharacterDataType';
 import { type CharacterPageData } from '~/types/CharacterPageData';
 import { type Game } from '~/types/Game';
@@ -68,7 +71,7 @@ export class LocalSheetService implements SheetService {
     return {
       characterName: characterId,
       dataType,
-      editUrl: `https://github.com/pbruvoll/tekkendocs/tree/main/${frameDataDir}`,
+      editUrl: `https://docs.google.com/spreadsheets/d/${spreadSheetToSheetId[game]}`,
       game,
       tables: [{ name: 'frames_normal', headers, rows }],
     };
