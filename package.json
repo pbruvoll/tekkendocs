@@ -10,7 +10,7 @@
     "check": "biome check",
     "check:fix": "biome check --fix",
     "dev": "cross-env NODE_ENV=development node --conditions development ./server.js",
-    "dev-mock-data": "cross-env USE_MOCK_DATA=1 NODE_ENV=development node --conditions development ./server.js",
+    "dev-local-data": "cross-env USE_LOCAL_DATA=1 NODE_ENV=development node --conditions development ./server.js",
     "start": "cross-env NODE_ENV=production node ./server.js",
     "setup": "prisma generate && prisma migrate deploy",
     "setup:db:dev": "prisma migrate reset && prisma migrate dev",

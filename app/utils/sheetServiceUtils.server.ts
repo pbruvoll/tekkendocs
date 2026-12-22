@@ -1,10 +1,10 @@
 import { environment } from '~/constants/environment.server';
-import { SheetServiceMock } from '~/mock/SheetServiceMock';
+import { LocalSheetService } from '~/features/localData/LocalSheetService.server';
 import { SheetServiceImpl } from '~/services/sheetServiceImpl.server';
 import { type SheetService } from '~/types/SheetService';
 
 export const getSheetService = (): SheetService => {
-  return environment.useMockData
-    ? new SheetServiceMock()
+  return environment.useLocalData
+    ? new LocalSheetService()
     : new SheetServiceImpl();
 };
