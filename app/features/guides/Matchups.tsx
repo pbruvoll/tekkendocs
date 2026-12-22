@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { TextWithCommand } from '~/components/TextWithCommand';
 import { Heading } from '~/components/ui/heading';
 import { characterInfoT8List } from '~/constants/characterInfoListT8';
+import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
 import { cn } from '~/lib/utils';
 import { t8AvatarMap } from '~/utils/t8AvatarMap';
 import { useGuideContext } from './GuideContext';
@@ -96,7 +97,7 @@ type MatchupsProps = {
 };
 export const Matchups = ({ good, bad }: MatchupsProps) => {
   return (
-    <section className="my-6 mb-10" id="matchups">
+    <section className="my-6 mb-10" id={getGuideSectionId('matchups')}>
       <GuideSectionHeading section="matchups" />
       <div className="grid-cols-2 gap-6 md:grid">
         {!!good?.length && <MatchupList matchups={good} type="good" />}

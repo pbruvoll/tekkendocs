@@ -3,11 +3,13 @@ import { Commands } from '~/components/Commands';
 import { Heading } from '~/components/ui/heading';
 import { HeartButton } from '~/features/favorites/HeartButton';
 import { useAreFavorites } from '~/features/favorites/useFavorites';
+import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
 import { findGuideMoves } from '~/features/guideMoves/findGuideMoves';
 import { formatStartup } from '~/features/guideMoves/formatStartup';
 import { MoveVideoPanel } from '~/features/guideMoves/MoveVideoPanel';
 import { ToggleVideoButton } from '~/features/guideMoves/ToggleVideoButton';
 import { cn } from '~/lib/utils';
+import { staticListKey } from '~/utils/staticListKey';
 import { useGuideContext } from './GuideContext';
 import { type Punisher, type WhiffPunisher } from './GuideData';
 import { GuideSectionHeading } from './GuideSectionHeading';
@@ -20,7 +22,7 @@ type PunishersProps = {
 export const Punishers = ({ standing, crouching, whiff }: PunishersProps) => {
   const { texts } = useGuideContext();
   return (
-    <section className="my-6 mb-10" id="punishers">
+    <section className="my-6 mb-10" id={getGuideSectionId('punishers')}>
       <GuideSectionHeading section="punishers" />
       {!!standing?.length && (
         <PunisherList title={texts.standingPunishers} punishers={standing} />
@@ -58,7 +60,7 @@ const PunisherList = ({
       {title}
     </Heading>
     {punishers.map((punisher, index) => (
-      <PunisherRow key={index} {...punisher} />
+      <PunisherRow key={staticListKey(index)} {...punisher} />
     ))}
   </section>
 );

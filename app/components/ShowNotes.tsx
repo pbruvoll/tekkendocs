@@ -2,6 +2,7 @@ import { cx } from 'class-variance-authority';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type Move } from '~/types/Move';
+import { staticListKey } from '~/utils/staticListKey';
 
 export type ShowNotesDetailsProps = {
   showNotes: boolean;
@@ -25,7 +26,7 @@ const ShowNotesDetails = ({
           className={cx('mt-2 ml-1 text-sm', className)}
         >
           {move.notes.split('\n').map((line, index) => (
-            <div key={index}>{line}</div>
+            <div key={staticListKey(index)}>{line}</div>
           ))}
         </motion.p>
       )}

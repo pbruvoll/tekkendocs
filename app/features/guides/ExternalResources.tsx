@@ -1,4 +1,5 @@
 import { characterInfoT8List } from '~/constants/characterInfoListT8';
+import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
 import { getReplayDatabaseUrl } from '~/features/replayDatabase/replayDatabaseUrl';
 import { useGuideContext } from './GuideContext';
 import { type ExternalResource } from './GuideData';
@@ -23,7 +24,7 @@ export const ExternalResources = ({
     },
   ];
   return (
-    <section className="my-4 mb-8" id="external-resources">
+    <section className="my-4 mb-8" id={getGuideSectionId('externalResources')}>
       <GuideSectionHeading section="externalResources" />
 
       <ul>

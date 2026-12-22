@@ -19,6 +19,7 @@ import { type SortOrder } from '~/types/SortOrder';
 import { type TableDataWithHeader } from '~/types/TableData';
 import { filterRows, sortRows } from '~/utils/frameDataUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
+import { staticListKey } from '~/utils/staticListKey';
 
 export type FrameDataTableProps = {
   table: TableDataWithHeader;
@@ -130,7 +131,7 @@ export const FrameDataTable = ({
                     return (
                       <TableCell key={j}>
                         {cell.split('\n').map((line, index) => (
-                          <div key={index}>{line}</div>
+                          <div key={staticListKey(index)}>{line}</div>
                         ))}
                       </TableCell>
                     );

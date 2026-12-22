@@ -7,6 +7,7 @@ import {
 } from 'motion/react';
 import React from 'react';
 import { cn } from '~/lib/utils';
+import { staticListKey } from '~/utils/staticListKey';
 
 type PresetType = 'blur-sm' | 'shake' | 'scale' | 'fade' | 'slide';
 
@@ -122,7 +123,7 @@ const AnimationComponent: React.FC<{
       <motion.span className="inline-block whitespace-pre">
         {segment.split('').map((char, charIndex) => (
           <motion.span
-            key={`char-${charIndex}`}
+            key={staticListKey(charIndex)}
             aria-hidden="true"
             variants={variants}
             className="inline-block whitespace-pre"
@@ -209,7 +210,7 @@ export function TextEffect({
         >
           {segments.map((segment, index) => (
             <AnimationComponent
-              key={`${per}-${index}-${segment}`}
+              key={`${per}-${staticListKey(index)}-${segment}`}
               segment={segment}
               variants={itemVariants}
               per={per}

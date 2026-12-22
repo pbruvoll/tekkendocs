@@ -128,6 +128,7 @@ export default function Index() {
         </Link>
       </div>
 
+      {/* biome-ignore lint/correctness/useUniqueElementIds: anchor link target, must stay the same */}
       <Heading
         as="h2"
         size="5"

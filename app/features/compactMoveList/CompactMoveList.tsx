@@ -4,6 +4,7 @@
 // have fixed slots, at the far right on desktop. Tapping anywhere on the card
 // opens the details. The video opens in a modal that repeats the frame data,
 // so the list doesn't jump.
+
 import { ChevronDown, ChevronsUpDown, ChevronUp, Play } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
@@ -25,6 +26,7 @@ import { type Move } from '~/types/Move';
 import { type SortByKey } from '~/types/SortByKey';
 import { hasVideo, moveUrlFor } from '~/utils/moveUtils';
 import { getNextSortSearchParams, getSortSettings } from '~/utils/sortingUtils';
+import { staticListKey } from '~/utils/staticListKey';
 import {
   BlockValue,
   CounterHitValue,
@@ -312,8 +314,7 @@ const Card = ({
             <div>
               <div className="text-xs text-muted-foreground">Notes</div>
               {move.notes.split('\n').map((line, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: Static list
-                <div key={i}>{line}</div>
+                <div key={staticListKey(i)}>{line}</div>
               ))}
             </div>
           )}

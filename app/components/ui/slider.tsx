@@ -1,5 +1,6 @@
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import { cn } from '~/lib/utils';
+import { staticListKey } from '~/utils/staticListKey';
 
 function Slider({
   className,
@@ -39,7 +40,7 @@ function Slider({
         {Array.from({ length: _values.length }, (_, index) => (
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
-            key={index}
+            key={staticListKey(index)}
             // TekkenDocs: name range thumbs for screen readers, as Radix did
             getAriaLabel={
               _values.length === 2

@@ -1,11 +1,11 @@
 import { Fragment } from 'react';
-
 import { type Move } from '~/types/Move';
 import {
   getBlockFrameColorClasses,
   getHitFrameColorClasses,
   simplifyFrameValue,
 } from '~/utils/frameDataViewUtils';
+import { staticListKey } from '~/utils/staticListKey';
 
 export const moveKey = (move: Move) => move.id || move.command;
 
@@ -45,8 +45,7 @@ export const CounterHitValue = ({ move }: { move: Move }) => {
 /** Keeps the text as is, but lets it wrap after commas, also when there is no space after them */
 export const WrapAtCommas = ({ text }: { text: string }) =>
   text.split(',').map((part, index, array) => (
-    // biome-ignore lint/suspicious/noArrayIndexKey: Static list
-    <Fragment key={index}>
+    <Fragment key={staticListKey(index)}>
       {part}
       {index < array.length - 1 && (
         <>

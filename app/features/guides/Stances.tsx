@@ -2,6 +2,7 @@ import { cx } from 'class-variance-authority';
 import { Commands } from '~/components/Commands';
 import { TextWithCommand } from '~/components/TextWithCommand';
 import { Heading } from '~/components/ui/heading';
+import { getGuideSectionId } from '~/features/guideLanguage/texts/guideTexts';
 import { useGuideContext } from './GuideContext';
 import { type Stance } from './GuideData';
 import { GuideSectionHeading } from './GuideSectionHeading';
@@ -13,7 +14,7 @@ type StancesProps = {
 export const Stances = ({ stances }: StancesProps) => {
   const { charUrl, compressedCommandMap } = useGuideContext();
   return (
-    <section className="my-6 mb-10" id="stances">
+    <section className="my-6 mb-10" id={getGuideSectionId('stances')}>
       <GuideSectionHeading section="stances" />
       {stances.map(({ type, command, description }, index) => (
         <section

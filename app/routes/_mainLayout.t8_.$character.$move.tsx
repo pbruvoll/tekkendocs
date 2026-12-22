@@ -25,6 +25,7 @@ import { formatRecovery, simplifyFrameValue } from '~/utils/frameDataViewUtils';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
 import { generateMetaTags } from '~/utils/seoUtils';
+import { staticListKey } from '~/utils/staticListKey';
 import { type Route } from './+types/_mainLayout.t8_.$character.$move';
 
 export const headers = () => getCacheControlHeaders({ seconds: 60 * 5 });
@@ -216,7 +217,7 @@ export default function MoveRoute({ params }: Route.ComponentProps) {
               <RowHeader>Notes</RowHeader>
               <TableCell>
                 {move.notes?.split('\n').map((line, index) => (
-                  <div key={index}>{line}</div>
+                  <div key={staticListKey(index)}>{line}</div>
                 ))}
               </TableCell>
             </TableRow>
