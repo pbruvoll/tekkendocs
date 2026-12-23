@@ -105,6 +105,24 @@ test('sortMovesV2 by chip', () => {
   ]);
 });
 
+test('sortMovesV2 by total frames', () => {
+  const moves = [
+    { command: 'missing', totalFrames: '' },
+    { command: '75', totalFrames: '75' },
+    { command: '244?', totalFrames: '244?' },
+    { command: '29', totalFrames: '29' },
+  ] as unknown as Move[];
+
+  const sortByTotalFrames = (sortDirection: SortSettings['sortDirection']) =>
+    sortMovesV2(moves, { sortByKey: 'totalFrames', sortDirection }).map(
+      (m) => m.command,
+    );
+
+  // moves without a value sort last in both directions
+  expect(sortByTotalFrames('asc')).toEqual(['244?', '75', '29', 'missing']);
+  expect(sortByTotalFrames('desc')).toEqual(['29', '75', '244?', 'missing']);
+});
+
 test('getRelatedMoves with heat and hold', () => {
   const move: Pick<Move, 'command'> = {
     command: 'f,f+2',

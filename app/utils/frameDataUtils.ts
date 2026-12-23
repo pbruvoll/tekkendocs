@@ -56,6 +56,7 @@ export const frameDataTableToJson = (
   const nameIndex = lowerCaseHeaders.indexOf('name');
   const recoveryIndex = lowerCaseHeaders.indexOf('recovery');
   const recoveryStateIndex = lowerCaseHeaders.indexOf('recovery state');
+  const totalFramesIndex = lowerCaseHeaders.indexOf('total frames');
   const characterIdIndex = lowerCaseHeaders.indexOf('character id');
   const ytVideoIndex = lowerCaseHeaders.indexOf('yt video');
   const ytStartIndex = lowerCaseHeaders.indexOf('yt start');
@@ -92,6 +93,7 @@ export const frameDataTableToJson = (
       recovery: row[recoveryIndex],
       recoveryState:
         recoveryStateIndex >= 0 ? row[recoveryStateIndex] : undefined,
+      totalFrames: totalFramesIndex >= 0 ? row[totalFramesIndex] : undefined,
       ytVideo:
         ytVideoIndex >= 0 && row[ytVideoIndex]
           ? {
@@ -894,6 +896,13 @@ export const sortMovesV2 = (
     }
     case 'recovery': {
       return sortMovesByNumber(moves, (move: Move) => move.recovery || '', asc);
+    }
+    case 'totalFrames': {
+      return sortMovesByNumber(
+        moves,
+        (move: Move) => move.totalFrames || '',
+        asc,
+      );
     }
     case 'interruptible': {
       return sortMovesByNumber(
