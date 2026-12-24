@@ -86,6 +86,8 @@ export const SimpleMovesTable = memo(function SimpleMovesTable({
                 <wbr />
                 very
               </>
+            ) : sortSettings?.sortByKey === 'totalFrames' ? (
+              'Total frames'
             ) : sortSettings?.sortByKey === 'interruptible' ? (
               <>
                 Inter
@@ -151,6 +153,8 @@ export const SimpleMovesTable = memo(function SimpleMovesTable({
                   videoFileNameFromMove(move).replace(`${charId}-`, '')
                 ) : sortSettings?.sortByKey === 'recovery' ? (
                   move.recovery
+                ) : sortSettings?.sortByKey === 'totalFrames' ? (
+                  move.totalFrames
                 ) : sortSettings?.sortByKey === 'interruptible' ? (
                   interruptibleFrames !== undefined && `i${interruptibleFrames}`
                 ) : sortSettings?.sortByKey === 'chip' ? (

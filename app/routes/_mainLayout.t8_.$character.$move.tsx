@@ -221,6 +221,10 @@ export default function MoveRoute({ params }: Route.ComponentProps) {
               <TableCell>{move.recoveryState || 'N/A'}</TableCell>
             </TableRow>
             <TableRow>
+              <RowHeader>Total frames</RowHeader>
+              <TableCell>{move.totalFrames || 'N/A'}</TableCell>
+            </TableRow>
+            <TableRow>
               <RowHeader>Notes</RowHeader>
               <TableCell>
                 {move.notes?.split('\n').map((line, index) => (
