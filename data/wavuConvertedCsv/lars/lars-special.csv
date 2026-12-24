@@ -42,11 +42,15 @@ R.df+1+2;m,t;55+;i20;-18;+0d;;"* Rage Art
 * Removes Recoverable Health
 * Reversal Break
 * Damage increases with lower health, maximum 82
-* Freezes match timer on activation and on hit
-* Restores recoverable health on hit
+* Freezes match timer on activation equal to (total frame idle recovery - 5F) or 57F when canceled by any action
+* Freezes match timer on hit by 15F
+* 114F timestop on activation
+* 20F timestop on block
+* r24 opponent blockstun (r44 effective blockstun w/ timestop)
+* Restores 13 recoverable health on hit
 * Transition to attack throw on hit
 * Consumes Rage
-* Power crush 8~";ra rbr pc8~;;Zeus Unlimited;39;;;;;Lars-df+1+2;lars;;;
+* Power crush 8~20";ra rbr pc8~20;;Zeus Unlimited;42;;62;;;Lars-df+1+2;lars;;;
 1;h;5;i10;+1;+8;;Recovers 2f faster on hit or block (t27 r17);;;Jab;19;;29;;File:t8-p2-lars-1,2.mp4;Lars-1;lars;Nz8SeSDePfA;3;10
 1,1;h, m;5, 8;i10, i18~19;-8;+0;;"* Combo from 1st CH with 3f delay
 * Jail from 1st block";;;;29;;58;;File:t8-p2-lars-1,1,1.mp4;Lars-1,1;lars;Nz8SeSDePfA;3;10
