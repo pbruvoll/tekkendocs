@@ -17,6 +17,7 @@ const charactersWithGeneratedOgImage = [
   'law',
   'lili',
   'nina',
+  'roger-jr',
 ];
 
 export const hasGeneratedOgImage = (characterId: string) =>
