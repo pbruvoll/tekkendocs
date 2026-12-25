@@ -5,6 +5,7 @@ import {
   type LoaderFunctionArgs,
   type MetaFunction,
   useLoaderData,
+  useSearchParams,
 } from 'react-router';
 import invariant from 'tiny-invariant';
 import { About } from '~/components/About';
@@ -43,6 +44,8 @@ import { Punishers } from '~/features/guides/Punishers';
 import { Stances } from '~/features/guides/Stances';
 import { StrengthsWeaknesses } from '~/features/guides/StrengthsWeaknesses';
 import { WallCombos } from '~/features/guides/WallCombos';
+import { GuideV2 } from '~/features/guideV2/GuideV2';
+import { isNewGuideDesign } from '~/features/guideV2/guideDesign';
 import { useFrameData } from '~/hooks/useFrameData';
 import {
   characterGuideAuthors,
@@ -246,6 +249,8 @@ export const meta: MetaFunction<typeof loader> = ({
 };
 
 export default function Index() {
+  const loaderData = useLoaderData<typeof loader>();
+  const [searchParams] = useSearchParams();
   const {
     characterName: characterId,
     guideData,
@@ -254,7 +259,7 @@ export default function Index() {
     translatable,
     version,
     guideFileId,
-  } = useLoaderData<typeof loader>();
+  } = loaderData;
   const { moves: frameData } = useFrameData();
   const gameId = game.toLowerCase();
   const compressedCommandMap = useMemo(() => {
@@ -264,6 +269,12 @@ export default function Index() {
     }, {});
   }, [frameData]);
   invariant(frameData);
+
+  if (isNewGuideDesign(searchParams)) {
+    return (
+      <GuideV2 {...loaderData} compressedCommandMap={compressedCommandMap} />
+    );
+  }
 
   const {
     authors,

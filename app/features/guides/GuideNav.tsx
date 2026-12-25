@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import {
   type GuideSectionKey,
   getGuideSectionId,
@@ -12,6 +12,7 @@ type GuideNavProps = {
 
 export const GuideNav = ({ guideData }: GuideNavProps) => {
   const { texts } = useGuideContext();
+  const { search } = useLocation();
   const navItems = [
     !!guideData.introduction && 'introduction',
     !!guideData.strengths && 'strengths',
@@ -44,7 +45,8 @@ export const GuideNav = ({ guideData }: GuideNavProps) => {
         {navItems.map((section) => (
           <Link
             key={section}
-            to={`#${getGuideSectionId(section)}`}
+            // keeps the search, since it holds the language of the guide
+            to={{ search, hash: getGuideSectionId(section) }}
             className="rounded-e-full border border-border border-s-2 border-s-primary bg-muted/50 py-px ps-1.5 pe-2 text-sm text-primary transition-colors hover:bg-muted"
           >
             {texts.sections[section]}
