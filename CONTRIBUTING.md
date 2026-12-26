@@ -10,3 +10,9 @@ Loader data must stay backwards compatible with the code from the previous deplo
   2. Remove or change the field in the loader.
 
 Example: #758 removed `tables` from the T8 character loader together with the `tables.map(...)` that read it, and old tabs crashed with `Cannot read properties of undefined (reading 'map')`.
+
+## Follow the existing pattern
+
+Add new code the same way as the similar code next to it. If it seems to need special handling, first check that the reason is real, for example by searching for the code that would break. If it is, explain the reason in a comment.
+
+Example: a new csv column from wavu goes in the `columns` list in `utils/wavuJsonToCsv.py`, like the other wavu fields. The work on #605 first gave it its own variable to keep it last, in case a script read the csv by position. No script did.
