@@ -1095,6 +1095,12 @@ export const splitMoveCommand = (command: string): string[] => {
   return command.split(/(?<=\d),/);
 };
 
+/** If a command starts with another one. "3+4,4" does not start with "3", since
+ * 3+4 is another input. "f,n,d,DF+4" does start with "f,n,d,DF" */
+const startsWithCommand = (command: string, start: string): boolean =>
+  command.startsWith(start) &&
+  !(/\d$/.test(start) && command[start.length] === '+');
+
 export const getRelatedMoves = (move: Move, moves: Move[]): Move[] => {
   const parts = splitMoveCommand(move.command);
   return moves
@@ -1107,7 +1113,7 @@ export const getRelatedMoves = (move: Move, moves: Move[]): Move[] => {
 
       // is ancestor
       if (mParts.length < parts.length) {
-        return move.command.startsWith(m.command);
+        return startsWithCommand(move.command, m.command);
       }
 
       // is sibling
@@ -1121,7 +1127,7 @@ export const getRelatedMoves = (move: Move, moves: Move[]): Move[] => {
       }
 
       // is descendant
-      return m.command.startsWith(move.command);
+      return startsWithCommand(m.command, move.command);
     })
     .sort(
       (a, b) =>

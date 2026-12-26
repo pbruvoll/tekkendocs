@@ -65,6 +65,19 @@ test('getRelatedMoves with double direction input', () => {
   expect(relatedMoves.map((m) => m.command)).toEqual(['f,f+2,1']);
 });
 
+test('getRelatedMoves does not mix up a button with a combined input', () => {
+  const getRelated = (command: string, commands: string[]) =>
+    getRelatedMoves(
+      { command } as Move,
+      commands.map((c) => ({ command: c }) as Move),
+    ).map((m) => m.command);
+
+  expect(getRelated('uf+3', ['uf+3,4', 'uf+3+4,4'])).toEqual(['uf+3,4']);
+  expect(getRelated('uf+3+4,4', ['uf+3', 'uf+3+4'])).toEqual(['uf+3+4']);
+  // here the + is what follows the crouch dash
+  expect(getRelated('f,n,d,DF', ['f,n,d,DF+4,1'])).toEqual(['f,n,d,DF+4,1']);
+});
+
 test('getChipDamage', () => {
   expect(getChipDamage({ tags: { chp: '9' } } as unknown as Move)).toBe(9);
   expect(getChipDamage({ tags: { chp: '' } } as unknown as Move)).toBe(
