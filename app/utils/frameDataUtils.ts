@@ -61,6 +61,7 @@ export const frameDataTableToJson = (
   const ytVideoIndex = lowerCaseHeaders.indexOf('yt video');
   const ytStartIndex = lowerCaseHeaders.indexOf('yt start');
   const ytEndIndex = lowerCaseHeaders.indexOf('yt end');
+  const altCommandsIndex = lowerCaseHeaders.indexOf('alt commands');
 
   // check optional columns
   if (tagsIndex >= 0) {
@@ -76,6 +77,9 @@ export const frameDataTableToJson = (
       characterId: moveCharacterId,
       moveNumber: index + 1,
       command: row[commandIndex],
+      altCommands: row[altCommandsIndex]
+        ? row[altCommandsIndex].split(/\r?\n/)
+        : undefined,
       name: row[nameIndex],
       hitLevel: row[hitLevelIndex],
       damage: row[damageIndex],
@@ -581,6 +585,24 @@ export const filterRows = (
   });
 };
 
+const isPerformedFromNeutral = (command: string): boolean =>
+  !command.includes('.') && !command.startsWith('ws');
+
+const isStanceCommand = (command: string, stances: string[]): boolean =>
+  command.startsWith('ws')
+    ? stances.includes('ws')
+    : command.includes('.') && stances.includes(command.split('.')[0]);
+
+const startsWithStanceOrMovement = (
+  command: string,
+  stancesOrMovements: string[],
+): boolean => {
+  const stanceSplitted = command.split('.', 2);
+  return stanceSplitted.length > 1
+    ? stancesOrMovements.includes(stanceSplitted[0])
+    : stancesOrMovements.some((s) => command.startsWith(s));
+};
+
 export const filterMoves = (
   moves: Move[],
   filter: MoveFilter | undefined,
@@ -795,16 +817,16 @@ export const filterMoves = (
     const stance = filter.stance;
     filterFuncs.push((move: Move) => {
       if (!move.command) return false;
-      const stanceSplitted = move.command.split('.', 2);
       if (stance.includes(StanceNormal)) {
         return (
-          stanceSplitted.length === 1 &&
-          !move.command.startsWith('ws') &&
+          isPerformedFromNeutral(move.command) &&
           getHitLevels(move.hitLevel).at(-1) !== 't'
         );
       }
-      if (stanceSplitted.length > 1) return stance.includes(stanceSplitted[0]);
-      return !!(move.command && stance.some((s) => move.command.startsWith(s)));
+      return (
+        startsWithStanceOrMovement(move.command, stance) ||
+        !!move.altCommands?.some((alt) => isStanceCommand(alt, stance))
+      );
     });
   }
 

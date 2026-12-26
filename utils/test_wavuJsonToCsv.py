@@ -7,7 +7,7 @@ Run them from the root of the project with
 
 import unittest
 
-from wavuJsonToCsv import fillMissingVideosFromExtendedInput, getTransitions
+from wavuJsonToCsv import getAltCommands, fillMissingVideosFromExtendedInput, getTransitions
 
 
 # every move below is taken from data/wavuConvertedCsv, given by the id in the
@@ -93,6 +93,24 @@ class GetTransitionsTest(unittest.TestCase) :
 def videosByInput(moves) :
     fillMissingVideosFromExtendedInput(moves)
     return {move["input"]: move.get("video", "") for move in moves}
+
+
+class GetAltCommandsTest(unittest.TestCase) :
+
+    def test_gives_one_command_per_line(self) :
+        for (alt, expected) in [
+            ("RFF.1+2", "RFF.1+2"),
+            ("* RFF.2+3\n* LFS.2+3", "RFF.2+3\nLFS.2+3"),
+            ("b+2+4*", "b+2+4*"),
+            ("WS.1+2", "ws1+2"),
+            ("CH ws2,f,d,df+2", "CH.ws2,f,d,df+2"),
+            ("R1", ""),
+        ] :
+            with self.subTest(alt=alt) :
+                self.assertEqual(getAltCommands({"alt": alt}), expected)
+
+    def test_reads_moves_without_an_alt(self) :
+        self.assertEqual(getAltCommands({}), "")
 
 
 class FillMissingVideosFromExtendedInputTest(unittest.TestCase) :

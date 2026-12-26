@@ -3,6 +3,8 @@ export type Move = {
   characterId: string;
   moveNumber: number;
   command: string;
+  /** Other commands for the same move, such as RFF.df+1 for Hwoarang df+1 */
+  altCommands?: string[];
   name?: string;
   hitLevel: string;
   damage: string;
