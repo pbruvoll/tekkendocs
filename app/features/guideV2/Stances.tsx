@@ -1,5 +1,6 @@
 import { Commands } from '~/components/Commands';
 import { Heading } from '~/components/ui/heading';
+import { findGuideMoves } from '~/features/guideMoves/findGuideMoves';
 import { useGuideContext } from '~/features/guides/GuideContext';
 import { type Stance } from '~/features/guides/GuideData';
 import { staticListKey } from '~/utils/staticListKey';
@@ -31,6 +32,7 @@ export const Stances = ({ stances }: StancesProps) => (
 
 const StanceEntry = ({ type, command, description }: Stance) => {
   const { charUrl, compressedCommandMap } = useGuideContext();
+  const { firstMove } = findGuideMoves(command, compressedCommandMap);
   const isStance = type === 'stance';
   return (
     <div className="p-3 sm:p-4">
@@ -42,10 +44,7 @@ const StanceEntry = ({ type, command, description }: Stance) => {
         />
       </Heading>
       <div className="mt-2 flex flex-wrap gap-1.5 empty:hidden">
-        <MoveSummary
-          command={command}
-          compressedCommandMap={compressedCommandMap}
-        />
+        {firstMove && <MoveSummary move={firstMove} />}
       </div>
       {description && <GuideText className="mt-2" text={description} />}
     </div>

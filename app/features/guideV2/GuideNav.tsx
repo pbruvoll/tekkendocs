@@ -7,26 +7,87 @@ import {
 } from '~/features/guideLanguage/texts/guideTexts';
 import { useGuideContext } from '~/features/guides/GuideContext';
 import { cn } from '~/lib/utils';
-import { subSections } from './guideSections';
+import {
+  type GuidePart,
+  getGuidePartId,
+  getGuidePartTitle,
+  isPartTitle,
+} from './guideSections';
 import { useActiveSection } from './useActiveSection';
 
 type GuideNavProps = {
-  sections: GuideSectionKey[];
+  parts: GuidePart[];
 };
 
 /** Follows the reader down the page: a bar with a menu on small screens, and a sidebar on large */
-export const GuideNav = ({ sections }: GuideNavProps) => {
-  const activeId = useActiveSection(sections.map(getGuideSectionId));
-  if (!sections.length) return null;
+export const GuideNav = ({ parts }: GuideNavProps) => {
+  // the first section of a part is active from the title of the part
+  const anchors = parts.flatMap(({ key, sections }) =>
+    sections.map((section, index) => ({
+      section,
+      id: index === 0 ? getGuidePartId(key) : getGuideSectionId(section),
+    })),
+  );
+  const activeId = useActiveSection(anchors.map(({ id }) => id));
+  const activeSection = anchors.find(({ id }) => id === activeId)?.section;
+  if (!anchors.length) return null;
   return (
     <>
-      <GuideNavBar sections={sections} activeId={activeId} />
-      <GuideNavSidebar sections={sections} activeId={activeId} />
+      <GuideNavBar parts={parts} activeSection={activeSection} />
+      <GuideNavSidebar parts={parts} activeSection={activeSection} />
     </>
   );
 };
 
-type NavVariantProps = GuideNavProps & { activeId?: string };
+type NavVariantProps = GuideNavProps & { activeSection?: GuideSectionKey };
+
+/** The links of one part of the guide, below a title that goes to its start */
+const PartLinks = ({
+  part,
+  activeSection,
+  linkClassName,
+  onClick,
+}: {
+  part: GuidePart;
+  activeSection?: GuideSectionKey;
+  linkClassName: string;
+  onClick?: () => void;
+}) => {
+  const { texts } = useGuideContext();
+  const { search } = useLocation();
+  const isTitleActive = part.key === activeSection;
+  const sections = part.sections.filter((section) => !isPartTitle(section));
+  return (
+    <>
+      <Link
+        to={{ search, hash: getGuidePartId(part.key) }}
+        aria-current={isTitleActive ? 'location' : undefined}
+        onClick={onClick}
+        className={cn(
+          'block text-sm font-semibold uppercase tracking-widest transition-colors hover:text-foreground',
+          linkClassName,
+          isTitleActive ? 'text-primary' : 'text-muted-foreground',
+        )}
+      >
+        {getGuidePartTitle(part.key, texts)}
+      </Link>
+      {sections.length > 0 && (
+        <ul>
+          {sections.map((section) => (
+            <li key={section}>
+              <SectionLink
+                section={section}
+                isActive={section === activeSection}
+                onClick={onClick}
+                className={linkClassName}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+};
 
 const SectionLink = ({
   section,
@@ -48,7 +109,7 @@ const SectionLink = ({
       aria-current={isActive ? 'location' : undefined}
       onClick={onClick}
       className={cn(
-        'block border-s-2 transition-colors',
+        'block border-s-2 ps-3 text-sm transition-colors',
         isActive
           ? 'border-primary font-medium text-primary'
           : 'border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground',
@@ -60,11 +121,10 @@ const SectionLink = ({
   );
 };
 
-const GuideNavBar = ({ sections, activeId }: NavVariantProps) => {
+const GuideNavBar = ({ parts, activeSection }: NavVariantProps) => {
   const { texts } = useGuideContext();
   // a details element, so the menu also opens before the page is hydrated
   const detailsRef = useRef<HTMLDetailsElement>(null);
-  const activeSection = sections.find((s) => getGuideSectionId(s) === activeId);
 
   const close = () => {
     if (detailsRef.current) detailsRef.current.open = false;
@@ -109,16 +169,13 @@ const GuideNavBar = ({ sections, activeId }: NavVariantProps) => {
           />
         </summary>
         <ul className="absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] columns-2 gap-x-3 overflow-y-auto border-b border-border bg-card px-2 pt-1 pb-3 shadow-xl shadow-black/50 sm:columns-3 sm:px-4">
-          {sections.map((section) => (
-            <li key={section} className="break-inside-avoid">
-              <SectionLink
-                section={section}
-                isActive={section === activeSection}
+          {parts.map((part) => (
+            <li key={part.key} className="mb-2 break-inside-avoid">
+              <PartLinks
+                part={part}
+                activeSection={activeSection}
                 onClick={close}
-                className={cn(
-                  'py-2.5 ps-3 text-sm',
-                  subSections.has(section) && 'ps-6',
-                )}
+                linkClassName="py-2.5"
               />
             </li>
           ))}
@@ -128,7 +185,7 @@ const GuideNavBar = ({ sections, activeId }: NavVariantProps) => {
   );
 };
 
-const GuideNavSidebar = ({ sections, activeId }: NavVariantProps) => {
+const GuideNavSidebar = ({ parts, activeSection }: NavVariantProps) => {
   const { texts } = useGuideContext();
   const navRef = useRef<HTMLElement>(null);
 
@@ -136,7 +193,7 @@ const GuideNavSidebar = ({ sections, activeId }: NavVariantProps) => {
   // scrollIntoView would scroll the page too
   useEffect(() => {
     const nav = navRef.current;
-    const link = activeId && nav?.querySelector('[aria-current]');
+    const link = activeSection && nav?.querySelector('[aria-current]');
     if (!nav || !link) return;
     const navRect = nav.getBoundingClientRect();
     const linkRect = link.getBoundingClientRect();
@@ -145,7 +202,7 @@ const GuideNavSidebar = ({ sections, activeId }: NavVariantProps) => {
     } else if (linkRect.bottom > navRect.bottom) {
       nav.scrollTop += linkRect.bottom - navRect.bottom + 40;
     }
-  }, [activeId]);
+  }, [activeSection]);
 
   return (
     <nav
@@ -153,19 +210,13 @@ const GuideNavSidebar = ({ sections, activeId }: NavVariantProps) => {
       aria-label={texts.inThisGuide}
       className="sticky top-[calc(var(--header-height)+1.5rem)] order-last mt-10 max-h-[calc(100dvh-var(--header-height)-3rem)] self-start overflow-y-auto max-lg:hidden"
     >
-      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-        {texts.inThisGuide}
-      </p>
-      <ul>
-        {sections.map((section) => (
-          <li key={section}>
-            <SectionLink
-              section={section}
-              isActive={getGuideSectionId(section) === activeId}
-              className={cn(
-                'py-1 ps-3 text-sm',
-                subSections.has(section) && 'ps-6',
-              )}
+      <ul className="space-y-4">
+        {parts.map((part) => (
+          <li key={part.key}>
+            <PartLinks
+              part={part}
+              activeSection={activeSection}
+              linkClassName="py-1"
             />
           </li>
         ))}

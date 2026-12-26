@@ -9,22 +9,22 @@ import { MoveVideoPanel } from '~/features/guideMoves/MoveVideoPanel';
 import { ToggleVideoButton } from '~/features/guideMoves/ToggleVideoButton';
 import { useGuideContext } from '~/features/guides/GuideContext';
 import { type KeyMove } from '~/features/guides/GuideData';
+import { ExpandableText } from './ExpandableText';
 import { GuideCard } from './GuideCard';
-import { GuideText } from './GuideText';
 import { MoveSummary } from './MoveSummary';
 
 /** A move with its frame data above the author's text, so it can be scanned without reading */
 export const GuideMoveCard = ({ command, description }: KeyMove) => {
   const { charUrl, compressedCommandMap, texts } = useGuideContext();
   const [showVideo, setShowVideo] = useState(false);
-  const { moves, moveWithVideo } = findGuideMoves(
+  const { moves, firstMove, moveWithVideo } = findGuideMoves(
     command,
     compressedCommandMap,
   );
   const { isFavorite, toggleFavorite } = useAreFavorites(moves);
 
   return (
-    <GuideCard>
+    <GuideCard className="@container">
       <div className="flex items-start gap-3">
         <Heading as="h3" size="4" className="min-w-0 grow">
           <Commands
@@ -48,10 +48,7 @@ export const GuideMoveCard = ({ command, description }: KeyMove) => {
       </div>
       {/* empty for texts that are not a move */}
       <div className="mt-2 flex flex-wrap items-center gap-1.5 empty:hidden">
-        <MoveSummary
-          command={command}
-          compressedCommandMap={compressedCommandMap}
-        />
+        {firstMove && <MoveSummary move={firstMove} />}
         {moveWithVideo && (
           <ToggleVideoButton
             showVideo={showVideo}
@@ -60,11 +57,13 @@ export const GuideMoveCard = ({ command, description }: KeyMove) => {
         )}
       </div>
       <MoveVideoPanel
+        // on wide cards the button above the video is enough
+        hideButtonClassName="@2xl:hidden"
         move={moveWithVideo}
         showVideo={showVideo}
         setShowVideo={setShowVideo}
       />
-      {description && <GuideText className="mt-2" text={description} />}
+      {description && <ExpandableText className="mt-2" text={description} />}
     </GuideCard>
   );
 };

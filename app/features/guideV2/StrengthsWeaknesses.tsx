@@ -39,7 +39,7 @@ export const StrengthsWeaknesses = ({
 }: StrengthsWeaknessesProps) => (
   <div
     className={cn(
-      'mt-10 grid gap-3 sm:mt-12',
+      'grid gap-3',
       !!strengths?.length && !!weaknesses?.length && 'md:grid-cols-2',
     )}
   >

@@ -1,24 +1,12 @@
 import { type Move } from '~/types/Move';
-import { compressCommand, getCommands } from '~/utils/commandUtils';
 import {
   getBlockFrameColorClasses,
   getHitFrameColorClasses,
   simplifyFrameValue,
 } from '~/utils/frameDataViewUtils';
 
-/** The frame data of the first move in a guide command */
-export const MoveSummary = ({
-  command,
-  compressedCommandMap,
-}: {
-  command: string;
-  compressedCommandMap: Record<string, Move>;
-}) => {
-  const move =
-    compressedCommandMap[
-      compressCommand(getCommands(command, compressedCommandMap)[0])
-    ];
-  if (!move) return null;
+/** The most important frame data of a move, as a row of chips */
+export const MoveSummary = ({ move }: { move: Move }) => {
   const hitColor = (value: string) =>
     getHitFrameColorClasses(simplifyFrameValue(value));
   const items = [

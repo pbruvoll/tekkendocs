@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { MoveVideo } from '~/components/MoveVideo';
+import { cn } from '~/lib/utils';
 import { type Move } from '~/types/Move';
 import { ToggleVideoButton } from './ToggleVideoButton';
 
@@ -9,11 +10,13 @@ export const MoveVideoPanel = ({
   showVideo,
   setShowVideo,
   className,
+  hideButtonClassName,
 }: {
   move?: Move;
   showVideo: boolean;
   setShowVideo: (show: boolean) => void;
   className?: string;
+  hideButtonClassName?: string;
 }) => (
   <AnimatePresence>
     {showVideo && move && (
@@ -28,7 +31,7 @@ export const MoveVideoPanel = ({
         <MoveVideo className="max-w-96 my-2" move={move} />
         <ToggleVideoButton
           showVideo={showVideo}
-          className="mb-2"
+          className={cn('mb-2', hideButtonClassName)}
           setShowVideo={setShowVideo}
         />
       </motion.div>
