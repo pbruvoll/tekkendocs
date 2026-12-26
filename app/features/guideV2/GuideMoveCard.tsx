@@ -56,17 +56,14 @@ export const GuideMoveCard = ({ command, description }: KeyMove) => {
           />
         )}
       </div>
-      {/* on wide cards the video is below the text, so the text stays in place when it opens */}
-      <div className="@2xl:flex @2xl:flex-col-reverse">
-        <MoveVideoPanel
-          // on wide cards the button above the text is enough
-          hideButtonClassName="@2xl:hidden"
-          move={moveWithVideo}
-          showVideo={showVideo}
-          setShowVideo={setShowVideo}
-        />
-        {description && <ExpandableText className="mt-2" text={description} />}
-      </div>
+      <MoveVideoPanel
+        // on wide cards the button above the video is enough
+        hideButtonClassName="@2xl:hidden"
+        move={moveWithVideo}
+        showVideo={showVideo}
+        setShowVideo={setShowVideo}
+      />
+      {description && <ExpandableText className="mt-2" text={description} />}
     </GuideCard>
   );
 };
