@@ -19,6 +19,7 @@ export const ur: GuideTexts = {
     topMoves: 'ٹاپ 10 موووز',
     punishers: 'پنشرز',
     combos: 'کومبوز',
+    stapleCombos: 'اسٹینڈرڈ کومبوز',
     beginnerCombos: 'ابتدائی کومبوز',
     comboEnders: 'کومبو اینڈرز',
     wallCombos: 'وال کومبوز',

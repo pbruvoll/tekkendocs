@@ -19,6 +19,7 @@ export const ar: GuideTexts = {
     topMoves: 'أفضل 10 حركات',
     punishers: 'ضربات المعاقبة',
     combos: 'الكومبوهات',
+    stapleCombos: 'الكومبوهات الأساسية',
     beginnerCombos: 'كومبوهات للمبتدئين',
     comboEnders: 'نهايات الكومبو',
     wallCombos: 'كومبوهات الجدار',

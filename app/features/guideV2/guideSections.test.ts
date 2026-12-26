@@ -25,7 +25,12 @@ describe('getGuideParts', () => {
       { key: 'overview', sections: ['introduction'] },
       {
         key: 'combos',
-        sections: ['combos', 'beginnerCombos', 'wallCombos', 'smallCombos'],
+        sections: [
+          'stapleCombos',
+          'beginnerCombos',
+          'wallCombos',
+          'smallCombos',
+        ],
       },
       { key: 'playingAgainst', sections: ['defensiveMoveHandling'] },
     ]);

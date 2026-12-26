@@ -19,6 +19,7 @@ export const ptBr: GuideTexts = {
     topMoves: 'Top 10 golpes',
     punishers: 'Punições',
     combos: 'Combos',
+    stapleCombos: 'Combos padrão',
     beginnerCombos: 'Combos para iniciantes',
     comboEnders: 'Finalizações de combo',
     wallCombos: 'Combos na parede',

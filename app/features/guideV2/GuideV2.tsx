@@ -9,10 +9,7 @@ import {
   type GuideLanguage,
   getGuideLanguageDir,
 } from '~/features/guideLanguage/guideLanguage';
-import {
-  type GuideSectionKey,
-  guideTexts,
-} from '~/features/guideLanguage/texts/guideTexts';
+import { guideTexts } from '~/features/guideLanguage/texts/guideTexts';
 import { GuideContext } from '~/features/guides/GuideContext';
 import { type GuideData } from '~/features/guides/GuideData';
 import { type Game } from '~/types/Game';
@@ -27,7 +24,11 @@ import { FrameTraps } from './FrameTraps';
 import { GamePlan } from './GamePlan';
 import { GuideNav } from './GuideNav';
 import { GuidePart } from './GuideSection';
-import { getGuideParts, topMovesCount } from './guideSections';
+import {
+  type GuidePageSectionKey,
+  getGuideParts,
+  topMovesCount,
+} from './guideSections';
 import { HeatSystem } from './HeatSystem';
 import { Introduction } from './Introduction';
 import { KeyMoves } from './KeyMoves';
@@ -96,7 +97,7 @@ export const GuideV2 = ({
   const texts = guideTexts[language];
   const parts = getGuideParts(guideData);
   // only the sections the guide has content for are rendered
-  const sectionContent: Record<GuideSectionKey, React.ReactNode> = {
+  const sectionContent: Record<GuidePageSectionKey, React.ReactNode> = {
     aboutTheAuthor: <AboutAuthor sections={aboutAuthor ?? []} />,
     introduction: <Introduction sections={introduction ?? []} />,
     strengths: (
@@ -140,7 +141,7 @@ export const GuideV2 = ({
     stances: <Stances stances={stances ?? []} />,
     panicMoves: <KeyMoves moves={panicMoves ?? []} section="panicMoves" />,
     frameTraps: <FrameTraps frameTraps={frameTraps ?? []} />,
-    combos: <Combos combos={combos ?? []} section="combos" />,
+    stapleCombos: <Combos combos={combos ?? []} section="stapleCombos" />,
     beginnerCombos: (
       <Combos combos={combosBeginner ?? []} section="beginnerCombos" />
     ),

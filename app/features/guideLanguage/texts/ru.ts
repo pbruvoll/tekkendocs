@@ -19,6 +19,7 @@ export const ru: GuideTexts = {
     topMoves: 'Топ-10 ударов',
     punishers: 'Паниши',
     combos: 'Комбо',
+    stapleCombos: 'Основные комбо',
     beginnerCombos: 'Комбо для новичков',
     comboEnders: 'Завершения комбо',
     wallCombos: 'Комбо у стены',

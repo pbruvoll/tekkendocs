@@ -19,6 +19,7 @@ export const ja: GuideTexts = {
     topMoves: '主力技トップ10',
     punishers: '確定反撃',
     combos: 'コンボ',
+    stapleCombos: '定番コンボ',
     beginnerCombos: '初心者向けコンボ',
     comboEnders: 'コンボの締め',
     wallCombos: '壁コンボ',

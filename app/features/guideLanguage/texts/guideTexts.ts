@@ -22,6 +22,8 @@ export type GuideSectionKey =
   | 'topMoves'
   | 'punishers'
   | 'combos'
+  /** The combos in the redesigned guide, where "combos" is the title of the part */
+  | 'stapleCombos'
   | 'beginnerCombos'
   | 'comboEnders'
   | 'wallCombos'

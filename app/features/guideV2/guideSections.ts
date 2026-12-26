@@ -11,10 +11,13 @@ export const topMovesCount = 10;
 
 export type GuidePartKey = GuidePartTextKey | 'combos' | 'externalResources';
 
+/** "combos" is only the title of a part here, its own list is "stapleCombos" */
+export type GuidePageSectionKey = Exclude<GuideSectionKey, 'combos'>;
+
 export type GuidePart = {
   key: GuidePartKey;
   /** In page order */
-  sections: GuideSectionKey[];
+  sections: GuidePageSectionKey[];
 };
 
 const guideParts: GuidePart[] = [
@@ -45,7 +48,7 @@ const guideParts: GuidePart[] = [
   {
     key: 'combos',
     sections: [
-      'combos',
+      'stapleCombos',
       'beginnerCombos',
       'comboEnders',
       'wallCombos',
@@ -59,7 +62,7 @@ const guideParts: GuidePart[] = [
   { key: 'externalResources', sections: ['externalResources'] },
 ];
 
-/** A part can be named after its first section, which then has no heading of its own */
+/** A part can be named after its only section, which then has no heading of its own */
 export const isPartTitle = (section: GuideSectionKey) =>
   guideParts.some(({ key }) => key === section);
 
@@ -69,7 +72,7 @@ const partIds: Record<GuidePartTextKey, string> = {
   playingAgainst: 'playing-against',
 };
 
-/** The other parts use the title and anchor id of their first section */
+/** The other parts use the title and anchor id of the section with the same key */
 const hasOwnTitle = (key: GuidePartKey): key is GuidePartTextKey =>
   key in partIds;
 
@@ -81,7 +84,7 @@ export const getGuidePartTitle = (key: GuidePartKey, texts: GuideTexts) =>
   hasOwnTitle(key) ? texts.parts[key] : texts.sections[key];
 
 const hasContent = (
-  section: GuideSectionKey,
+  section: GuidePageSectionKey,
   guide: Partial<GuideData>,
 ): boolean => {
   switch (section) {
@@ -97,7 +100,7 @@ const hasContent = (
         guide.crouchingPunishers?.length ||
         guide.whiffPunishers?.length
       );
-    case 'combos':
+    case 'stapleCombos':
       return !!guide.combos?.length;
     case 'beginnerCombos':
       return !!guide.combosBeginner?.length;

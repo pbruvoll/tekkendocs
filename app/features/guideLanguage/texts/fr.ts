@@ -19,6 +19,7 @@ export const fr: GuideTexts = {
     topMoves: 'Top 10 des coups',
     punishers: 'Punitions',
     combos: 'Combos',
+    stapleCombos: 'Combos standards',
     beginnerCombos: 'Combos pour débutants',
     comboEnders: 'Fins de combo',
     wallCombos: 'Combos au mur',

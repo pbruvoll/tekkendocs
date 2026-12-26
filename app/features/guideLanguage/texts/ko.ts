@@ -19,6 +19,7 @@ export const ko: GuideTexts = {
     topMoves: '핵심 기술 TOP 10',
     punishers: '딜캐',
     combos: '콤보',
+    stapleCombos: '국민 콤보',
     beginnerCombos: '초보자용 콤보',
     comboEnders: '콤보 마무리',
     wallCombos: '벽 콤보',

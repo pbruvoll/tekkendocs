@@ -19,6 +19,7 @@ export const tr: GuideTexts = {
     topMoves: 'En iyi 10 hareket',
     punishers: "Punisher'lar",
     combos: 'Kombolar',
+    stapleCombos: 'Standart kombolar',
     beginnerCombos: 'Başlangıç komboları',
     comboEnders: 'Kombo bitirişleri',
     wallCombos: 'Duvar komboları',
