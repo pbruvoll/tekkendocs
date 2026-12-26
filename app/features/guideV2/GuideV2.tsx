@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { About } from '~/components/About';
 import { Authors } from '~/components/Authors';
 import { ContentContainer } from '~/components/ContentContainer';
@@ -8,7 +9,10 @@ import {
   type GuideLanguage,
   getGuideLanguageDir,
 } from '~/features/guideLanguage/guideLanguage';
-import { guideTexts } from '~/features/guideLanguage/texts/guideTexts';
+import {
+  type GuideSectionKey,
+  guideTexts,
+} from '~/features/guideLanguage/texts/guideTexts';
 import { GuideContext } from '~/features/guides/GuideContext';
 import { type GuideData } from '~/features/guides/GuideData';
 import { type Game } from '~/types/Game';
@@ -22,11 +26,13 @@ import { ExternalResources } from './ExternalResources';
 import { FrameTraps } from './FrameTraps';
 import { GamePlan } from './GamePlan';
 import { GuideNav } from './GuideNav';
-import { getGuideSections, topMovesCount } from './guideSections';
+import { GuidePart } from './GuideSection';
+import { getGuideParts, topMovesCount } from './guideSections';
 import { HeatSystem } from './HeatSystem';
 import { Introduction } from './Introduction';
 import { KeyMoves } from './KeyMoves';
 import { Matchups } from './Matchups';
+import { MovePreviewProvider } from './MovePreview';
 import { NewDesignBar } from './NewDesignBar';
 import { Punishers } from './Punishers';
 import { Stances } from './Stances';
@@ -86,12 +92,77 @@ export const GuideV2 = ({
     aboutAuthor,
     about,
   } = guideData;
-  const { top10Moves, notableMoves } = {
-    top10Moves: keyMoves?.slice(0, topMovesCount),
-    notableMoves: keyMoves?.slice(topMovesCount),
-  };
 
   const texts = guideTexts[language];
+  const parts = getGuideParts(guideData);
+  // only the sections the guide has content for are rendered
+  const sectionContent: Record<GuideSectionKey, React.ReactNode> = {
+    aboutTheAuthor: <AboutAuthor sections={aboutAuthor ?? []} />,
+    introduction: <Introduction sections={introduction ?? []} />,
+    strengths: (
+      <StrengthsWeaknesses strengths={strengths} weaknesses={weaknesses} />
+    ),
+    // together with the strengths when there are any
+    weaknesses: !strengths?.length && (
+      <StrengthsWeaknesses weaknesses={weaknesses} />
+    ),
+    heatSystem: <HeatSystem heatSystem={heatSystem ?? []} />,
+    gamePlan: <GamePlan sections={gamePlan ?? []} />,
+    installments: (
+      <TitledTexts
+        items={(installments ?? []).map(({ name, description }) => ({
+          title: name,
+          description,
+        }))}
+        section="installments"
+      />
+    ),
+    matchups: <Matchups good={goodMatchups} bad={badMatchups} />,
+    topMoves: (
+      <KeyMoves
+        moves={keyMoves?.slice(0, topMovesCount) ?? []}
+        section="topMoves"
+      />
+    ),
+    punishers: (
+      <Punishers
+        standing={standingPunishers}
+        crouching={crouchingPunishers}
+        whiff={whiffPunishers}
+      />
+    ),
+    notableMoves: (
+      <KeyMoves
+        moves={keyMoves?.slice(topMovesCount) ?? []}
+        section="notableMoves"
+      />
+    ),
+    stances: <Stances stances={stances ?? []} />,
+    panicMoves: <KeyMoves moves={panicMoves ?? []} section="panicMoves" />,
+    frameTraps: <FrameTraps frameTraps={frameTraps ?? []} />,
+    combos: <Combos combos={combos ?? []} section="combos" />,
+    beginnerCombos: (
+      <Combos combos={combosBeginner ?? []} section="beginnerCombos" />
+    ),
+    comboEnders: <ComboEnders comboEnders={comboEnders ?? []} />,
+    wallCombos: <WallCombos wallCombos={wallCombos ?? []} />,
+    smallCombos: <Combos combos={smallCombos ?? []} section="smallCombos" />,
+    defensiveTips: (
+      <TitledTexts items={defensiveTips ?? []} section="defensiveTips" />
+    ),
+    defensiveMoveHandling: (
+      <KeyMoves moves={defensiveMoves ?? []} section="defensiveMoveHandling" />
+    ),
+    knowledgeChecks: (
+      <KeyMoves moves={knowledgeChecks ?? []} section="knowledgeChecks" />
+    ),
+    externalResources: (
+      <ExternalResources
+        externalResources={externalResources ?? []}
+        characterId={characterId}
+      />
+    ),
+  };
 
   return (
     <GuideContext
@@ -101,6 +172,19 @@ export const GuideV2 = ({
         texts,
       }}
     >
+      {/* react preloads images by itself, but not the ones in a picture element */}
+      <link
+        rel="preload"
+        as="image"
+        href={t8GuideImgSmallMap[guideFileId]}
+        media="(max-width: 767px)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href={t8GuideImgMap[guideFileId]}
+        media="(min-width: 768px)"
+      />
       <h1 className="sr-only">
         {texts.pageHeading({
           character: characterId,
@@ -155,82 +239,23 @@ export const GuideV2 = ({
             )}
           </div>
         </div>
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-x-10">
-          <GuideNav sections={getGuideSections(guideData)} />
-          <div className="min-w-0">
-            {!!aboutAuthor?.length && <AboutAuthor sections={aboutAuthor} />}
-            {!!introduction?.length && <Introduction sections={introduction} />}
-            {!!(strengths?.length || weaknesses?.length) && (
-              <StrengthsWeaknesses
-                strengths={strengths}
-                weaknesses={weaknesses}
-              />
-            )}
-            {!!heatSystem?.length && <HeatSystem heatSystem={heatSystem} />}
-            {!!gamePlan?.length && <GamePlan sections={gamePlan} />}
-            {!!installments?.length && (
-              <TitledTexts
-                items={installments.map(({ name, description }) => ({
-                  title: name,
-                  description,
-                }))}
-                section="installments"
-              />
-            )}
-            {!!top10Moves?.length && (
-              <KeyMoves moves={top10Moves} section="topMoves" />
-            )}
-            {!!(
-              standingPunishers?.length ||
-              crouchingPunishers?.length ||
-              whiffPunishers?.length
-            ) && (
-              <Punishers
-                standing={standingPunishers}
-                crouching={crouchingPunishers}
-                whiff={whiffPunishers}
-              />
-            )}
-            {!!combos?.length && <Combos combos={combos} section="combos" />}
-            {!!combosBeginner?.length && (
-              <Combos combos={combosBeginner} section="beginnerCombos" />
-            )}
-            {!!comboEnders?.length && <ComboEnders comboEnders={comboEnders} />}
-            {!!wallCombos?.length && <WallCombos wallCombos={wallCombos} />}
-            {!!smallCombos?.length && (
-              <Combos combos={smallCombos} section="smallCombos" />
-            )}
-            {!!notableMoves?.length && (
-              <KeyMoves moves={notableMoves} section="notableMoves" />
-            )}
-            {!!stances?.length && <Stances stances={stances} />}
-            {!!panicMoves?.length && (
-              <KeyMoves moves={panicMoves} section="panicMoves" />
-            )}
-            {!!frameTraps?.length && <FrameTraps frameTraps={frameTraps} />}
-            {!!knowledgeChecks?.length && (
-              <KeyMoves moves={knowledgeChecks} section="knowledgeChecks" />
-            )}
-            {!!defensiveTips?.length && (
-              <TitledTexts items={defensiveTips} section="defensiveTips" />
-            )}
-            {!!defensiveMoves?.length && (
-              <KeyMoves
-                moves={defensiveMoves}
-                section="defensiveMoveHandling"
-              />
-            )}
-            {!!(goodMatchups?.length || badMatchups?.length) && (
-              <Matchups good={goodMatchups} bad={badMatchups} />
-            )}
-            {!!externalResources?.length && (
-              <ExternalResources
-                externalResources={externalResources}
-                characterId={characterId}
-              />
-            )}
+        <MovePreviewProvider
+          lang={language}
+          dir={getGuideLanguageDir(language)}
+        >
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-x-10">
+            <GuideNav parts={parts} />
+            <div className="min-w-0">
+              {parts.map(({ key, sections }) => (
+                <GuidePart key={key} part={key}>
+                  {sections.map((section) => (
+                    <Fragment key={section}>{sectionContent[section]}</Fragment>
+                  ))}
+                </GuidePart>
+              ))}
+            </div>
           </div>
-        </div>
+        </MovePreviewProvider>
       </ContentContainer>
     </GuideContext>
   );

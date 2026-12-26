@@ -36,6 +36,9 @@ export type GuideSectionKey =
   | 'matchups'
   | 'externalResources';
 
+/** The parts of the redesigned guide that need a title of their own */
+export type GuidePartTextKey = 'overview' | 'moves' | 'playingAgainst';
+
 type GuideTitleParams = {
   /** Display name, e.g. "Dragunov" */
   character: string;
@@ -52,6 +55,7 @@ export type GuideTexts = {
   /** Shown above translated guides, undefined for the original language */
   translationNotice: string | undefined;
   sections: Record<GuideSectionKey, string>;
+  parts: Record<GuidePartTextKey, string>;
   inThisGuide: string;
   writtenBy: string;
   contributors: string;
@@ -59,6 +63,16 @@ export type GuideTexts = {
   gameVersion: string;
   showVideo: string;
   hideVideo: string;
+  showMore: string;
+  showLess: string;
+  close: string;
+  /** Link to the page of a single move */
+  fullMovePage: string;
+  back: string;
+  /** Moves that continue the string of a move */
+  followUps: string;
+  /** The other moves in the same string, and the held and heat versions */
+  relatedMoves: string;
   /** Accessible labels of the read-aloud button */
   audio: { play: string; stop: string; notSupported: string };
   standingPunishers: string;

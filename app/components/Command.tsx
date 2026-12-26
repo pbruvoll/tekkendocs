@@ -1,7 +1,9 @@
+import { use } from 'react';
 import { Link } from 'react-router';
 import { type Move } from '~/types/Move';
 import { compressCommand, removeTransitionInput } from '~/utils/commandUtils';
 import { commandToUrlSegmentEncoded } from '~/utils/moveUtils';
+import { MoveLinkClickContext } from './MoveLinkClickContext';
 
 export type CommandProps = {
   command: string;
@@ -13,6 +15,7 @@ export const Command = ({
   charUrl,
   compressedCommandMap,
 }: CommandProps) => {
+  const onMoveLinkClick = use(MoveLinkClickContext);
   let command = commandProp;
   const compressedCommand = compressCommand(command);
   let move =
@@ -48,6 +51,8 @@ export const Command = ({
       className="text-primary"
       style={{ textDecoration: 'none' }}
       to={`${charUrl}/${commandToUrlSegmentEncoded(move.command)}`}
+      aria-haspopup={onMoveLinkClick && 'dialog'}
+      onClick={onMoveLinkClick && ((event) => onMoveLinkClick(event, move))}
     >
       {command}
     </Link>

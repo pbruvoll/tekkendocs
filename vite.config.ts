@@ -19,9 +19,11 @@ export default defineConfig({
     include: [
       '@base-ui/react/button',
       '@base-ui/react/dialog',
+      '@base-ui/react/drawer',
       '@base-ui/react/input',
       '@base-ui/react/menu',
       '@base-ui/react/merge-props',
+      '@base-ui/react/popover',
       '@base-ui/react/slider',
       '@base-ui/react/switch',
       '@base-ui/react/use-render',
