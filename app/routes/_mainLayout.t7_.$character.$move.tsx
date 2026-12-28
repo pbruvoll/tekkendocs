@@ -8,7 +8,9 @@ import {
 import { ContentContainer } from '~/components/ContentContainer';
 import { Heading } from '~/components/ui/heading';
 import { Table, TableBody, TableCell, TableRow } from '~/components/ui/table';
+import { createGoogleSheetErrorResponse } from '~/features/errorResponses/createGoogleSheetErrorResponse.server';
 import { google } from '~/google.server';
+import { spreadSheetToSheetId } from '~/services/googleSheetService.server';
 import { ServerStatusCode } from '~/types/ServerStatusCode';
 import { getCacheControlHeaders } from '~/utils/headerUtils';
 import { commandToUrlSegment } from '~/utils/moveUtils';
@@ -43,14 +45,15 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 
   const response = await sheets.spreadsheets.values
     .get({
-      spreadsheetId: '1p-QCqB_Tb1GNX0KaicHr0tZwKa1taK5XeNvMr1N3D64',
+      spreadsheetId: spreadSheetToSheetId.T7,
       range: character, // sheet name
     })
-    .catch(() => {
-      throw data(null, {
-        status: ServerStatusCode.ServerError,
-        statusText: 'server error',
-      });
+    .catch((e) => {
+      throw createGoogleSheetErrorResponse(
+        e,
+        character,
+        spreadSheetToSheetId.T7,
+      );
     });
 
   if (!response.data.values) {

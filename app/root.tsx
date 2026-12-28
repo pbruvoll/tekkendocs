@@ -13,6 +13,7 @@ import {
 } from 'react-router';
 //import { captureRemixErrorBoundaryError } from '@sentry/remix'
 import { ChristmasThemeScript } from './features/christmasTheme/ChristmasThemeScript';
+import { noStoreServerErrors } from './features/errorResponses/noStoreServerErrors';
 import { HeadingFontPreviewScript } from './features/headingFontPreview/HeadingFontPreviewScript';
 import { withHttpsFromProxy } from './features/pageUrl/withHttpsFromProxy';
 import tailwindStyleSheetUrl from './tailwind.css?url';
@@ -24,6 +25,8 @@ export const links: LinksFunction = () => {
 };
 
 export const headers = () => getCacheControlHeaders({ seconds: 60 * 5 });
+
+export const middleware = [noStoreServerErrors];
 
 export const meta: MetaFunction = () => [
   {

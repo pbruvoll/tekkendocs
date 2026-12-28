@@ -16,3 +16,9 @@ Example: #758 removed `tables` from the T8 character loader together with the `t
 Add new code the same way as the similar code next to it. If it seems to need special handling, first check that the reason is real, for example by searching for the code that would break. If it is, explain the reason in a comment.
 
 Example: a new csv column from wavu goes in the `columns` list in `utils/wavuJsonToCsv.py`, like the other wavu fields. The work on #605 first gave it its own variable to keep it last, in case a script read the csv by position. No script did.
+
+## Write comments for the reader
+
+Prefer names and structure that make a comment unnecessary. If one is still needed, it should answer a question that someone reading only the finished code would have. The reasons for choosing one solution over another go in the pull request description.
+
+Example: `// some CDNs replace the page of a 502 with their own` stood next to code that returned a 404 or a 503. It explained why 502 was not chosen, but nothing in the code mentioned 502, so it only raised questions.
