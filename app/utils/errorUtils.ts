@@ -8,6 +8,7 @@ const statusToText: Record<ServerStatusCode, string> = {
   '404': 'Not found',
   '500': 'Server error',
   '502': 'Bad gateway',
+  '503': 'Service unavailable',
 };
 
 // An Error does not survive the trip to the client intact: the router sends it

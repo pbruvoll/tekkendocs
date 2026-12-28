@@ -1,5 +1,6 @@
 import { google, type sheets_v4 } from 'googleapis';
 import { data } from 'react-router';
+import { createGoogleSheetErrorResponse } from '~/features/errorResponses/createGoogleSheetErrorResponse.server';
 import { type GaxiosResponse } from '~/types/GaxiosResponse';
 import { ServerStatusCode } from '~/types/ServerStatusCode';
 import { type SpreadSheetDocName } from '~/types/SpreadSheetDocName';
@@ -48,8 +49,11 @@ export const getSheet = async (
       `Error getting data: ${response.status} ${response.statusText}`,
     );
   } catch (e) {
-    console.warn(`Exception getting data ${e}`);
-    throw e;
+    throw createGoogleSheetErrorResponse(
+      e,
+      sheetName,
+      spreadSheetToSheetId[spreadSheet],
+    );
   }
   throw data(`There were no rows for sheet ${sheetName}`, {
     status: ServerStatusCode.NotFound,
@@ -83,11 +87,7 @@ export const getSheetObject = async (
       range: sheetName,
     });
   } catch (e) {
-    throw createErrorResponse({
-      title: `Not able to fetch data for sheetname ${sheetName} from spreadsheet ${spreadSheetDocumentId}`,
-      status: ServerStatusCode.NotFound,
-      exception: e,
-    });
+    throw createGoogleSheetErrorResponse(e, sheetName, spreadSheetDocumentId);
   }
 
   if (googleResponse.status >= 400) {
