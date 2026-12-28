@@ -224,6 +224,16 @@ export default function MoveRoute({ params }: Route.ComponentProps) {
               <RowHeader>Total frames</RowHeader>
               <TableCell>{move.totalFrames || 'N/A'}</TableCell>
             </TableRow>
+            {move.altCommands && (
+              <TableRow>
+                <RowHeader>Alt inputs</RowHeader>
+                <TableCell>
+                  {move.altCommands.map((altCommand) => (
+                    <div key={altCommand}>{altCommand}</div>
+                  ))}
+                </TableCell>
+              </TableRow>
+            )}
             <TableRow>
               <RowHeader>Notes</RowHeader>
               <TableCell>
