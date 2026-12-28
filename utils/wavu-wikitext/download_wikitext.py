@@ -85,30 +85,31 @@ def download_wikitext(characters: list) -> dict:
     return wikitext_by_character
 
 
-parser = argparse.ArgumentParser(
-    description="Download the wikitext of the movelist pages on wavu.wiki. "
-                "Without arguments, every character is downloaded"
-)
-parser.add_argument("characters", nargs="*", help='Characters to download, for example "Anna" "Armor King"')
-args = parser.parse_args()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Download the wikitext of the movelist pages on wavu.wiki. "
+                    "Without arguments, every character is downloaded"
+    )
+    parser.add_argument("characters", nargs="*", help='Characters to download, for example "Anna" "Armor King"')
+    args = parser.parse_args()
 
-characters = [to_character_name(name) for name in args.characters] if args.characters else character_names()
-# keep the given order, but drop duplicates
-characters = list(dict.fromkeys(characters))
+    characters = [to_character_name(name) for name in args.characters] if args.characters else character_names()
+    # keep the given order, but drop duplicates
+    characters = list(dict.fromkeys(characters))
 
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-print("Downloading " + str(len(characters)) + " movelist(s) from wavu.wiki")
-wikitext_by_character = download_wikitext(characters)
+    print("Downloading " + str(len(characters)) + " movelist(s) from wavu.wiki")
+    wikitext_by_character = download_wikitext(characters)
 
-for character in characters:
-    if character not in wikitext_by_character:
-        continue
-    output_file_path = os.path.join(OUTPUT_DIR, to_file_name(character))
-    # wavu gives "\n", which python turns into the line ending of
-    # the system. The wiki normalizes the line endings when a page is saved,
-    # so the files can still be pasted back into wavu
-    wikitext = wikitext_by_character[character].replace("\r\n", "\n")
-    with open(output_file_path, "w", encoding="utf-8") as output_file:
-        output_file.write(wikitext)
-    print("  " + character + " -> " + output_file_path)
+    for character in characters:
+        if character not in wikitext_by_character:
+            continue
+        output_file_path = os.path.join(OUTPUT_DIR, to_file_name(character))
+        # wavu gives "\n", which python turns into the line ending of
+        # the system. The wiki normalizes the line endings when a page is saved,
+        # so the files can still be pasted back into wavu
+        wikitext = wikitext_by_character[character].replace("\r\n", "\n")
+        with open(output_file_path, "w", encoding="utf-8") as output_file:
+            output_file.write(wikitext)
+        print("  " + character + " -> " + output_file_path)
