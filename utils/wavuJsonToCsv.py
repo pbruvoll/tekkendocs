@@ -39,6 +39,7 @@ columns = [
     {"wavuId": "image", "displayName": "Image"},
     {"wavuId": "video", "displayName": "Video"},
     {"wavuId": "id", "displayName": "Wavu id"},
+    {"wavuId": "alt_commands", "displayName": "Alt commands"}, # this value is created by this converter from the alt field of wavu
 ]
 
 # 2,STB.4 -> STB.4,2
@@ -69,6 +70,18 @@ def getTransitions(move) :
             destinations[destination] = None
     allTrans.update({element: "1" for element in destinations})
     return ",".join(destinations)
+
+# alt values in wavu which are not a command: a button on the controller and a move name
+altsToIgnore = ("R1", "Single Boot")
+def getAltCommands(move) :
+    """Returns the other commands of a move, one per line. Wavu gives a single one
+    as it is ("RFF.1+2") and several as a list ("* RFF.2+3\n* LFS.2+3")"""
+    alts = [re.sub(r'^\*\s+', '', line).strip() for line in move.get("alt", "").split("\n")]
+    # while standing is written "ws1" in the commands, but sometimes "WS.1" in alt
+    alts = [re.sub(r'^ws\.', 'ws', alt, flags=re.IGNORECASE) for alt in alts]
+    # and "CH ws2" is "CH.ws2" in the commands
+    alts = [re.sub(r'^CH ', 'CH.', alt) for alt in alts]
+    return "\n".join(alt for alt in alts if alt and alt not in altsToIgnore)
 
 # inputs are separated by ", " in the hit level, hits of one input by "," ("m, h, m,t")
 def countInputs(move):
@@ -149,6 +162,7 @@ def correctMove(move, charName) :
     move["block"] = re.sub(notesCleanPattern, r'\1', move.get("block", ""))
 
     move["transitions"] = getTransitions(move)
+    move["alt_commands"] = getAltCommands(move)
     if move["transitions"].find("ws") > -1 : 
         print("error move : ", move["input"], move["notes"])
     

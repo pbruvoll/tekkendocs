@@ -2,12 +2,72 @@ import { expect, test } from 'vitest';
 import { type Move } from '~/types/Move';
 import { type SortSettings } from '~/types/SortSettings';
 import {
+  filterMoves,
+  frameDataTableToJson,
   getChipDamage,
   getRelatedMoves,
   getTransitionNotes,
   recoverFullCrouch,
   sortMovesV2,
 } from './frameDataUtils';
+
+test('filterMoves considers the alt commands when filtering for stances', () => {
+  const moves = [
+    { command: 'df+1', altCommands: ['RFF.df+1'], hitLevel: 'm' },
+    { command: '2+3', altCommands: ['RFF.2+3', 'LFS.2+3'], hitLevel: 'm' },
+    { command: 'RFF.3', hitLevel: 'h' },
+    { command: 'SNK.1', altCommands: ['qcf+1'], hitLevel: 'm' },
+    { command: 'ws1', altCommands: ['FC.1'], hitLevel: 'm' },
+    { command: '1, 2', hitLevel: 'h, h' },
+  ] as Move[];
+  const filterByStance = (...stance: string[]) =>
+    filterMoves(moves, { stance }).map((m) => m.command);
+
+  expect(filterByStance('RFF')).toEqual(['df+1', '2+3', 'RFF.3']);
+  expect(filterByStance('LFS')).toEqual(['2+3']);
+  expect(filterByStance('LFS', 'SNK')).toEqual(['2+3', 'SNK.1']);
+  expect(filterByStance('ws')).toEqual(['ws1']);
+  expect(filterByStance('FC')).toEqual(['ws1']);
+});
+
+test('filterMoves ignores the alt commands when filtering for Normal', () => {
+  const moves = [
+    { command: 'BT.b+3', altCommands: ['b+4'], hitLevel: 'm' },
+    { command: 'df+1', altCommands: ['RFF.df+1'], hitLevel: 'm' },
+    { command: '1, 2', hitLevel: 'h, h' },
+  ] as Move[];
+  expect(
+    filterMoves(moves, { stance: ['Normal'] }).map((m) => m.command),
+  ).toEqual(['df+1', '1, 2']);
+});
+
+test('filterMoves ignores the alt commands when filtering for movements', () => {
+  const moves = [
+    { command: 'BT.b+3', altCommands: ['b+4'], hitLevel: 'm' },
+    { command: 'b+1', hitLevel: 'm' },
+  ] as Move[];
+  expect(filterMoves(moves, { stance: ['b'] }).map((m) => m.command)).toEqual([
+    'b+1',
+  ]);
+});
+
+test('frameDataTableToJson reads one alt command per line', () => {
+  const headers =
+    'Command;Hit level;Damage;Start up frame;Block frame;Hit frame;Counter hit frame;Notes;Alt commands';
+  const [withAlts, withoutAlts] = frameDataTableToJson(
+    {
+      name: 'frames_normal',
+      headers: headers.split(';'),
+      rows: [
+        ['2+3', 'm', '', '', '', '', '', '', 'RFF.2+3\r\nLFS.2+3'],
+        ['1', 'h'],
+      ],
+    },
+    'hwoarang',
+  );
+  expect(withAlts.altCommands).toEqual(['RFF.2+3', 'LFS.2+3']);
+  expect(withoutAlts.altCommands).toBeUndefined();
+});
 
 test('getRelatedMoves with more that one hit', () => {
   const move: Pick<Move, 'command'> = {
