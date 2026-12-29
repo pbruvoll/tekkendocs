@@ -144,6 +144,10 @@ class MakePlanTest(unittest.TestCase):
             with self.subTest(line):
                 self.assertEqual(len(plan_for(movelist, combo_page("; " + line + "\n: 1")).unmatched), 1)
 
+    def test_zero_width_space_in_id(self):
+        moves = parse_moves(move_text("Raven-(Back to wall).b,\u200bb,\u200bUB"))
+        self.assertEqual(find_move(moves, "(back to wall) b,b,UB")[0], moves[0])
+
     def test_alias_field_and_end_of_list_on_the_same_line(self):
         moves = parse_moves("{{Move\n|id=Paul-CS.1+2\n|alias=PF\n|alt={{Dotlist|\n* qcf+1+2}}\n|hit=+71a\n}}")
         for command in ["qcf+1+2", "PF"]:
@@ -159,6 +163,21 @@ class MakePlanTest(unittest.TestCase):
                 after = add_links(movelist, plan, "Jack-8 combos", sections)
                 self.assertIn("|block=[[Jack-8 combos#Mini-Combos|+11]]\n|hit=+31a (+5)", after)
                 verify_only_links_added(movelist, after, "Jack-8 combos", 1)
+
+    def test_other_entry_of_the_same_move(self):
+        page = combo_page("; db+3+4\n: 1")
+        first = move_text("Nina-db+3+4", hit="+36a (+26)", alt="ws3+4")
+        for name, second, expected in [
+            ("same frames", move_text("Nina-ws3+4", hit="+36a (+26)"), ["db+3+4", "ws3+4"]),
+            ("other frames", move_text("Nina-ws3+4", hit="+20a"), ["db+3+4"]),
+            ("other move", move_text("Nina-ws4", hit="+36a (+26)"), ["db+3+4"]),
+        ]:
+            with self.subTest(name):
+                plan = plan_for(first + "\n" + second, page)
+                self.assertEqual([link.move.command for link in plan.add], expected)
+        linked = first.replace("+36a (+26)", "[[Nina combos#Staples|+36a (+26)]]")
+        plan = plan_for(linked + "\n" + move_text("Nina-ws3+4", hit="+36a (+26)"), page)
+        self.assertEqual([(link.move.command, link.reason) for link in plan.add], [("ws3+4", "same move as db+3+4")])
 
     def test_tornado_mark_is_ignored(self):
         plan = plan_for(move_text("Paul-qcf+3+4", "+5", "+60a"), combo_page("; CH qcf+3+4 T!\n: 1"))

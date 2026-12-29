@@ -8,7 +8,7 @@ import csv
 import html
 import re
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 FULL = "full"
 MINI = "mini"
@@ -46,6 +46,7 @@ class Move:
     id: str
     inherited: bool = False
     alternatives: list = field(default_factory=list)
+    notes: str = ""
     values: dict = field(default_factory=dict)       # "hit" -> "+34a (+24)"
     line_numbers: dict = field(default_factory=dict)  # "hit" -> index of the line
 
@@ -61,7 +62,7 @@ class Starter:
     field: str      # "block", "hit" or "ch"
     kind: str       # FULL or MINI
     doubt: str = ""  # why it can not be added without someone looking at it
-    note: str = ""   # footnotes which do not stop it from being added
+    note: str = ""   # for the report, does not stop it from being added
 
 
 @dataclass
@@ -99,12 +100,14 @@ def parse_moves(movelist: str) -> list:
     moves = []
     move = None
     in_alternatives = False
+    in_notes = False
     for number, line in enumerate(movelist.split("\n")):
         start = re.match(r"\{\{(Move|MoveInherit)\s*(?:\||$)", line)
         if start:
             move = Move(id="", inherited=start[1] == "MoveInherit")
             moves.append(move)
             in_alternatives = False
+            in_notes = False
         elif line.startswith("{{"):
             move = None
         if move is None:
@@ -118,14 +121,20 @@ def parse_moves(movelist: str) -> list:
 
         parameter = re.match(r"\|(\w+)=(.*)$", line)
         if not parameter:
+            if in_notes:
+                move.notes += "\n" + line
             continue
         name, value = parameter[1], parameter[2].strip()
+        in_notes = name == "notes"
         if name == "id":
-            move.id = value.removesuffix("}}").strip()
+            # wavu has zero-width spaces in some ids, to let them wrap
+            move.id = value.replace("\u200b", "").removesuffix("}}").strip()
         elif name in ("alt", "alias"):
             in_alternatives = value.lower().startswith("{{dotlist")
             if not in_alternatives:
                 move.alternatives += re.split(r"\s*(?:<br ?/?>|;|, )\s*", value)
+        elif name == "notes":
+            move.notes = value
         elif name in FRAME_FIELDS:
             move.values[name] = value
             move.line_numbers[name] = number
@@ -146,6 +155,24 @@ def find_move(moves: list, command: str) -> tuple:
             if found:
                 return None, "matches several moves: " + ", ".join(move.id for move in found)
     return None, "no such move on the movelist"
+
+
+# "[[Nina combos#Staples|+34a (+24)]]" -> "+34a (+24)"
+def _without_link(value: str) -> str:
+    return re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", value)
+
+
+# Some moves have an entry for each input, for example db+3+4 and ws3+4. Returns
+# the other entries, which have the same frames and give the input as an alternative
+def find_same_moves(moves: list, move: Move, frame_field: str) -> list:
+    def gives_as_alternative(first, second):
+        return command_key(second.command) in [command_key(text) for text in first.alternatives]
+
+    value = _without_link(move.values.get(frame_field, ""))
+    return [other for other in moves
+            if value and other.id != move.id and not other.inherited
+            and _without_link(other.values.get(frame_field, "")) == value
+            and (gives_as_alternative(move, other) or gives_as_alternative(other, move))]
 
 
 # "(CH b+4) b+1+4" is two moves, where the first one starts the combo. Returns
@@ -256,6 +283,8 @@ def _read_starter_line(line, kind, subsection, routes, footnote) -> list:
     note = footnote(line)
     if not note and routes and all(footnote(route) for route in routes):
         note = footnote(routes[0])
+    if note:
+        note = "footnote: " + note
 
     parts = [part.strip() for part in re.split(r"\s+or\s+|\s+/\s+|,\s+", text) if part.strip()]
     result = []
@@ -334,6 +363,14 @@ def make_plan(moves: list, starters: list, sections: dict, decisions: dict, alia
         else:
             plan.unmatched.append((starter, reason))
 
+    # an entry which is listed itself keeps the section it is listed in
+    for (move_id, frame_field), found in list(listed.items()):
+        move = next(move for move in moves if move.id == move_id)
+        for same in find_same_moves(moves, move, frame_field):
+            if (same.id, frame_field) not in listed:
+                listed[same.id, frame_field] = [
+                    replace(starter, note="same move as " + move.command) for starter in found]
+
     by_id = defaultdict(list)
     for move in moves:
         by_id[move.id].append(move)
@@ -381,7 +418,7 @@ def make_plan(moves: list, starters: list, sections: dict, decisions: dict, alia
             plan.held.append(link(frame_doubt(value, kind)))
         else:
             accepted = next(starter for starter in found if starter.kind == kind and not starter.doubt)
-            plan.add.append(link("footnote: " + accepted.note if accepted.note else ""))
+            plan.add.append(link(accepted.note))
     return plan
 
 
