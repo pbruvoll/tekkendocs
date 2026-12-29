@@ -6,12 +6,13 @@ import argparse
 import json
 import os
 import sys
+from dataclasses import dataclass
 
 base_path = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(base_path, "..", "wavu-wikitext"))
 
 from combo_links import (
-    add_links, make_plan, parse_moves, parse_starters, read_aliases, read_decisions, verify_only_links_added,
+    Plan, add_links, make_plan, parse_moves, parse_starters, read_aliases, read_decisions, verify_only_links_added,
 )
 from download_wikitext import WAVU_API_URL, session, to_character_name, to_file_name  # noqa: E402
 
@@ -86,20 +87,36 @@ def read(path: str) -> str:
         return file.read()
 
 
-def create(character: str, output_dir: str) -> None:
+@dataclass
+class CharacterPlan:
+    pages: dict
+    moves: list
+    sections: dict
+    plan: Plan
+
+
+def make_character_plan(character: str) -> CharacterPlan:
     movelist_title, combo_title = character + " movelist", character + " combos"
     pages = download_pages([movelist_title, combo_title])
-    before = pages[movelist_title]["text"]
-    file_name = to_file_name(character)
-    name = file_name.removesuffix("-wavu.txt")
+    name = to_file_name(character).removesuffix("-wavu.txt")
 
     with open(DECISIONS_PATH, encoding="utf-8") as file:
         decisions = read_decisions(file, name)
     with open(ALIASES_PATH, encoding="utf-8") as file:
         aliases = read_aliases(file, name)
     starters, sections = parse_starters(pages[combo_title]["text"])
-    plan = make_plan(parse_moves(before), starters, sections, decisions, aliases)
-    after = add_links(before, plan, combo_title, sections)
+    moves = parse_moves(pages[movelist_title]["text"])
+    return CharacterPlan(pages, moves, sections, make_plan(moves, starters, sections, decisions, aliases))
+
+
+def create(character: str, output_dir: str) -> None:
+    result = make_character_plan(character)
+    pages, plan = result.pages, result.plan
+    combo_title = character + " combos"
+    before = pages[character + " movelist"]["text"]
+    file_name = to_file_name(character)
+    name = file_name.removesuffix("-wavu.txt")
+    after = add_links(before, plan, combo_title, result.sections)
 
     os.makedirs(output_dir, exist_ok=True)
     edited_path = os.path.join(output_dir, file_name)
