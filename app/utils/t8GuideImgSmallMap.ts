@@ -3,6 +3,7 @@ import anna from '~/images/t8/guides/anna-600.webp';
 import armorKing from '~/images/t8/guides/armor-king-600.webp';
 import asuka from '~/images/t8/guides/asuka-600.webp';
 import azucena from '~/images/t8/guides/azucena-600.webp';
+import bob from '~/images/t8/guides/bob-600.webp';
 import bryan from '~/images/t8/guides/bryan-600.webp';
 import claudio from '~/images/t8/guides/claudio-600.webp';
 import clive from '~/images/t8/guides/clive-600.webp';
@@ -45,6 +46,7 @@ export const t8GuideImgSmallMap: Record<string, string> = {
   'armor-king': armorKing,
   azucena,
   asuka,
+  bob,
   bryan,
   claudio,
   clive,
