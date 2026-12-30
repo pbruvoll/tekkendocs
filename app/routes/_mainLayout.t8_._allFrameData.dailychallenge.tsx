@@ -16,6 +16,10 @@ import {
 import { AnswerSummaryTile } from '~/features/dailyChallengeResult/components/AnswerSummaryTile';
 import { ShareResultActions } from '~/features/dailyChallengeResult/components/ShareResultActions';
 import { getRankForScore } from '~/features/dailyChallengeResult/scoreRank';
+import {
+  pickDailyQuestions,
+  questionsPerDay,
+} from '~/features/dailyQuiz/pickDailyQuestions';
 import { AnswerDetailsCard } from '~/features/frameQuiz/components/AnswerDetailsCard';
 import { AnswerOptionButtons } from '~/features/frameQuiz/components/AnswerOptionButtons';
 import { QuestionFeedbackCard } from '~/features/frameQuiz/components/QuestionFeedbackCard';
@@ -28,7 +32,6 @@ import {
   getEligibleQuizMoves,
   getMoveCharacterDisplayName,
 } from '~/features/frameQuiz/moveSelection';
-import { deterministicSample } from '~/features/frameQuiz/random';
 import {
   type FrameRange,
   type PendingAdvance,
@@ -43,7 +46,6 @@ import { moveUrlFor } from '~/utils/moveUtils';
 import { generateMetaTags } from '~/utils/seoUtils';
 import { type LoaderData } from './_mainLayout.t8_._allFrameData';
 
-const questionsPerDay = 10;
 const maxStoredDailyChallengeDays = 30;
 
 export const meta: MetaFunction = ({ matches }) => {
@@ -146,16 +148,10 @@ export default function DailyChallenge() {
     [moves],
   );
 
-  const dailyMoves = useMemo(() => {
-    if (!quizDateKey) {
-      return [];
-    }
-    return deterministicSample(
-      eligibleMoves,
-      questionsPerDay,
-      `all-${quizDateKey}`,
-    );
-  }, [eligibleMoves, quizDateKey]);
+  const dailyMoves = useMemo(
+    () => pickDailyQuestions(eligibleMoves, quizDateKey),
+    [eligibleMoves, quizDateKey],
+  );
 
   const moveById = useMemo(() => {
     return new Map(eligibleMoves.map(({ id, move }) => [id, move]));
