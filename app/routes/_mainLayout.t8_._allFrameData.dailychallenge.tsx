@@ -59,19 +59,6 @@ export const meta: MetaFunction = ({ matches }) => {
   });
 };
 
-const calculateStreakEndingAt = (
-  dailyResultsByDate: Record<string, { score: number; totalQuestions: number }>,
-  endDateKey: string,
-): number => {
-  let streak = 0;
-  let cursor = endDateKey;
-  while (cursor && dailyResultsByDate[cursor]) {
-    streak += 1;
-    cursor = getPreviousDateKey(cursor);
-  }
-  return streak;
-};
-
 const keepMostRecentDays = <T,>(
   byDate: Record<string, T>,
   maxDays: number,
@@ -338,35 +325,12 @@ export default function DailyChallenge() {
         ? null
         : dailyChallengeState.currentCompletedAnswers;
 
-    let nextCurrentStreak = dailyChallengeState.currentStreak;
-    let nextLastCompletedDate = dailyChallengeState.lastCompletedDate;
-    if (nextLastCompletedDate === todayKey) {
-      const previousDateKeys = Object.keys(nextResultsByDate)
-        .filter((dateKey) => dateKey < todayKey)
-        .sort();
-      const previousMostRecentDate =
-        previousDateKeys[previousDateKeys.length - 1];
-
-      if (previousMostRecentDate) {
-        nextLastCompletedDate = previousMostRecentDate;
-        nextCurrentStreak = calculateStreakEndingAt(
-          nextResultsByDate,
-          previousMostRecentDate,
-        );
-      } else {
-        nextCurrentStreak = 0;
-        nextLastCompletedDate = null;
-      }
-    }
-
     setAppState({
       ...appState,
       dailyChallenge: {
         ...appState.dailyChallenge,
         dailyResultsByDate: nextResultsByDate,
         currentCompletedAnswers: nextCurrentCompletedAnswers,
-        currentStreak: nextCurrentStreak,
-        lastCompletedDate: nextLastCompletedDate,
         inProgress: {
           dateKey: quizDateKey,
           currentQuestionIndex: 0,

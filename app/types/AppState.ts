@@ -5,41 +5,7 @@ const dailyFrameChallengeResultSchema = z.object({
   totalQuestions: z.number().int().positive(),
 });
 
-// LEGACY-ANSWER-BUCKET (remove after 2026-11-28): answers saved before
-// November 2026 have a `selectedBucket` name instead of `selectedRange`. Only
-// today's answers are shown, so after a couple of days nothing is lost by
-// dropping them. To clean up, delete the marked code and use
-// `dailyFrameChallengeAnswerObjectSchema` in place of
-// `dailyFrameChallengeAnswerSchema`.
-const legacyRangeByAnswerBucket: Record<
-  string,
-  { min?: number; max?: number }
-> = {
-  plus: { min: 1 },
-  zeroToMinusNine: { min: -9, max: 0 },
-  minusTenToMinusEleven: { min: -11, max: -10 },
-  minusTwelveToMinusFourteen: { min: -14, max: -12 },
-  minusFifteenOrLess: { max: -15 },
-};
-
-const convertLegacyAnswer = (answer: unknown): unknown => {
-  if (
-    typeof answer !== 'object' ||
-    answer === null ||
-    'selectedRange' in answer ||
-    !('selectedBucket' in answer) ||
-    typeof answer.selectedBucket !== 'string'
-  ) {
-    return answer;
-  }
-  return {
-    ...answer,
-    selectedRange: legacyRangeByAnswerBucket[answer.selectedBucket],
-  };
-};
-// END LEGACY-ANSWER-BUCKET
-
-const dailyFrameChallengeAnswerObjectSchema = z.object({
+const dailyFrameChallengeAnswerSchema = z.object({
   moveId: z.string(),
   characterName: z.string().default(''),
   command: z.string(),
@@ -50,12 +16,6 @@ const dailyFrameChallengeAnswerObjectSchema = z.object({
   }),
   isCorrect: z.boolean(),
 });
-
-// LEGACY-ANSWER-BUCKET (remove after 2026-11-28)
-const dailyFrameChallengeAnswerSchema = z.preprocess(
-  convertLegacyAnswer,
-  dailyFrameChallengeAnswerObjectSchema,
-);
 
 // Answers that can not be parsed are dropped. Letting them fail the whole
 // app state would reset the streak.
