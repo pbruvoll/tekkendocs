@@ -20,29 +20,16 @@ export const createRandom = (seedValue: string): (() => number) => {
   };
 };
 
-// Fisher-Yates shuffle of a copy of `values`. Pass a seeded `random` for
-// deterministic output; defaults to Math.random.
-const shuffle = <T>(values: T[], random: () => number = Math.random): T[] => {
+// Fisher-Yates shuffle of a copy of `values`.
+const shuffle = <T>(values: T[]): T[] => {
   const shuffled = [...values];
   for (let index = shuffled.length - 1; index > 0; index--) {
-    const randomIndex = Math.floor(random() * (index + 1));
+    const randomIndex = Math.floor(Math.random() * (index + 1));
     const current = shuffled[index];
     shuffled[index] = shuffled[randomIndex];
     shuffled[randomIndex] = current;
   }
   return shuffled;
-};
-
-export const deterministicSample = <T>(
-  values: T[],
-  sampleCount: number,
-  seedValue: string,
-): T[] => {
-  if (sampleCount >= values.length) {
-    return [...values];
-  }
-
-  return shuffle(values, createRandom(seedValue)).slice(0, sampleCount);
 };
 
 export const appendRecentQuestionId = (
