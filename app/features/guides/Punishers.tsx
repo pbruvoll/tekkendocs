@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Commands } from '~/components/Commands';
+import { TextWithCommand } from '~/components/TextWithCommand';
 import { Heading } from '~/components/ui/heading';
 import { HeartButton } from '~/features/favorites/HeartButton';
 import { useAreFavorites } from '~/features/favorites/useFavorites';
@@ -108,7 +109,11 @@ const PunisherRow = ({ startup, command, description }: PunisherItem) => {
       </div>
       {description && (
         <p className={cn('mt-0.5 text-muted-foreground', underCommand)}>
-          {description}
+          <TextWithCommand
+            text={description}
+            charUrl={charUrl}
+            compressedCommandMap={compressedCommandMap}
+          />
         </p>
       )}
       <MoveVideoPanel
