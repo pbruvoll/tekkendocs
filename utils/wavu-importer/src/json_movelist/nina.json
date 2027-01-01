@@ -706,10 +706,10 @@
     "target": "t"
   },
   {
-    "block": "+1",
+    "block": "+1~+4",
     "crush": "fs5~7 is8~24 fs25~33 js34~37 fs38~40",
     "damage": "21",
-    "hit": "+34d",
+    "hit": "+34d~+37d",
     "id": "Nina-(back to wall).b,b,UB",
     "input": "(back to wall).b,b,UB",
     "name": "Wall Jump Backflip",
@@ -1998,13 +1998,13 @@
   },
   {
     "block": "-5",
-    "crush": "cs1~",
+    "crush": "cs1~34",
     "damage": "5",
     "hit": "+6",
     "id": "Nina-hFC.1",
     "input": "hFC.1",
     "name": "Crouch Jab",
-    "notes": "* Transition to standing r24 with f at frame 25\n* +6c on crouching hit",
+    "notes": "* Transition to standing r24 cs1~25 with f at frame 25\n* +6c on crouching hit",
     "recv": "r24 FC",
     "startup": "i10",
     "target": "sl",
@@ -2025,7 +2025,7 @@
   },
   {
     "block": "-4",
-    "crush": "cs1~",
+    "crush": "cs1~34",
     "damage": "8",
     "hit": "+7",
     "id": "Nina-hFC.2",
@@ -2039,7 +2039,7 @@
   },
   {
     "block": "-17",
-    "crush": "cs1~",
+    "crush": "cs1~52",
     "damage": "10",
     "hit": "-6",
     "id": "Nina-hFC.3",
@@ -2173,16 +2173,17 @@
   },
   {
     "block": "-18",
-    "crush": "pc8~",
+    "crush": "pc8~20",
     "damage": "55+",
     "hit": "+0d",
     "id": "Nina-R.df+1+2",
     "input": "R.df+1+2",
     "name": "Death by Degrees",
-    "notes": "* Rage Art\n* Removes Recoverable Health\n* Reversal Break\n* Damage increases with lower health, maximum 82\n* Freezes match timer on activation and on hit\n* Restores recoverable health on hit\n* Transition to attack throw on hit\n* Consumes Rage",
-    "recv": "r39",
+    "notes": "* Rage Art\n* Removes Recoverable Health\n* Reversal Break\n* Damage increases with lower health, maximum 82\n* Freezes match timer on activation equal to (total frame idle recovery - 5F) or 57F when canceled by any action\n* Freezes match timer on hit by 15F\n* 114F timestop on activation\n* 20F timestop on block\n* r24 opponent blockstun (r44 effective blockstun w/ timestop)\n* Restores 13 recoverable health on hit\n* Transition to attack throw on hit\n* Consumes Rage",
+    "recv": "r42",
     "startup": "i20",
-    "target": "m,t"
+    "target": "m,t",
+    "tot": "62"
   },
   {
     "block": "-3",
