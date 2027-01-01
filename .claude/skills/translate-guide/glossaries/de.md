@@ -272,3 +272,7 @@ Mourning Crow (MCR), Fly (FLY), EWGF, Wavedash, Hellsweep, Laser, Neutral Skip, 
 ## Victor
 
 IAI, Perfumer (PRF), Takemikazuchi, Helm Breaker, Backswing Blow, Karambit stay English. sheath → Scheide; refined violence → „verfeinerte Gewalt“; "get off me" stays quoted English with a gloss.
+
+## Bob
+
+BAL (Spinner Ball), CD1, EWGF, G-Clef, Backswing Blow stay English. burger EWGF → Burger-EWGF; "Dig in!" (pun on b+3+4) → Haut rein!; conditioning → konditionieren; pseudo hit-confirmable → quasi hit-confirmbar; weak side → schwache Seite; fake (pressure) → Fake.

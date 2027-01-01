@@ -243,3 +243,7 @@ Mourning Crow (MCR), Fly (FLY), EWGF, wavedash, hellsweep, laser, neutral skip, 
 ## Victor
 
 IAI, Perfumer (PRF), Takemikazuchi, helm breaker, backswing blow, karambit stay English. sheath → kın; refined violence → ‘rafine şiddet’; "get off me" stays quoted English with a gloss (üstümden çekil).
+
+## Bob
+
+BAL (Spinner Ball), CD1, EWGF, G-Clef, backswing blow stay English. burger EWGF → Burger EWGF'i; "Dig in!" (pun on b+3+4) → Afiyet olsun!; conditioning → şartlandırma; pseudo hit-confirmable → neredeyse hit confirm edilebilir; weak side → zayıf taraf; fake (pressure) → blöf.

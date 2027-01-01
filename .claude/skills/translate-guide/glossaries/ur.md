@@ -504,3 +504,16 @@ The Feng author (Weak Akuma) is described in third person with no stated gender:
 | Takemikazuchi | تاکیمیکازوچی |
 | karambit / sheath / helm breaker | کارمبٹ / میان / ہیلم بریکر |
 | +/-0, +15g | صفر / پلس 15 (جی) |
+
+## Bob
+
+| English | Urdu |
+| --- | --- |
+| Bob | بوب |
+| BAL (Spinner Ball), CD1 | keep `BAL`, `CD1` |
+| burger EWGF | برگر والا ای ڈبلیو جی ایف |
+| "Dig in!" (pun on b+3+4) | کھانا شروع کریں! |
+| conditioning | حریف کو عادی بنانا |
+| pseudo hit-confirmable | کسی حد تک ہٹ کنفرم |
+| weak side | کمزور سائیڈ |
+| fake (pressure) | دھوکا |

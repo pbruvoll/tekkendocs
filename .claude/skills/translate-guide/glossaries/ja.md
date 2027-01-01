@@ -562,3 +562,20 @@ Sources: [鉄拳8 初心者向け攻略wiki — エディ](https://seesaawiki.jp
 | "get off me" (quoted in the source) | keep "get off me" +（離れろ） | quoted text is a command link |
 
 Sources: [鉄拳8 初心者向け攻略wiki — デビル仁](https://seesaawiki.jp/tekken8kouryaku/d/%A5%C7%A5%D3%A5%EB%BF%CE), [同 — ヴィクター](https://seesaawiki.jp/tekken8kouryaku/d/%A5%F4%A5%A3%A5%AF%A5%BF%A1%BC)
+
+## Bob
+
+| English | Japanese | Notes |
+| --- | --- | --- |
+| Bob | ボブ | |
+| BAL (Spinner Ball) | スピナーボール; keep `BAL` in notation | source below |
+| CD1 (f,n,d,df+1) | keep `CD1` | players call it ボブ風神 |
+| CD4 (f,n,d,DF+4) | keep notation | players call it ボブ奈落 |
+| burger EWGF | バーガー最速風神拳 | joke, descriptive |
+| "Dig in!" | 召し上がれ！ | pun on b+3+4 |
+| conditioning | 意識させる | descriptive |
+| pseudo hit-confirmable | ある程度ヒット確認ができる | descriptive |
+| weak side | 弱い側 | descriptive |
+| fake (pressure) | 見せかけの有利 | descriptive |
+
+Source: [鉄拳8 初心者向け攻略wiki](https://seesaawiki.jp/tekken8kouryaku/), the ボブ page (スピナーボール, ボブ風神, ボブ奈落)
