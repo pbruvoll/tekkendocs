@@ -33,12 +33,9 @@ SKIPPED_SECTIONS = {'#credits', '#about', '#about_author'}
 
 # Quotes and links are kept as they are
 NOT_PLAIN = re.compile(r'(".*?"|\[[^\]]*\]\([^)]*\)|https?://\S+)')
-# These show their text without links, see Punishers.tsx and AboutAuthor.tsx
+# These show their text without links, see AboutAuthor.tsx
 SECTIONS_WITHOUT_LINKS = {
     None,
-    '#punishers_standing',
-    '#punishers_crouching',
-    '#punishers_whiff',
     '#resources_external',
     *SKIPPED_SECTIONS,
 }
