@@ -118,3 +118,7 @@ jogodeluta.com.br]. Not confirmed by any source: the verb for launching, "fecham
 - [Kenjiro (THE ZUERA) — Glossário de Street Fighter](https://kenjiro.blogspot.com/2016/) (Brazilian FGC glossary: launcher, whiff/"whiffar", fuzzy guard, frame trap, mixup, okizeme, hit confirm, turtle, juggle kept in English; punir, seguro, punível, agarrão, abaixado)
 - [jogodeluta.com.br — Frame Data para iniciantes](https://jogodeluta.com.br/blog/frame-data-para-iniciantes) (punish/punição, seguro/inseguro, "agachado", frame trap, startup, recovery, counter-hit kept in English; "no block / no hit")
 - [GameBlast — Arquétipos dos jogos de luta](https://www.gameblast.com.br/2023/08/jogos-luta-arquetipos-grappler-rushdown-zoner-fighting.html) (Brazilian outlet: turtler/turtling, rushdown, zoner, grappler kept in English; "agarrões")
+
+## Bob
+
+BAL (Spinner Ball), CD1, EWGF, G-Clef, backswing blow stay English. o Bob. burger EWGF → o EWGF do hambúrguer; "Dig in!" (pun on b+3+4) → Bom apetite!; conditioning → condicionar; pseudo hit-confirmable → quase confirmável no hit; weak side → lado fraco; fake (pressure) → blefe.

@@ -182,3 +182,17 @@ text and stay verbatim: put the Arabic in brackets right after them. Arabic-only
 
 Leo: the game states no gender, and Arabic verbs need one. Use the name or «الشخصية» (grammatically
 feminine noun for "the character") as subject: "على الشخصية أن تخاطر".
+
+## Bob
+
+| English | Arabic | Notes |
+| --- | --- | --- |
+| Bob | بوب | |
+| BAL (Spinner Ball), CD1 | keep `BAL`, `CD1` | |
+| g-clef | جي كليف | |
+| EWGF | الإلكتريك | |
+| burger EWGF | إلكتريك البرغر | joke, descriptive |
+| "Dig in!" | بالهناء والشفاء! | pun on b+3+4 |
+| conditioning | تعويد الخصم | descriptive |
+| weak side | الجانب الضعيف | descriptive |
+| fake (pressure) | خداع | descriptive |

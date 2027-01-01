@@ -129,3 +129,7 @@ French player's review is still the best check.
 - [jeu.video — Tekken 8 débutant : Heat et combos](https://jeu.video/guide/tekken-8-debutant-heat-combos) (natively written Tekken 8 guide: "un launcher", "un low rapide", "un mid sûr", "un coup unsafe bloqué", "la garde basse", "proche du mur", "Sidestepper", Heat Smash and Rage Art in English)
 - [WeArePlayStation — Tekken 8 : mon guide pour débutants](https://www.weareplaystation.fr/communautes/tekken-8/astuces/wiki/tekken-8-mon-guide-pour-debutants-les-bases-heat-system) (French player video chapters: "Les Punitions", "La Garde", "Les Projections", "Les Counter Hits", "La Relevée", "Les Stances", "Le HEAT System")
 - [MGG — Street Fighter 6 guide](https://www.millenium.org/guide/403801.html) ("chope", "chope spé", punir)
+
+## Bob
+
+BAL (Spinner Ball), CD1, EWGF, G-Clef, backswing blow stay English. burger EWGF → l'EWGF du burger; "Dig in!" (pun on b+3+4) → À table !; conditioning → conditionner; pseudo hit-confirmable → presque hit-confirmable; weak side → côté faible; fake (pressure) → du bluff.

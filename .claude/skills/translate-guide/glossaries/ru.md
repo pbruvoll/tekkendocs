@@ -476,3 +476,16 @@ Pagani's gender is not stated: "кто знает", "этот удар уже у
 | IAI, Perfumer (PRF), Takemikazuchi, helm breaker, backswing blow | in Latin | |
 | karambit / sheath | карамбит / ножны | |
 | refined violence | «изысканное насилие» | |
+
+## Bob
+
+| English | Russian | Notes |
+| --- | --- | --- |
+| Bob | Боб (gen. Боба, dat. Бобу) | |
+| BAL (Spinner Ball), CD1, EWGF, G-Clef, backswing blow | in Latin | |
+| burger EWGF | бургерный EWGF | joke, descriptive |
+| "Dig in!" | Налетай! | pun on b+3+4 |
+| conditioning | приучать соперника | |
+| pseudo hit-confirmable | почти подтверждается на хите | |
+| weak side | слабая сторона | |
+| fake (pressure) | блеф | |

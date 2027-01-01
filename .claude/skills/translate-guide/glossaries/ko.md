@@ -528,3 +528,19 @@ Sources: [철권 교실 — 에디](https://www.tekkenclass.com/characters/eddy/
 | "get off me" (quoted in the source) | keep "get off me" + (떨어져!) | quoted text is a command link |
 
 Sources: [철권 교실 — 빅터](https://www.tekkenclass.com/characters/victor/move/)
+
+## Bob
+
+| English | Korean | Notes |
+| --- | --- | --- |
+| Bob | 밥 | |
+| BAL (Spinner Ball) | keep `BAL`; 스피너 볼 if a name is needed | transliteration, no source confirmed it |
+| CD1 (f,n,d,df+1) | keep `CD1` | |
+| burger EWGF | 버거 최속 풍신권 | joke, descriptive |
+| "Dig in!" | 맛있게 드세요! | pun on b+3+4 |
+| conditioning | 길들이다 | descriptive |
+| pseudo hit-confirmable | 어느 정도 히트 확인이 되는 | descriptive |
+| weak side | 약한 쪽 | descriptive |
+| fake (pressure) | 속임수 | descriptive |
+
+The 철권 교실 Bob page gave no readable text, so the Korean Bob terms are unconfirmed.

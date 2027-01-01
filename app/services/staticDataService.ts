@@ -187,7 +187,7 @@ export const characterGuideAuthors: Record<
     asuka: [{ author: 'Fergus', version: 'S3', translated: true }],
     anna: [{ author: 'Joi', version: 'S3', translated: true }],
     azucena: [{ author: 'Koenji', version: 'S3', translated: true }],
-    bob: [{ author: 'ThuhRealMak', version: 'S3' }],
+    bob: [{ author: 'ThuhRealMak', version: 'S3', translated: true }],
     bryan: [{ author: 'Ty', version: 'S2', translated: true }],
     claudio: [{ author: 'Tetsu', version: 'S3', translated: true }],
     clive: [{ author: 'Kwstakis', version: 'S3', translated: true }],
